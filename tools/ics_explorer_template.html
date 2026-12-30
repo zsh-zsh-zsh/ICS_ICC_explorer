@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICS Chronostratigraphic Chart — Interactive Explorer</title>
+<style>
+:root{
+  --bg:#0b111b; --panel:#111a29; --panel2:#162234; --line:#26354c; --line2:#1c293c;
+  --text:#e7eef8; --muted:#93a6bd; --accent:#4da3ff; --ok:#5fd68f; --bad:#ff8a80; --warn:#ffd166;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;display:flex;flex-direction:column;overflow:hidden;min-width:320px}
+.hidden{display:none!important}
+button{font-family:inherit}
+a{color:#7fb6f0}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono);font-size:12px}
+
+/* ---------- header ---------- */
+#topbar{display:flex;align-items:center;gap:14px 20px;padding:9px 18px;background:linear-gradient(#131e30,#0f1828);border-bottom:1px solid var(--line);flex-wrap:wrap;flex:none}
+.brand h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.2px;white-space:nowrap}
+.brand .sub{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.controls{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ctl{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+select{font:inherit;font-size:13px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:5px 8px;cursor:pointer}
+input[type=search]{font:inherit;font-size:13px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;outline:none}
+input[type=search]:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(77,163,255,.25)}
+input[type=search]::placeholder{color:#6f829b}
+.btn{font-size:13px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#3a4f6e;background:#1a2940}
+.btn.accent{background:#1d4e8f;border-color:#2f6cba;color:#fff}
+.btn.accent:hover{background:#245ca6}
+.tabs{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:2px;gap:2px}
+.tab{border:none;background:transparent;padding:5px 12px;border-radius:6px;cursor:pointer;color:var(--muted);font-size:13px}
+.tab:hover{color:#fff}
+.tab.active{background:#24436e;color:#fff}
+.searchbox{position:relative}
+#search{width:250px}
+.dropdown{position:absolute;top:calc(100% + 4px);left:0;width:420px;max-width:82vw;max-height:380px;overflow:auto;margin:0;padding:4px 0;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:0 14px 40px rgba(0,0,0,.5);z-index:60}
+.dropdown li{display:flex;align-items:center;gap:8px;padding:6px 10px;cursor:pointer;font-size:12.5px;white-space:nowrap;overflow:hidden}
+.dropdown li:hover,.dropdown li.active{background:#1c3050}
+.dropdown .swatch{margin-right:0}
+.dropdown .sn{font-weight:600}
+.dropdown .sc{margin-left:auto;color:var(--muted);font-size:11.5px;padding-left:10px}
+.dropdown li.sempty{color:var(--muted);cursor:default;white-space:normal}
+
+/* ---------- views ---------- */
+.view{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+#viewTable{overflow:hidden}
+#toolbar{display:flex;align-items:center;gap:10px 14px;padding:8px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line2);background:#0e1624;flex:none}
+.group{display:flex;gap:4px;align-items:center}
+.group .seg{font-size:12.5px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.group .seg:hover{border-color:#3a4f6e;background:#1a2940}
+.group .seg.active{background:#24436e;border-color:#3a6db3;color:#fff}
+#rangeReadout{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.spacer{flex:1}
+.badge{display:flex;align-items:center;gap:6px;font-size:12px;color:#ffe3a3;background:#3a2f12;border:1px solid #6b5518;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.badge b{color:#fff}
+.badge button{background:none;border:none;color:#ffe3a3;cursor:pointer;text-decoration:underline;font-size:12px;padding:0 2px}
+
+/* ---------- vertical timeline stage ---------- */
+#stage{flex:1;display:flex;min-height:0;--detail-w:500px}
+#chartWrap{flex:1;min-width:0;min-height:0;position:relative;overflow:hidden}
+#chart{display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#chart.dragging{cursor:grabbing}
+#hint{padding:4px 18px 6px;font-size:11.5px;color:#6f829b;flex:none;line-height:1.5}
+#hint b{color:#93a6bd;font-weight:600}
+.lg{font-weight:700}
+.lg.gssp{color:#ffd166}
+.lg.gssa{color:#6fd3e8}
+
+/* svg element styles */
+.headerbg{fill:#0c1421}
+.lanebg{fill:#0f1828}
+.lanebg.alt{fill:#0d1523}
+.gutterbg{fill:#0a111d}
+.markbg{fill:#0a111d}
+.axisline{stroke:#2a3a52;stroke-width:1}
+.lanesep{stroke:#18253a;stroke-width:1;pointer-events:none}
+.gridline{stroke:rgba(255,255,255,.075);stroke-width:1;pointer-events:none}
+.tickmark{stroke:#5b7091;stroke-width:1;pointer-events:none}
+.ticklabel{fill:#c2d0e2;font-size:11px;font-family:var(--sans);font-variant-numeric:tabular-nums;dominant-baseline:central;pointer-events:none}
+.gutterlabel{fill:#90a3bc;font-size:11.5px;font-weight:600;letter-spacing:.03em;pointer-events:none}
+.collabel{fill:#a9bbd3;font-size:11px;font-weight:600;letter-spacing:.03em;pointer-events:none}
+.cell{stroke:rgba(6,10,18,.55);stroke-width:1;cursor:zoom-in}
+.cell.sp{stroke:rgba(6,10,18,.9);stroke-width:1}
+.cell:hover{stroke:#ffffff;stroke-width:1.6}
+.cell.chg{stroke:#ffd166;stroke-width:2}
+.cell.sel{stroke:#ffffff;stroke-width:2.6}
+.celllabel{font-family:var(--sans);pointer-events:all;pointer-events:bounding-box;cursor:pointer;user-select:none;-webkit-user-select:none}
+.mk{cursor:pointer}
+.mk-hit{fill:none;pointer-events:all}
+.mkshape{pointer-events:none;stroke:#0b111b;stroke-width:1;stroke-linejoin:round}
+.mkshape.gssp{fill:#ffd166}
+.mkshape.gssa{fill:#6fd3e8}
+.mk:hover .mkshape{stroke:#ffffff;stroke-width:1.4}
+.mk.sel .mkshape{stroke:#ffffff;stroke-width:1.8}
+.tip{position:absolute;pointer-events:none;z-index:30;background:rgba(12,20,36,.96);border:1px solid #33486a;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.45;max-width:320px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.tip strong{font-size:12.5px}
+.tip .tipm{color:var(--muted);font-size:11.5px}
+
+/* ---------- detail panel ---------- */
+#detail{width:var(--detail-w);max-width:calc(100% - 300px);flex:none;border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:14px 16px 20px}
+#detailResize{flex:none;width:7px;cursor:col-resize;position:relative;display:flex;align-items:center;justify-content:center;touch-action:none;background:transparent}
+#detailResize .grip{width:3px;height:46px;border-radius:2px;background:#2c3d57;transition:background .12s}
+#detailResize:hover .grip,#detailResize.active .grip{background:#6f95c4}
+body.col-resize,body.col-resize *{cursor:col-resize!important;user-select:none!important}
+.d-head{display:flex;align-items:flex-start;gap:10px}
+.d-swatch{width:16px;height:16px;border-radius:4px;margin-top:4px;flex:none;border:1px solid rgba(255,255,255,.25)}
+#detail h2{margin:0;font-size:19px;line-height:1.2;flex:1}
+.d-sub{margin-top:4px;color:var(--muted);font-size:12.5px}
+.d-src{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.verchip{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:5px;background:#1d3350;color:#a9c8ee;font-size:11.5px;font-family:var(--mono)}
+.iconbtn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;padding:2px 6px;border-radius:6px;line-height:1.2}
+.iconbtn:hover{color:#fff;background:var(--panel2)}
+.d-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0 4px}
+.stat{background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:8px 9px;min-width:0}
+.stat .k{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.stat .v{font-size:15px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .v .u{font-size:11px;color:var(--muted);font-weight:400}
+.stat .s{font-size:11px;color:var(--muted);margin-top:1px;min-height:14px;white-space:nowrap}
+.sec{margin-top:14px}
+.sec h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 6px;font-weight:600}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;font-size:12.5px;line-height:1.5}
+.crumb{background:none;border:none;color:var(--accent);cursor:pointer;padding:1px 2px;font:inherit;border-radius:4px}
+.crumb:hover{text-decoration:underline}
+.crumbs .sep{color:#5b7091}
+.crumbs .cur{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--text);cursor:pointer;font-size:12.5px}
+.chip:hover{border-color:var(--accent);background:#1b2b46}
+.chip .dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.3);flex:none}
+.chip .cc{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.flags{display:flex;flex-wrap:wrap;gap:6px}
+.flag{padding:3px 8px;border-radius:6px;font-size:12px;border:1px solid;white-space:nowrap}
+.flag.ok{color:#8fe3ae;border-color:#2c6b46;background:#12301f}
+.flag.no{color:#ff9e96;border-color:#6b3a35;background:#33191a}
+.flag.na{color:#9fb0c7;border-color:#3a4a61;background:#1a2536}
+.callout{margin-top:10px;padding:8px 10px;border-radius:8px;background:#33290f;border:1px solid #6b5518;color:#ffe0a0;font-size:12.5px;line-height:1.45}
+.callout.warn{background:#3a1d1d;border-color:#7a3d38;color:#ffc2bc}
+.gb .callout{margin-top:4px}
+.def{font-size:13px;line-height:1.5;color:#cdd9e8;margin:0}
+.hblock{margin-bottom:8px}
+.hblock .pair{font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:2px}
+.hrow{font-size:12.5px;padding:3px 0;border-top:1px dashed var(--line2);font-variant-numeric:tabular-nums}
+.hrow .hk{color:var(--muted);margin-right:4px}
+.hnone{font-size:12px;color:#6f829b;padding:2px 0}
+.delta{font-family:var(--mono);font-size:11.5px;margin-left:4px}
+.delta.up{color:#8fe3ae}
+.delta.down{color:#ffb4a8}
+.d-actions{display:flex;gap:8px;margin-top:16px}
+.d-actions .btn{padding:5px 12px;font-size:12.5px}
+
+/* GSSP boundary blocks */
+.bsub{font-size:12.5px;margin:12px 0 5px;color:#dbe6f4;font-weight:600;border-top:1px solid var(--line2);padding-top:10px}
+.gb{font-size:12.5px;line-height:1.45;color:#cdd9e8}
+.gb-where{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;color:var(--muted);font-size:12px;margin-bottom:4px}
+.grow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.gflag{padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:600;border:1px solid;line-height:1.35;max-width:100%}
+.gflag.ok{color:#8fe3ae;border-color:#2c6b46;background:#12301f}
+.gflag.prop{color:#ffe3a3;border-color:#6b5518;background:#33290f}
+.gflag.na{color:#9fb0c7;border-color:#3a4a61;background:#1a2536}
+.gpage{color:var(--accent);font-size:12px;text-decoration:none;border:1px solid #2f4e77;border-radius:6px;padding:2px 8px;background:#13233b}
+.gpage:hover{border-color:var(--accent);text-decoration:underline}
+.glyph{font-size:11px}
+.glyph.gssp{color:#ffd166}
+.glyph.gssa{color:#6fd3e8}
+.gfields{margin:0 0 6px;padding:0}
+.gfields div{display:grid;grid-template-columns:100px 1fr;gap:6px;padding:3px 0;border-top:1px dashed var(--line2)}
+.gfields dt{color:var(--muted);font-size:11.5px;padding-top:1px}
+.gfields dd{margin:0;color:#cdd9e8;overflow-wrap:anywhere}
+.gline{margin:5px 0;color:#cdd9e8}
+.gk{display:inline-block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
+.gage{margin-top:1px;white-space:pre-wrap}
+.grefchips{display:inline-flex;flex-wrap:wrap;gap:4px}
+.refchip{display:inline-block;padding:2px 8px;border-radius:6px;background:#13233b;border:1px solid #2f4e77;color:#a9c8ee;text-decoration:none;font-size:12px}
+.refchip:hover{border-color:var(--accent);color:#fff}
+.grefs{margin-top:6px;border:1px solid var(--line2);border-radius:8px;background:#0f1727;padding:6px 9px}
+.grefs summary{cursor:pointer;color:#a9c8ee;font-size:12px;outline:none}
+.grefs summary:hover{color:#fff}
+.pref{margin-top:6px;font-size:12px;line-height:1.5;color:#c2d0e2;max-height:240px;overflow:auto}
+.pref p{margin:0 0 6px}
+.pref a{overflow-wrap:anywhere}
+.gnote{font-size:11.5px;color:#6f829b;margin:4px 0}
+.gnone{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ---------- table view ---------- */
+#tblbar{display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--line2);flex-wrap:wrap;flex:none}
+#tblFilter{width:270px}
+#tblCount{font-size:12px;color:var(--muted);white-space:nowrap}
+#tblwrap{flex:1;overflow:auto;padding:0 18px 18px}
+#tbl{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+#tbl th{position:sticky;top:0;background:#101a2a;text-align:left;padding:8px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap;font-weight:600;color:#c9d6e6;z-index:1}
+#tbl th:hover{color:#fff}
+#tbl th.num,#tbl td.num{text-align:right}
+#tbl th .arrow{margin-left:2px;font-size:10px;color:var(--accent)}
+#tbl td{padding:5px 8px;border-bottom:1px solid var(--line2);white-space:nowrap}
+#tbl tbody tr{cursor:pointer}
+#tbl tbody tr:hover{background:#14213a}
+#tbl tbody tr.sel{background:#1b3355}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px;border:1px solid rgba(255,255,255,.25);flex:none}
+td.note,th.note{max-width:300px;overflow:hidden;text-overflow:ellipsis}
+.flagcell{font-weight:700}
+.flagcell.ok{color:var(--ok)}
+.flagcell.no{color:#c8726c}
+.flagcell.na{color:var(--muted)}
+
+/* ---------- compare modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(4,8,15,.72);display:flex;align-items:center;justify-content:center;z-index:50;padding:24px}
+.modal{width:min(1000px,100%);max-height:min(88vh,900px);background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.55);overflow:hidden}
+.modal-head{display:flex;align-items:center;gap:10px;padding:14px 18px 8px;flex:none}
+.modal-head h2{margin:0;font-size:17px;flex:1}
+.cmp-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:0 18px 10px;flex:none}
+.chk{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);cursor:pointer}
+.chk input{accent-color:var(--accent)}
+.cmp-summary{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 10px;flex:none}
+.sumchip{padding:3px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:12px;color:#c9d6e6}
+.sumchip b{color:#fff}
+.cmp-list{overflow-y:auto;padding:0 18px 16px;flex:1;min-height:60px}
+.cmp-unit{border:1px solid var(--line2);border-radius:10px;margin-bottom:8px;background:#0f1727}
+.cmp-unit-head{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;width:100%;background:none;border:none;color:var(--text);font:inherit;font-size:13px;text-align:left;border-radius:10px}
+.cmp-unit-head:hover{background:#16253c}
+.cmp-unit-head .swatch{margin-right:0}
+.cmp-unit-head .nm{font-weight:600}
+.cmp-unit-head .cd{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.cmp-unit-head .cnt{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.cmp-unit-head .go{color:var(--accent);font-size:12px;white-space:nowrap}
+.cmp-rows{padding:0 12px 8px}
+.cmp-row{display:grid;grid-template-columns:150px 1fr 22px 1fr 96px;gap:8px;align-items:center;font-size:12.5px;padding:3px 0;border-top:1px dashed var(--line2);font-variant-numeric:tabular-nums}
+.cmp-row .k{color:var(--muted)}
+.cmp-row .ar{color:var(--muted);text-align:center}
+.cmp-row .dl{text-align:right;font-family:var(--mono);font-size:12px}
+.dl.up{color:#8fe3ae}
+.dl.down{color:#ffb4a8}
+
+/* ---------- footer ---------- */
+#foot{padding:6px 18px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line2);background:#0a1019;line-height:1.5;flex:none}
+
+@media (max-width:900px){
+  html,body{height:auto}
+  body{overflow:auto;min-height:100vh}
+  .view,#viewTable{overflow:visible}
+  #tblwrap{overflow:visible}
+  #stage{flex-direction:column;flex:none}
+  #chartWrap{flex:none;height:66vh;min-height:340px}
+  #detail{width:auto;max-width:none;border-left:none;border-top:1px solid var(--line);max-height:none;overflow:visible}
+  #detailResize{display:none}
+  .brand h1{white-space:normal}
+}
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <div class="brand">
+    <h1>ICS International Chronostratigraphic Chart</h1>
+    <p class="sub">Interactive explorer of the official chart data · local archive 2023-09 / 2024-12 / 2026-06 · GSSP links from the ICS GSSP database</p>
+  </div>
+  <div class="controls">
+    <label class="ctl" title="Chart snapshot to display">Version
+      <select id="verSel" aria-label="Chart version"></select>
+    </label>
+    <div class="searchbox">
+      <input id="search" type="search" placeholder="Search name or code…" autocomplete="off" spellcheck="false" aria-label="Search units">
+      <ul id="searchList" class="dropdown hidden" role="listbox"></ul>
+    </div>
+    <nav class="tabs" aria-label="Views">
+      <button id="tabTimeline" class="tab active" type="button">Timeline</button>
+      <button id="tabTable" class="tab" type="button">Data table</button>
+    </nav>
+    <button id="btnCompare" class="btn accent" type="button">Compare versions</button>
+  </div>
+</header>
+
+<main id="viewTimeline" class="view">
+  <div id="toolbar">
+    <div class="group" id="presets" role="group" aria-label="Range presets"></div>
+    <div class="group" id="scaleSel" role="group" aria-label="Time scale">
+      <button class="seg active" data-scale="linear" type="button" title="Linear Ma axis">Linear</button>
+      <button class="seg" data-scale="log" type="button" title="Logarithmic axis: log10(1 + Ma)">Log</button>
+    </div>
+    <div class="group">
+      <button class="seg" id="zoomOut" type="button" title="Zoom out">−</button>
+      <button class="seg" id="zoomIn" type="button" title="Zoom in">+</button>
+      <button class="seg" id="zoomReset" type="button" title="Back to the selected range preset">Reset view</button>
+    </div>
+    <div id="rangeReadout" aria-live="off"></div>
+    <div class="spacer"></div>
+    <div id="compareBadge" class="badge hidden"></div>
+  </div>
+  <div id="stage">
+    <div id="chartWrap">
+      <svg id="chart" role="img" aria-label="Chronostratigraphic chart, vertical time axis (younger at top, older at bottom)"></svg>
+      <div id="tip" class="tip hidden"></div>
+    </div>
+    <div id="detailResize" class="hidden" role="separator" aria-orientation="vertical" aria-label="Resize details panel" title="Drag to make the details panel wider or narrower · double-click to reset"><span class="grip"></span></div>
+    <aside id="detail" class="hidden" aria-label="Unit details"></aside>
+  </div>
+  <div id="hint"><b>Scroll</b> = move down / up the time axis (0 Ma at top, older ↓) · <b>Ctrl/⌘ + scroll</b> or − / + = zoom at pointer · drag = pan · <b>click a box</b> = zoom to that unit · <b>click its label or a marker</b> = details &amp; article links · markers: <span class="lg gssp">▲</span> ratified GSSP · <span class="lg gssa">◆</span> ratified GSSA</div>
+</main>
+
+<main id="viewTable" class="view hidden">
+  <div id="tblbar">
+    <input id="tblFilter" type="search" placeholder="Filter by name, code, rank, parent…" autocomplete="off" spellcheck="false" aria-label="Filter table">
+    <select id="tblRank" aria-label="Filter by rank"><option value="">All ranks</option></select>
+    <span id="tblCount"></span>
+    <div class="spacer"></div>
+    <button id="tblExport" class="btn" type="button" title="Download the table as currently filtered and sorted (CSV, UTF-8)">Export CSV</button>
+  </div>
+  <div id="tblwrap">
+    <table id="tbl">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+
+<div id="modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cmpTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="cmpTitle">Compare chart versions</h2>
+      <button id="cmpClose" class="iconbtn" type="button" aria-label="Close comparison" title="Close">✕</button>
+    </div>
+    <div class="cmp-controls">
+      <label class="ctl">From <select id="cmpFrom" aria-label="Compare from version"></select></label>
+      <span class="muted">→</span>
+      <label class="ctl">To <select id="cmpTo" aria-label="Compare to version"></select></label>
+      <label class="chk"><input type="checkbox" id="cmpHighlight" checked> Highlight changed units on the timeline</label>
+      <button id="cmpApply" class="btn accent" type="button">Show on timeline</button>
+    </div>
+    <div id="cmpSummary" class="cmp-summary"></div>
+    <div id="cmpList" class="cmp-list"></div>
+  </div>
+</div>
+
+<footer id="foot">
+  Data: <b>International Chronostratigraphic Chart</b>, International Commission on Stratigraphy (<a href="https://stratigraphy.org/chart/" target="_blank" rel="noopener">stratigraphy.org/chart</a>) · licence CC BY 4.0 © ICS · Cite: Cohen, K.M., Finney, S.C., Gibbard, P.L. &amp; Fan, J.-X. (2013; updated) The ICS International Chronostratigraphic Chart. <i>Episodes</i> 36: 199-204.
+  Snapshots shown: 2023-09 · 2024-12 · 2026-06 from the local archive (data/raw/ics-chart-ttl, fetched 2026-12-30); built 2026-12-30 from data/analysis/ics_units_*.csv and data/derived/ics_version_changes.csv.
+  <span id="footGssp"></span>
+  <br>Interactive explorer and local data archive by <b>Shuhan Zhang</b> (Nanjing University) · Code repository: <a href="https://github.com/zsh-zsh-zsh/ICS_ICC_explorer" target="_blank" rel="noopener">github.com/zsh-zsh-zsh/ICS_ICC_explorer</a>.
+</footer>
+
+<script>
+(function () {
+'use strict';
+const DATA = /*__ICS_DATA__*/null;
+if (!DATA || !DATA.units) {
+  document.body.innerHTML = '<p style="padding:24px">Embedded data missing — rebuild with tools/build_ics_explorer.py.</p>';
+  return;
+}
+
+const $ = function (s, el) { return (el || document).querySelector(s); };
+const $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+/* ---------- constants ---------- */
+const HEADER = 92;       // top column header band (rotated lane names)
+const GUTTER = 72;       // left time ruler
+const MW = 62;           // right GSSP / GSSA marker column
+const PADB = 8;          // bottom padding
+const RANKS = ['Super-Eon', 'Eon', 'Era', 'Period', 'Sub-Period', 'Epoch', 'Age'];
+// Sub-Periods have no column of their own: they are drawn as an inset strip at the Epoch side of the Period column
+const SUB_PERIOD = {frac: 0.42, fs: 12, codeFallback: true};
+const LANES = [
+  {rank: 'Super-Eon', w: 30, fs: 12},
+  {rank: 'Eon', w: 34, fs: 13},
+  {rank: 'Era', w: 38, fs: 13},
+  {rank: 'Period', w: 52, fs: 14},
+  {rank: 'Epoch', w: 54, fs: 13},
+  {rank: 'Age', w: 58, fs: 12, codeFallback: true}
+];
+const LANE_BY_RANK = {}, RANK_ORDER = {};
+LANES.forEach(function (l) { LANE_BY_RANK[l.rank] = l; });
+RANKS.forEach(function (r, i) { RANK_ORDER[r] = i; });
+LANE_BY_RANK['Sub-Period'] = LANE_BY_RANK['Period'];
+const MAX_MA = 4600, MIN_SPAN = 0.002;
+const FONT_FAMILY = '"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif';
+const PRESETS = [
+  {id: 'phan', label: 'Phanerozoic'},
+  {id: 'ceno', label: 'Cenozoic'},
+  {id: 'meso', label: 'Mesozoic'},
+  {id: 'paleo', label: 'Paleozoic'},
+  {id: 'full', label: 'Full · 4600 Ma'}
+];
+const NUM_FIELDS = ['base_ma', 'top_ma', 'base_err', 'top_err'];
+const FIELD_META = {
+  base_ma: {label: 'Base age'}, top_ma: {label: 'Top age'},
+  base_err: {label: 'Base uncertainty'}, top_err: {label: 'Top uncertainty'},
+  name: {label: 'Name'}, color: {label: 'Color'}, parent: {label: 'Parent'}, rank: {label: 'Rank'},
+  gssp: {label: 'GSSP'}, gssa: {label: 'GSSA'}, added: {label: 'Added'}, removed: {label: 'Removed'}
+};
+const FIELD_CAT = {
+  base_ma: 'boundary ages', top_ma: 'boundary ages', base_err: 'uncertainties', top_err: 'uncertainties',
+  name: 'labels', color: 'colours', parent: 'hierarchy', rank: 'ranks',
+  gssp: 'GSSP/GSSA flags', gssa: 'GSSP/GSSA flags', added: 'units added', removed: 'units removed'
+};
+const UNIT_COLS = ['code', 'rank', 'name', 'name_source', 'parent_code', 'children_codes', 'base_ma', 'base_err', 'base_uncertain',
+  'top_ma', 'top_err', 'top_uncertain', 'duration_ma', 'boundary_swapped', 'color', 'gssp', 'gssa', 'order', 'change_note', 'definition'];
+const TBL_COLS = [
+  {key: 'code', label: 'Code'}, {key: 'name', label: 'Name'}, {key: 'rank', label: 'Rank'}, {key: 'parent', label: 'Parent'},
+  {key: 'base', label: 'Base (Ma)', num: true}, {key: 'baseErr', label: '±', num: true},
+  {key: 'top', label: 'Top (Ma)', num: true}, {key: 'topErr', label: '±', num: true},
+  {key: 'dur', label: 'Duration (Ma)', num: true}, {key: 'gssp', label: 'GSSP'}, {key: 'gssa', label: 'GSSA'},
+  {key: 'color', label: 'Color'}, {key: 'note', label: 'Change note', cls: 'note'}
+];
+const GSSP = DATA.gssp || {source: '', fetched: '', def: {}, top: {}, markers: [], rec: {}};
+
+/* ---------- helpers ---------- */
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
+  });
+}
+function rd(v) { return Math.round(v * 10) / 10; }
+function fmtMa(v) { if (v == null || v === '' || isNaN(v)) return '—'; return String(+Number(v).toFixed(6)); }
+function fmtTick(v) { return String(+Number(v).toFixed(4)); }
+function fmtDelta(d) { return (d > 0 ? '+' : '') + String(+d.toFixed(4)); }
+function nstr(v) { return v == null ? '' : String(v); }
+
+function relLum(hex) {
+  const n = parseInt(String(hex).slice(1), 16);
+  const f = function (c) { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f((n >> 16) & 255) + 0.7152 * f((n >> 8) & 255) + 0.0722 * f(n & 255);
+}
+function textColor(hex) {
+  try {
+    const L = relLum(hex);
+    return (L + 0.05) / 0.058 > 1.05 / (L + 0.05) ? '#0b111b' : '#ffffff';
+  } catch (e) { return '#0b111b'; }
+}
+
+const mctx = document.createElement('canvas').getContext('2d');
+const measureCache = new Map();
+function textWidth(s, font) {
+  const k = font + '|' + s;
+  let w = measureCache.get(k);
+  if (w === undefined) { mctx.font = font; w = mctx.measureText(s).width; measureCache.set(k, w); }
+  return w;
+}
+
+/* ---------- data access ---------- */
+const cache = {};
+function unitsOf(v) { return DATA.units[v]; }
+function byCodeOf(v) {
+  if (!cache[v]) {
+    const m = {};
+    DATA.units[v].forEach(function (u) { m[u.code] = u; });
+    cache[v] = m;
+  }
+  return cache[v];
+}
+const pairChanges = {};
+DATA.changes.forEach(function (r) { (pairChanges[r[0] + '|' + r[1]] = pairChanges[r[0] + '|' + r[1]] || []).push(r); });
+
+/* ---------- state ---------- */
+const state = {
+  version: DATA.default_version,
+  view: 'timeline',
+  domain: [0, 538.8],
+  scale: 'linear',
+  preset: 'phan',
+  selected: null,
+  changed: new Set(),
+  compare: null,
+  table: {filter: '', rank: '', key: 'idx', dir: 1}
+};
+const NV = DATA.versions.length;
+let cmpPair = {from: DATA.versions[NV - 2], to: DATA.versions[NV - 1]};
+
+const chartWrap = $('#chartWrap');
+const svg = $('#chart');
+
+/* ---------- boundary flags per chart version (GSSP/GSSA flags of every unit sharing a boundary) ---------- */
+const BFLAGS = {};
+(function () {
+  DATA.versions.forEach(function (v) {
+    const units = unitsOf(v), fl = {};
+    if (!GSSP.def || !Object.keys(GSSP.def).length) { BFLAGS[v] = fl; return; }
+    units.forEach(function (u) {
+      const bc = GSSP.def[u.code];
+      if (!bc) return;
+      const f = fl[bc] || (fl[bc] = {gssp: 'NA', gssa: 'NA'});
+      ['gssp', 'gssa'].forEach(function (k) {
+        if (u[k] === 'TRUE') f[k] = 'TRUE';
+        else if (u[k] === 'FALSE' && f[k] !== 'TRUE') f[k] = 'FALSE';
+      });
+    });
+    BFLAGS[v] = fl;
+  });
+})();
+
+/* old boundary unit objects have raw base/top; the physical base is always the older (larger) value */
+function boundaryAge(u) { return Math.max(u.base, u.top); }
+
+/* ---------- scale mapping (vertical: y grows with age, 0 Ma at top) ---------- */
+function uOf(ma) { return state.scale === 'log' ? Math.log10(1 + ma) : ma; }
+function invU(x) { return state.scale === 'log' ? Math.pow(10, x) - 1 : x; }
+function plotSize() {
+  const cw = Math.max(360, chartWrap.clientWidth || 0);
+  const ch = Math.max(240, chartWrap.clientHeight || 0);
+  const plotW = Math.max(120, cw - GUTTER - MW);
+  const plotH = Math.max(100, ch - HEADER - PADB);
+  return {W: cw, H: ch, plotW: plotW, plotH: plotH};
+}
+
+function clampDomain(lo, hi) {
+  if (!(hi > lo)) hi = lo + MIN_SPAN;
+  lo = Math.max(0, lo); hi = Math.min(MAX_MA, hi);
+  if (hi - lo < MIN_SPAN) {
+    const c = (lo + hi) / 2;
+    lo = Math.max(0, Math.min(MAX_MA - MIN_SPAN, c - MIN_SPAN / 2));
+    hi = lo + MIN_SPAN;
+  }
+  if (hi - lo > MAX_MA) { lo = 0; hi = MAX_MA; }
+  return [lo, hi];
+}
+
+function presetDomain(id) {
+  const by = byCodeOf(state.version);
+  const older = function (c) { const u = by[c]; return u ? Math.max(u.base, u.top) : 0; };
+  switch (id) {
+    case 'phan': return [0, older('PH') || 538.8];
+    case 'ceno': return [0, older('CZ') || 66];
+    case 'meso': return [older('CZ'), older('MZ')];
+    case 'paleo': return [older('MZ'), older('PZ')];
+    case 'full': return [0, MAX_MA];
+  }
+  return [0, MAX_MA];
+}
+
+function applyPreset(id) {
+  const d = presetDomain(id);
+  state.domain = clampDomain(d[0], d[1]);
+  state.preset = id;
+  scheduleRender();
+  updateToolbar();
+}
+
+function setDomain(lo, hi, preset) {
+  state.domain = clampDomain(lo, hi);
+  state.preset = preset || null;
+  scheduleRender();
+  updateToolbar();
+}
+
+function zoomAtPy(py, factor) {
+  const ps = plotSize();
+  const lo = state.domain[0], hi = state.domain[1];
+  const uLo = uOf(lo), uHi = uOf(hi), span = uHi - uLo;
+  const f = Math.min(1, Math.max(0, (py - HEADER) / ps.plotH));
+  const uc = uLo + f * span;
+  let nLo = invU(uc - f * span * factor);
+  let nHi = invU(uc + (1 - f) * span * factor);
+  if (state.scale === 'log') { nLo = Math.max(0, nLo); nHi = Math.max(0, nHi); }
+  if (nHi - nLo < MIN_SPAN) { const c = (lo + hi) / 2; nLo = c - MIN_SPAN / 2; nHi = c + MIN_SPAN / 2; }
+  setDomain(nLo, nHi, null);
+}
+
+function panPixels(dyPx, baseDomain) {
+  const d = baseDomain || state.domain;
+  const ps = plotSize();
+  const uLo = uOf(d[0]), uHi = uOf(d[1]), span = uHi - uLo;
+  const du = dyPx * span / ps.plotH;
+  let nLo = uLo - du, nHi = uHi - du;
+  const uMax = uOf(MAX_MA);
+  if (nLo < 0) { nLo = 0; nHi = span; }
+  if (nHi > uMax) { nHi = uMax; nLo = uMax - span; }
+  state.domain = [Math.max(0, invU(nLo)), invU(nHi)];
+  state.preset = null;
+  scheduleRender();
+  updateToolbar();
+}
+
+/* ---------- ticks ---------- */
+function linearTicks(lo, hi, plotH) {
+  const span = hi - lo;
+  if (!(span > 0)) return [];
+  const target = Math.max(3, Math.floor(plotH / 70));
+  const raw = span / target;
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const n = raw / mag;
+  const step = (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * mag;
+  const k0 = Math.ceil(lo / step - 1e-9), k1 = Math.floor(hi / step + 1e-9);
+  const out = [];
+  for (let k = k0; k <= k1; k++) out.push(+(k * step).toPrecision(12));
+  return out;
+}
+const LOG_TICK_PREF = [0, 1000, 100, 10, 1, 0.1, 0.01, 0.001, 2000, 3000, 4000, 500, 200, 50, 20, 5, 2, 0.5, 0.2, 0.05, 0.02, 0.005, 0.002, 0.0005, 0.0002];
+function logTicks(lo, hi, yOf) {
+  const chosen = [];
+  const minGap = 64;
+  LOG_TICK_PREF.forEach(function (t) {
+    if (t < lo - 1e-12 || t > hi + 1e-12) return;
+    const y = yOf(t);
+    for (let i = 0; i < chosen.length; i++) if (Math.abs(yOf(chosen[i]) - y) < minGap) return;
+    chosen.push(t);
+  });
+  return chosen.sort(function (a, b) { return a - b; });
+}
+
+/* ---------- label fitting inside a lane column ---------- */
+function fitLabel(un, ln, availW, availH) {
+  const sizes = ln.fs - 2 >= 10 ? [ln.fs, ln.fs - 2] : [ln.fs];
+  for (let s = 0; s < sizes.length; s++) {
+    const fs = sizes[s], font = '600 ' + fs + 'px ' + FONT_FAMILY;
+    const lh = fs * 1.12;
+    if (availH >= fs + 1 && textWidth(un.name, font) <= availW) return {lines: [un.name], fs: fs};
+    const words = un.name.split(' ');
+    if (words.length > 1 && availH >= 2 * lh + 1) {
+      let best = null;
+      for (let k = 1; k < words.length; k++) {
+        const l1 = words.slice(0, k).join(' '), l2 = words.slice(k).join(' ');
+        const m = Math.max(textWidth(l1, font), textWidth(l2, font));
+        if (m <= availW && (!best || m < best.m)) best = {m: m, l1: l1, l2: l2};
+      }
+      if (best) return {lines: [best.l1, best.l2], fs: fs};
+    }
+    if (ln.codeFallback && availH >= fs + 1 && textWidth(un.code, font) <= availW) return {lines: [un.code], fs: fs};
+  }
+  return null;
+}
+
+/* ---------- render timeline ---------- */
+let rafPending = false;
+function scheduleRender() {
+  if (rafPending) return;
+  rafPending = true;
+  requestAnimationFrame(function () { rafPending = false; render(); });
+}
+
+function render() {
+  const ps = plotSize();
+  const W = ps.W, H = ps.H, plotW = ps.plotW, plotH = ps.plotH;
+  const plotR = GUTTER + plotW;
+  const lo = state.domain[0], hi = state.domain[1];
+  const uLo = uOf(lo), uHi = uOf(hi), span = uHi - uLo;
+  const yOf = function (ma) { return HEADER + (uOf(ma) - uLo) / span * plotH; };
+  const wtot = LANES.reduce(function (a, l) { return a + l.w; }, 0);
+  let lx = GUTTER;
+  LANES.forEach(function (ln) { ln.x = lx; ln.pw = ln.w / wtot * plotW; lx += ln.pw; });
+  const by = byCodeOf(state.version);
+  const units = unitsOf(state.version);
+  const out = [];
+  out.push('<defs><clipPath id="plotClip"><rect x="' + GUTTER + '" y="' + HEADER + '" width="' + plotW + '" height="' + plotH + '"></rect></clipPath>' +
+    '<clipPath id="mkClip"><rect x="' + plotR + '" y="' + HEADER + '" width="' + MW + '" height="' + plotH + '"></rect></clipPath></defs>');
+  out.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#0b111b"></rect>');
+  out.push('<rect x="0" y="0" width="' + W + '" height="' + HEADER + '" class="headerbg"></rect>');
+  LANES.forEach(function (ln, i) {
+    out.push('<rect x="' + rd(ln.x) + '" y="' + HEADER + '" width="' + rd(ln.pw) + '" height="' + plotH + '" class="lanebg' + (i % 2 ? ' alt' : '') + '"></rect>');
+  });
+  out.push('<rect x="0" y="0" width="' + GUTTER + '" height="' + H + '" class="gutterbg"></rect>');
+  out.push('<rect x="' + plotR + '" y="' + HEADER + '" width="' + MW + '" height="' + plotH + '" class="markbg"></rect>');
+  LANES.forEach(function (ln, i) {
+    if (i < LANES.length - 1) out.push('<line x1="' + rd(ln.x + ln.pw) + '" y1="' + HEADER + '" x2="' + rd(ln.x + ln.pw) + '" y2="' + H + '" class="lanesep"></line>');
+  });
+  out.push('<line x1="' + (GUTTER + 0.5) + '" y1="0" x2="' + (GUTTER + 0.5) + '" y2="' + H + '" class="axisline"></line>');
+  out.push('<line x1="' + (plotR + 0.5) + '" y1="' + HEADER + '" x2="' + (plotR + 0.5) + '" y2="' + H + '" class="axisline"></line>');
+  out.push('<line x1="0" y1="' + (HEADER + 0.5) + '" x2="' + W + '" y2="' + (HEADER + 0.5) + '" class="axisline"></line>');
+  // header labels (rotated column titles + ruler title)
+  out.push('<text x="8" y="' + (HEADER - 12) + '" class="gutterlabel">Time (Ma)</text>');
+  LANES.forEach(function (ln) {
+    const cx = rd(ln.x + ln.pw / 2);
+    out.push('<text class="collabel" x="' + cx + '" y="' + (HEADER - 10) + '" transform="rotate(-90 ' + cx + ' ' + (HEADER - 10) + ')">' + ln.rank + '</text>');
+  });
+  out.push('<text class="collabel" x="' + rd(plotR + MW / 2) + '" y="' + (HEADER - 10) + '" transform="rotate(-90 ' + rd(plotR + MW / 2) + ' ' + (HEADER - 10) + ')">GSSP / GSSA</text>');
+  // ticks along the vertical ruler
+  const ticks = state.scale === 'linear' ? linearTicks(lo, hi, plotH) : logTicks(lo, hi, yOf);
+  ticks.forEach(function (t) {
+    const y = yOf(t);
+    if (y < HEADER - 0.5 || y > HEADER + plotH + 0.5) return;
+    const yr = rd(y);
+    out.push('<line x1="' + GUTTER + '" y1="' + yr + '" x2="' + plotR + '" y2="' + yr + '" class="gridline"></line>');
+    out.push('<line x1="' + (GUTTER - 5) + '" y1="' + yr + '" x2="' + GUTTER + '" y2="' + yr + '" class="tickmark"></line>');
+    let ty = y;
+    if (y - HEADER < 9) ty = y + 9;
+    else if (HEADER + plotH - y < 9) ty = y - 9;
+    out.push('<text x="' + (GUTTER - 8) + '" y="' + rd(ty) + '" text-anchor="end" class="ticklabel">' + fmtTick(t) + '</text>');
+  });
+  // units: vertical bars per rank column, older toward the bottom.
+  // Sub-Period cells share the Period column as an inset strip, so Period cells are drawn first.
+  const subParents = {};
+  units.forEach(function (un) { if (un.rank === 'Sub-Period' && un.parent) subParents[un.parent] = true; });
+  const rects = [], labels = [];
+  const ordered = units.filter(function (un) { return un.rank !== 'Sub-Period'; })
+    .concat(units.filter(function (un) { return un.rank === 'Sub-Period'; }));
+  ordered.forEach(function (un) {
+    const ln = LANE_BY_RANK[un.rank];
+    if (!ln || un.base == null || un.top == null) return;
+    const isSub = un.rank === 'Sub-Period';
+    const a = Math.min(un.base, un.top), b = Math.max(un.base, un.top);   // a = younger age (top of cell), b = older age (base of cell)
+    const yT = yOf(a), yB = yOf(b);
+    if (yB <= HEADER || yT >= HEADER + plotH) return;
+    const h = yB - yT;
+    if (h <= 0) return;
+    const subW = ln.pw * SUB_PERIOD.frac;
+    const x0 = isSub ? ln.x + ln.pw - subW + 2 : ln.x + 1;   // sub-period strip sits on the Epoch side (right edge) of the Period column
+    const cw = isSub ? subW - 4 : ln.pw - 2;
+    if (cw <= 0) return;
+    let cls = 'cell' + (isSub ? ' sp' : '');
+    if (state.changed.has(un.code)) cls += ' chg';
+    if (un.code === state.selected) cls += ' sel';
+    rects.push('<rect class="' + cls + '" data-code="' + esc(un.code) + '" x="' + rd(x0) + '" y="' + rd(yT) + '" width="' + rd(Math.max(cw, 0.6)) + '" height="' + rd(Math.max(h, 0.6)) + '" rx="1.5" fill="' + esc(un.color) + '"></rect>');
+    // Periods holding Sub-Periods keep their label in the open left part of the column
+    const style = isSub ? SUB_PERIOD : ln;
+    const labX0 = isSub ? x0 : ln.x;
+    const labW = isSub ? cw : (subParents[un.code] ? ln.pw - subW : ln.pw);
+    const visT = Math.max(yT, HEADER), visB = Math.min(yB, HEADER + plotH);
+    const lab = fitLabel(un, style, labW - 6, visB - visT - 3);
+    if (lab) {
+      const cx = labX0 + labW / 2, cy = (visT + visB) / 2;   // centre in the visible slice of the cell
+      const lh = lab.fs * 1.12;
+      const fill = textColor(un.color);
+      lab.lines.forEach(function (line, i) {
+        const ly = cy + (i - (lab.lines.length - 1) / 2) * lh + 0.5;
+        labels.push('<text class="celllabel" data-code="' + esc(un.code) + '" x="' + rd(cx) + '" y="' + rd(ly) + '" text-anchor="middle" dominant-baseline="central" font-size="' + lab.fs + '" font-weight="600" fill="' + fill + '">' + esc(line) + '</text>');
+      });
+    }
+  });
+  out.push('<g clip-path="url(#plotClip)">' + rects.join('') + labels.join('') + '</g>');
+  // GSSP / GSSA markers at boundary ages
+  const mks = [];
+  const mcx = plotR + MW / 2;
+  if (GSSP.markers && GSSP.markers.length) {
+    GSSP.markers.forEach(function (m) {
+      const bu = by[m.code];
+      if (!bu || bu.base == null || bu.top == null) return;
+      let y = yOf(boundaryAge(bu));
+      if (y < HEADER - 9 || y > HEADER + plotH + 9) return;
+      y = Math.min(HEADER + plotH - 6.5, Math.max(HEADER + 6.5, y));   // never half-clip a shape at the plot edge
+      let shape;
+      if (m.kind === 'gssp') {
+        shape = '<polygon class="mkshape gssp" points="' + rd(mcx - 6) + ',' + rd(y) + ' ' + rd(mcx + 5) + ',' + rd(y - 5.2) + ' ' + rd(mcx + 5) + ',' + rd(y + 5.2) + '"></polygon>';
+      } else {
+        shape = '<polygon class="mkshape gssa" points="' + rd(mcx) + ',' + rd(y - 5.6) + ' ' + rd(mcx + 5.6) + ',' + rd(y) + ' ' + rd(mcx) + ',' + rd(y + 5.6) + ' ' + rd(mcx - 5.6) + ',' + rd(y) + '"></polygon>';
+      }
+      mks.push('<g class="mk' + (m.code === state.selected ? ' sel' : '') + '" data-code="' + esc(m.code) + '" data-mk="' + m.kind + '"><rect class="mk-hit" pointer-events="all" x="' + rd(mcx - 15) + '" y="' + rd(y - 9) + '" width="30" height="18"></rect>' + shape + '</g>');
+    });
+  }
+  out.push('<g clip-path="url(#mkClip)">' + mks.join('') + '</g>');
+  svg.setAttribute('width', W);
+  svg.setAttribute('height', H);
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.innerHTML = out.join('');
+  updateReadout();
+}
+
+function updateReadout() {
+  const lo = state.domain[0], hi = state.domain[1];
+  $('#rangeReadout').textContent = fmtTick(hi) + ' – ' + fmtTick(lo) + ' Ma · span ' + fmtTick(hi - lo) + ' Ma';
+}
+
+function updateToolbar() {
+  $$('#presets [data-preset]').forEach(function (b) { b.classList.toggle('active', b.dataset.preset === state.preset); });
+  $$('#scaleSel [data-scale]').forEach(function (b) { b.classList.toggle('active', b.dataset.scale === state.scale); });
+  const badge = $('#compareBadge');
+  if (state.compare) {
+    badge.classList.remove('hidden');
+    badge.innerHTML = 'Highlighting <b>' + state.changed.size + '</b> changed units · ' + esc(state.compare.from) + ' → ' + esc(state.compare.to) + ' <button type="button" id="clearCmp" title="Remove the highlight">✕ clear</button>';
+  } else {
+    badge.classList.add('hidden');
+    badge.innerHTML = '';
+  }
+}
+
+/* ---------- selection / detail ---------- */
+function selectUnit(code) {
+  state.selected = code;
+  renderDetail();
+  scheduleRender();
+}
+
+function frameUnit(code) {
+  const un = byCodeOf(state.version)[code];
+  if (!un) return;
+  const a = Math.min(un.base, un.top), b = Math.max(un.base, un.top);
+  const d = Math.max(b - a, MIN_SPAN);
+  const pad = d * 0.30;
+  setDomain(Math.max(0, a - pad), Math.min(MAX_MA, b + pad), null);
+}
+
+function zoomToUnit(code) {
+  const un = byCodeOf(state.version)[code];
+  if (!un) return;
+  state.selected = code;
+  frameUnit(code);
+  renderDetail();
+}
+
+function numField(f) { return NUM_FIELDS.indexOf(f) !== -1; }
+
+function valHtml(ver, f, v) {
+  if (f === 'color') return '<span class="swatch" style="background:' + esc(v) + '"></span><span class="mono">' + esc(v) + '</span>';
+  if (f === 'parent') {
+    const p = byCodeOf(ver)[v];
+    return p ? esc(p.name) + ' <span class="mono">(' + esc(v) + ')</span>' : esc(v);
+  }
+  if (f === 'gssp' || f === 'gssa') return v === 'TRUE' ? 'ratified' : v === 'FALSE' ? 'not ratified' : 'n/a';
+  if (f === 'base_err' || f === 'top_err') return '± ' + fmtMa(Number(v));
+  if (numField(f)) return fmtMa(Number(v));
+  return esc(v);
+}
+
+function historyRow(a, b, r) {
+  const f = r[3];
+  const meta = FIELD_META[f] || {label: f};
+  const d = numField(f) && r[6] != null ? Number(r[6]) : null;
+  const dtxt = d == null ? '' : '<span class="delta ' + (d > 0 ? 'up' : 'down') + '">' + fmtDelta(d) + '</span>';
+  return '<div class="hrow"><span class="hk">' + meta.label + '</span>' + valHtml(a, f, r[4]) + ' → ' + valHtml(b, f, r[5]) + ' ' + dtxt + '</div>';
+}
+
+function versionHistory(code) {
+  const vs = DATA.versions;
+  const blocks = [];
+  let any = false;
+  for (let i = 0; i + 1 < vs.length; i++) {
+    const a = vs[i], b = vs[i + 1];
+    const rows = (pairChanges[a + '|' + b] || []).filter(function (r) { return r[2] === code; });
+    if (rows.length) any = true;
+    blocks.push('<div class="hblock"><div class="pair">' + a + ' → ' + b + '</div>' + (rows.length ? rows.map(function (r) { return historyRow(a, b, r); }).join('') : '<div class="hnone">No change</div>') + '</div>');
+  }
+  if (!any) return '<div class="hnone">No differences between the archived versions (' + vs.join(' → ') + ').</div>';
+  return blocks.join('');
+}
+
+function flagInfo(kind, v) {
+  if (kind === 'gssp') {
+    if (v === 'TRUE') return {cls: 'ok', txt: 'GSSP ratified'};
+    if (v === 'FALSE') return {cls: 'no', txt: 'GSSP not yet ratified'};
+    return {cls: 'na', txt: 'GSSP flags not recorded in this snapshot'};
+  }
+  if (v === 'TRUE') return {cls: 'ok', txt: 'GSSA ratified'};
+  if (v === 'FALSE') return {cls: 'no', txt: 'No GSSA'};
+  return {cls: 'na', txt: 'GSSA flags not recorded in this snapshot'};
+}
+
+function flagWord(v) { return v === 'TRUE' ? 'ratified' : v === 'FALSE' ? 'not ratified' : 'n/a'; }
+
+function mkGlyph(kind) {
+  return '<span class="glyph ' + kind + '" title="' + (kind === 'gssp' ? 'Ratified GSSP' : 'Ratified GSSA') + '">' + (kind === 'gssp' ? '▲' : '◆') + '</span>';
+}
+
+/* one boundary (base of boundary unit bc): GSSP/GSSA record, defining reference, age derivation, page references */
+function boundaryBlockHtml(bc) {
+  const by = byCodeOf(state.version), bu = by[bc];
+  if (!bu) return '';
+  const r = GSSP.rec ? GSSP.rec[bc] : null;
+  const fl = (BFLAGS[state.version] || {})[bc] || {gssp: 'NA', gssa: 'NA'};
+  let s = '<div class="gb">';
+  s += '<div class="gb-where"><span class="muted">Boundary unit</span> <button type="button" class="crumb" data-goto="' + esc(bc) + '">' + esc(bu.name) + '</button> <span class="mono">' + esc(bc) + '</span></div>';
+  if (r) {
+    const cls = r.sclass === 'ratified' ? 'ok' : r.sclass === 'proposed' ? 'prop' : 'na';
+    const kindTxt = r.sec === 'GSSP' ? 'GSSP' : 'GSSA';
+    const mark = r.sclass !== 'proposed' ? mkGlyph(r.sec === 'GSSP' ? 'gssp' : 'gssa') + ' ' : '';
+    s += '<div class="grow">' + mark + '<span class="gflag ' + cls + '">' + kindTxt + ' · ' + esc(r.status) + '</span>';
+    if (r.page) s += '<a class="gpage" href="' + esc(r.page) + '" target="_blank" rel="noopener" title="' + esc(r.title || ('GSSP page: ' + r.name)) + '">GSSP page ↗</a>';
+    s += '</div>';
+    if (r.sclass === 'proposed' && (r.sec === 'GSSP' ? fl.gssp === 'TRUE' : fl.gssa === 'TRUE')) {
+      s += '<div class="gnote">Note: the chart flags a ratified ' + kindTxt + ' at this boundary, while the GSSP database still lists this record as “' + esc(r.status) + '”.</div>';
+    }
+    const rows = [];
+    if (r.loc) rows.push(['Location', esc(r.loc)]);
+    if (r.coords) rows.push(['Coordinates (lon, lat)', '<span class="mono">' + esc(r.coords) + '</span>']);
+    if (r.level) rows.push(['Boundary level', esc(r.level)]);
+    if (r.events) rows.push(['Correlation events', esc(r.events)]);
+    if (rows.length) s += '<dl class="gfields">' + rows.map(function (kv) { return '<div><dt>' + kv[0] + '</dt><dd>' + kv[1] + '</dd></div>'; }).join('') + '</dl>';
+    if (r.refs && r.refs.length) {
+      s += '<div class="gline"><span class="gk">Defining reference</span><span class="grefchips">' + r.refs.map(function (x) {
+        return '<a class="refchip" href="' + esc(x[1]) + '" target="_blank" rel="noopener" title="' + esc(x[1]) + '">' + esc(x[0]) + ' ↗</a>';
+      }).join('') + '</span></div>';
+    } else if (r.refText) {
+      s += '<div class="gline"><span class="gk">Reference in database</span>' + esc(r.refText) + '</div>';
+    }
+    if (r.ageNote) {
+      s += '<div class="gline"><span class="gk">Age derivation</span><div class="gage">' + esc(r.ageNote) + '</div></div>';
+    } else if (r.page) {
+      s += '<div class="gline"><span class="gk">Age derivation</span><span class="muted">The GSSP page has no “Notes on Derivation of Age”.</span></div>';
+    }
+    if (!r.page) s += '<div class="gnote">No dedicated page for this record on stratigraphy.org/gssps' + (r.sec === 'GSSA' ? ' (GSSA records are listed without a stage page).' : '.') + '</div>';
+    if (r.pageRefs && r.pageRefs.length) {
+      s += '<details class="grefs"><summary>References on the GSSP page (' + r.pageRefs.length + ')</summary><div class="pref">' + r.pageRefs.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div></details>';
+    }
+  } else if (fl.gssp === 'TRUE') {
+    s += '<div class="callout"><b>The chart flags a ratified GSSP at this boundary</b>, but the GSSP database snapshot (' + esc(GSSP.fetched) + ') has no record for it — no defining reference is available there.</div>';
+  } else if (fl.gssa === 'TRUE') {
+    s += '<div class="callout"><b>The chart flags a ratified GSSA at this boundary</b>, but the GSSP database snapshot (' + esc(GSSP.fetched) + ') has no record for it.</div>';
+  } else if (state.version === DATA.default_version) {
+    s += '<div class="gnone">No GSSP / GSSA record for this boundary in the GSSP database. Chart flags: GSSP ' + flagWord(fl.gssp) + ', GSSA ' + flagWord(fl.gssa) + '. Numeric ages here are those given by the chart itself.</div>';
+  } else {
+    s += '<div class="gnone">No GSSP / GSSA record for this boundary in the GSSP database snapshot (' + esc(GSSP.fetched) + ').</div>';
+  }
+  s += '</div>';
+  return s;
+}
+
+function renderDetail() {
+  const det = $('#detail'), rz = $('#detailResize');
+  const code = state.selected;
+  const by = code ? byCodeOf(state.version) : null;
+  const un = by ? by[code] : null;
+  if (!un) { det.classList.add('hidden'); det.innerHTML = ''; rz.classList.add('hidden'); return; }
+  det.classList.remove('hidden');
+  rz.classList.remove('hidden');
+
+  const chain = [];
+  let cur = un.parent;
+  while (cur && by[cur]) { chain.unshift(by[cur]); cur = by[cur].parent; }
+  const crumbHtml = chain.map(function (p) {
+    return '<button type="button" class="crumb" data-goto="' + esc(p.code) + '" title="' + esc(p.rank) + '">' + esc(p.name) + '</button><span class="sep">›</span>';
+  }).join('') + '<span class="cur">' + esc(un.name) + '</span>';
+
+  const kids = (un.children || []).map(function (c) { return by[c]; }).filter(Boolean);
+  const kidsHtml = kids.length ? kids.map(function (k) {
+    return '<button type="button" class="chip" data-goto="' + esc(k.code) + '" title="' + esc(k.rank) + ' · ' + fmtTick(k.base) + '–' + fmtTick(k.top) + ' Ma"><span class="dot" style="background:' + esc(k.color) + '"></span>' + esc(k.name) + '<span class="cc">' + esc(k.code) + '</span></button>';
+  }).join('') : '<span class="muted">No sub-units.</span>';
+
+  const fg = flagInfo('gssp', un.gssp), fa = flagInfo('gssa', un.gssa);
+
+  let s = '';
+  s += '<div class="d-head"><span class="d-swatch" style="background:' + esc(un.color) + '"></span><h2>' + esc(un.name) + '</h2><button type="button" class="iconbtn" data-act="close" aria-label="Close details" title="Close">✕</button></div>';
+  s += '<div class="d-sub">' + esc(un.rank) + ' · code <span class="mono">' + esc(un.code) + '</span><span class="verchip" title="Snapshot shown">' + esc(state.version) + '</span></div>';
+  if (un.src === 'iri-fallback') s += '<div class="d-src">No English prefLabel in this snapshot; the name is composed from the unit IRI.</div>';
+  else if (un.src === 'prefLabel@en+parent') s += '<div class="d-src">Short prefLabel expanded with the parent name for display.</div>';
+
+  s += '<div class="d-stats">';
+  s += '<div class="stat"><div class="k">Base (older)</div><div class="v">' + (un.baseUnc ? '~' : '') + fmtMa(un.base) + '<span class="u"> Ma</span></div><div class="s">' + (un.baseErr != null ? '± ' + fmtMa(un.baseErr) + ' Ma' : '') + '</div></div>';
+  s += '<div class="stat"><div class="k">Top (younger)</div><div class="v">' + (un.topUnc ? '~' : '') + fmtMa(un.top) + '<span class="u"> Ma</span></div><div class="s">' + (un.topErr != null ? '± ' + fmtMa(un.topErr) + ' Ma' : '') + '</div></div>';
+  s += '<div class="stat"><div class="k">Duration</div><div class="v">' + fmtMa(un.dur) + '<span class="u"> Ma</span></div><div class="s"></div></div>';
+  s += '</div>';
+
+  s += '<div class="sec"><h3>Position in the hierarchy</h3><div class="crumbs">' + crumbHtml + '</div></div>';
+  s += '<div class="sec"><h3>Contains (' + kids.length + ')</h3><div class="chips">' + kidsHtml + '</div></div>';
+  s += '<div class="sec"><h3>Boundary definition</h3><div class="flags"><span class="flag ' + fg.cls + '">' + fg.txt + '</span><span class="flag ' + fa.cls + '">' + fa.txt + '</span></div></div>';
+
+  if (GSSP.def && by[GSSP.def[un.code]]) {
+    const bc = GSSP.def[un.code];
+    s += '<div class="sec"><h3>GSSP / GSSA · definition &amp; age sources</h3>';
+    s += '<div class="d-src">ICS GSSP database snapshot ' + esc(GSSP.fetched) + ', matched to chart boundary units.' + (state.version !== DATA.default_version ? ' The database is not versioned; records are shown for reference with the ' + esc(state.version) + ' chart.' : '') + '</div>';
+    s += '<div class="bsub">Base boundary · ' + fmtMa(boundaryAge(by[bc])) + ' Ma</div>' + boundaryBlockHtml(bc);
+    const tc = GSSP.top ? GSSP.top[un.code] : null;
+    if (tc && by[tc]) s += '<div class="bsub">Top boundary · ' + fmtMa(boundaryAge(by[tc])) + ' Ma</div>' + boundaryBlockHtml(tc);
+    s += '</div>';
+  }
+
+  if (un.note) s += '<div class="callout"><b>Change note</b> · ' + esc(un.note) + '</div>';
+  if (un.swapped) s += '<div class="callout warn"><b>Boundary values reversed in this snapshot.</b> hasBeginning = ' + fmtMa(un.base) + ' Ma, hasEnd = ' + fmtMa(un.top) + ' Ma. The timeline draws the corrected span ' + fmtMa(Math.min(un.base, un.top)) + '–' + fmtMa(Math.max(un.base, un.top)) + ' Ma.</div>';
+  s += '<div class="sec"><h3>Version history</h3>' + versionHistory(un.code) + '</div>';
+  if (un.def) s += '<div class="sec"><h3>Definition</h3><p class="def">' + esc(un.def) + '</p></div>';
+  s += '<div class="d-actions"><button type="button" class="btn accent" data-act="zoom">Zoom to unit</button></div>';
+  det.innerHTML = s;
+}
+
+/* ---------- tooltip ---------- */
+let tipKey = null, tipCode = null, tipVer = null, tipMk = null;
+function hideTip() {
+  $('#tip').classList.add('hidden');
+  tipKey = null; tipCode = null; tipVer = null; tipMk = null;
+}
+function showTip(code, cx, cy, mk) {
+  const un = byCodeOf(state.version)[code];
+  if (!un) return;
+  const tip = $('#tip');
+  const key = code + '|' + state.version + '|' + (mk || '');
+  if (tipKey !== key) {
+    tipKey = key;
+    let h;
+    if (mk) {
+      const r = GSSP.rec ? GSSP.rec[code] : null;
+      const kname = mk === 'gssp' ? 'GSSP' : 'GSSA';
+      h = '<strong>' + esc(r ? r.name : un.name) + ' · ' + kname + '</strong>';
+      h += '<div class="tipm">Base of ' + esc(un.name) + ' · ' + fmtMa(boundaryAge(un)) + ' Ma</div>';
+      if (r) {
+        h += '<div>' + kname + ' · ' + esc(r.status) + (r.sclass === 'proposed' ? ' (chart flags ratified ' + kname + ')' : '') + '</div>';
+        if (r.refs && r.refs.length) h += '<div class="tipm">Defining reference: ' + esc(r.refs.map(function (x) { return x[0]; }).join('; ')) + '</div>';
+        h += '<div class="tipm">Click for location, age derivation &amp; links</div>';
+      } else {
+        h += '<div class="tipm">Chart marks a ratified GSSP here; no record in the GSSP database snapshot (' + esc(GSSP.fetched) + ')</div>';
+      }
+    } else {
+      h = '<strong>' + esc(un.name) + '</strong>';
+      h += '<div class="tipm">' + esc(un.rank) + ' · ' + esc(un.code) + (state.changed.has(code) ? ' · <span style="color:#ffd166">changed in comparison</span>' : '') + '</div>';
+      h += '<div>Base ' + (un.baseUnc ? '~' : '') + fmtMa(un.base) + (un.baseErr != null ? ' ± ' + fmtMa(un.baseErr) : '') + ' Ma · Top ' + (un.topUnc ? '~' : '') + fmtMa(un.top) + (un.topErr != null ? ' ± ' + fmtMa(un.topErr) : '') + ' Ma</div>';
+      h += '<div class="tipm">Duration ' + fmtMa(un.dur) + ' Ma' + (un.gssp === 'TRUE' ? ' · GSSP ratified' : un.gssa === 'TRUE' ? ' · GSSA ratified' : '') + '</div>';
+      h += '<div class="tipm">Click the box to zoom · click the label for details</div>';
+    }
+    tip.innerHTML = h;
+  }
+  tip.classList.remove('hidden');
+  const wr = chartWrap.getBoundingClientRect();
+  let x = cx - wr.left + 14, y = cy - wr.top + 16;
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  if (x + tw > wr.width - 6) x = cx - wr.left - tw - 12;
+  if (y + th > wr.height - 6) y = cy - wr.top - th - 12;
+  if (x < 4) x = 4;
+  if (y < 4) y = 4;
+  tip.style.left = x + 'px';
+  tip.style.top = y + 'px';
+}
+
+/* ---------- versions ---------- */
+function setVersion(v) {
+  if (v === state.version) return;
+  state.version = v;
+  if (state.preset) {
+    const d = presetDomain(state.preset);
+    state.domain = clampDomain(d[0], d[1]);
+  }
+  if (state.selected && !byCodeOf(v)[state.selected]) state.selected = null;
+  $('#verSel').value = v;
+  renderDetail();
+  updateToolbar();
+  if (state.view === 'table') renderTable(); else scheduleRender();
+}
+
+function setView(v) {
+  state.view = v;
+  $('#viewTimeline').classList.toggle('hidden', v !== 'timeline');
+  $('#viewTable').classList.toggle('hidden', v !== 'table');
+  $('#tabTimeline').classList.toggle('active', v === 'timeline');
+  $('#tabTable').classList.toggle('active', v === 'table');
+  if (v === 'table') renderTable(); else scheduleRender();
+}
+
+/* ---------- compare ---------- */
+function clearCompare() { state.compare = null; state.changed = new Set(); }
+function markCompare(a, b) {
+  const rows = pairChanges[a + '|' + b] || [];
+  state.compare = {from: a, to: b};
+  state.changed = new Set(rows.map(function (r) { return r[2]; }));
+}
+
+function openCompare() {
+  $('#cmpFrom').value = cmpPair.from;
+  $('#cmpTo').value = cmpPair.to;
+  renderCompare();
+  $('#modal').classList.remove('hidden');
+  $('#cmpClose').focus();
+}
+function closeCompare() { $('#modal').classList.add('hidden'); }
+
+function renderCompare() {
+  const a = $('#cmpFrom').value, b = $('#cmpTo').value;
+  cmpPair = {from: a, to: b};
+  const sum = $('#cmpSummary'), list = $('#cmpList');
+  if (a === b) {
+    sum.innerHTML = '<span class="sumchip">Pick two different versions to see what changed.</span>';
+    list.innerHTML = '';
+    return;
+  }
+  const rows = pairChanges[a + '|' + b] || [];
+  if (!rows.length) {
+    sum.innerHTML = '<span class="sumchip">No differences between ' + esc(a) + ' and ' + esc(b) + '.</span>';
+    list.innerHTML = '';
+    return;
+  }
+  const cat = {}, codes = [];
+  rows.forEach(function (r) {
+    const c = FIELD_CAT[r[3]] || r[3];
+    cat[c] = (cat[c] || 0) + 1;
+    if (codes.indexOf(r[2]) === -1) codes.push(r[2]);
+  });
+  let chips = '<span class="sumchip"><b>' + codes.length + '</b> units affected</span>';
+  Object.keys(cat).forEach(function (k) { chips += '<span class="sumchip"><b>' + cat[k] + '</b> ' + esc(k) + '</span>'; });
+  sum.innerHTML = chips;
+
+  const by = byCodeOf(b), byA = byCodeOf(a);
+  const groups = new Map();
+  rows.forEach(function (r) {
+    if (!groups.has(r[2])) groups.set(r[2], []);
+    groups.get(r[2]).push(r);
+  });
+  const order = unitsOf(b).map(function (u) { return u.code; }).concat(unitsOf(a).map(function (u) { return u.code; }));
+  const orderedCodes = Array.from(groups.keys()).sort(function (x, y) { return order.indexOf(x) - order.indexOf(y); });
+  list.innerHTML = orderedCodes.map(function (code) {
+    const rs = groups.get(code);
+    const ub = by[code], ua = byA[code];
+    const nm = (ub || ua).name, col = (ub || ua).color;
+    const rowsHtml = rs.map(function (r) {
+      const f = r[3];
+      const meta = FIELD_META[f] || {label: f};
+      let dcls = '', dtxt = '';
+      if (numField(f) && r[6] != null) {
+        const d = Number(r[6]);
+        dcls = d > 0 ? 'up' : 'down';
+        dtxt = fmtDelta(d);
+      }
+      return '<div class="cmp-row"><span class="k">' + meta.label + '</span><span>' + valHtml(a, f, r[4]) + '</span><span class="ar">→</span><span>' + valHtml(b, f, r[5]) + '</span><span class="dl ' + dcls + '">' + dtxt + '</span></div>';
+    }).join('');
+    return '<div class="cmp-unit"><button type="button" class="cmp-unit-head" data-code="' + esc(code) + '"><span class="swatch" style="background:' + esc(col) + '"></span><span class="nm">' + esc(nm) + '</span><span class="cd">' + esc(code) + '</span><span class="cnt">' + rs.length + ' change' + (rs.length > 1 ? 's' : '') + '</span><span class="go">Show on chart →</span></button><div class="cmp-rows">' + rowsHtml + '</div></div>';
+  }).join('');
+}
+
+/* ---------- table ---------- */
+let tblRows = [];
+function tblFlag(kind, v) {
+  if (v === 'TRUE') return {cls: 'ok', sym: '✓', title: kind === 'gssp' ? 'Ratified GSSP' : 'Ratified GSSA'};
+  if (v === 'FALSE') return {cls: 'no', sym: '✗', title: kind === 'gssp' ? 'No ratified GSSP' : 'No GSSA'};
+  return {cls: 'na', sym: '–', title: 'Not recorded in this snapshot'};
+}
+
+function renderTable() {
+  const units = unitsOf(state.version), by = byCodeOf(state.version);
+  const t = state.table, q = t.filter.trim().toLowerCase();
+  const rows = units.filter(function (un) {
+    if (t.rank && un.rank !== t.rank) return false;
+    if (!q) return true;
+    const pname = un.parent && by[un.parent] ? by[un.parent].name : '';
+    return (un.name + ' ' + un.code + ' ' + un.rank + ' ' + pname + ' ' + (un.note || '')).toLowerCase().indexOf(q) !== -1;
+  });
+  const key = t.key, dir = t.dir;
+  const getters = {
+    idx: function (un) { return un.idx; },
+    code: function (un) { return un.code.toLowerCase(); },
+    name: function (un) { return un.name.toLowerCase(); },
+    rank: function (un) { return RANK_ORDER[un.rank]; },
+    parent: function (un) { return un.parent && by[un.parent] ? by[un.parent].name.toLowerCase() : ''; },
+    base: function (un) { return un.base; }, baseErr: function (un) { return un.baseErr; },
+    top: function (un) { return un.top; }, topErr: function (un) { return un.topErr; },
+    dur: function (un) { return un.dur; },
+    gssp: function (un) { return un.gssp; }, gssa: function (un) { return un.gssa; },
+    color: function (un) { return un.color; }, note: function (un) { return un.note || ''; }
+  };
+  const get = getters[key] || getters.idx;
+  rows.sort(function (a, b) {
+    const va = get(a), vb = get(b);
+    const ea = va == null || va === '', eb = vb == null || vb === '';
+    if (ea && eb) return a.idx - b.idx;
+    if (ea) return 1;
+    if (eb) return -1;
+    let c;
+    if (typeof va === 'number' && typeof vb === 'number') c = va - vb; else c = String(va).localeCompare(String(vb));
+    return c ? c * dir : a.idx - b.idx;
+  });
+  tblRows = rows;
+
+  $('#tbl thead').innerHTML = '<tr>' + TBL_COLS.map(function (c) {
+    const act = c.key === key;
+    const arrow = act ? (dir > 0 ? '▲' : '▼') : '';
+    let cls = '';
+    if (c.cls) cls = c.cls;
+    else if (c.num) cls = 'num';
+    return '<th data-key="' + c.key + '"' + (cls ? ' class="' + cls + '"' : '') + (act ? ' aria-sort="' + (dir > 0 ? 'ascending' : 'descending') + '"' : '') + '>' + c.label + '<span class="arrow">' + arrow + '</span></th>';
+  }).join('') + '</tr>';
+
+  $('#tbl tbody').innerHTML = rows.map(function (un) {
+    const pname = un.parent && by[un.parent] ? by[un.parent].name : '';
+    const g = tblFlag('gssp', un.gssp), ga = tblFlag('gssa', un.gssa);
+    return '<tr data-code="' + esc(un.code) + '"' + (un.code === state.selected ? ' class="sel"' : '') + '>' +
+      '<td class="mono">' + esc(un.code) + '</td>' +
+      '<td><span class="swatch" style="background:' + esc(un.color) + '"></span>' + esc(un.name) + '</td>' +
+      '<td>' + esc(un.rank) + '</td>' +
+      '<td>' + esc(pname) + '</td>' +
+      '<td class="num">' + (un.baseUnc ? '~' : '') + fmtMa(un.base) + '</td>' +
+      '<td class="num">' + (un.baseErr != null ? '± ' + fmtMa(un.baseErr) : '') + '</td>' +
+      '<td class="num">' + (un.topUnc ? '~' : '') + fmtMa(un.top) + '</td>' +
+      '<td class="num">' + (un.topErr != null ? '± ' + fmtMa(un.topErr) : '') + '</td>' +
+      '<td class="num">' + fmtMa(un.dur) + '</td>' +
+      '<td class="flagcell ' + g.cls + '" title="' + g.title + '">' + g.sym + '</td>' +
+      '<td class="flagcell ' + ga.cls + '" title="' + ga.title + '">' + ga.sym + '</td>' +
+      '<td class="mono">' + esc(un.color) + '</td>' +
+      '<td class="note" title="' + esc(un.note || '') + '">' + esc(un.note || '') + '</td>' +
+      '</tr>';
+  }).join('');
+
+  $('#tblCount').textContent = 'Showing ' + rows.length + ' of ' + units.length + ' units (' + state.version + ')';
+}
+
+function unitToRow(un) {
+  return {
+    code: un.code, rank: un.rank, name: un.name, name_source: un.src || '', parent_code: un.parent || '',
+    children_codes: (un.children || []).join(';'),
+    base_ma: nstr(un.base), base_err: nstr(un.baseErr), base_uncertain: un.baseUnc ? 'TRUE' : 'FALSE',
+    top_ma: nstr(un.top), top_err: nstr(un.topErr), top_uncertain: un.topUnc ? 'TRUE' : 'FALSE',
+    duration_ma: nstr(un.dur), boundary_swapped: un.swapped ? 'TRUE' : 'FALSE', color: un.color,
+    gssp: un.gssp, gssa: un.gssa, order: un.order == null ? '' : String(un.order),
+    change_note: un.note || '', definition: un.def || ''
+  };
+}
+function csvCell(v) {
+  v = String(v == null ? '' : v);
+  return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+}
+function exportCSV() {
+  const lines = [UNIT_COLS.join(',')];
+  tblRows.forEach(function (un) {
+    const r = unitToRow(un);
+    lines.push(UNIT_COLS.map(function (k) { return csvCell(r[k]); }).join(','));
+  });
+  const blob = new Blob(['\ufeff' + lines.join('\r\n') + '\r\n'], {type: 'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'ics_units_' + state.version + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+}
+
+function jumpToUnit(code) {
+  if (state.view !== 'timeline') setView('timeline');
+  zoomToUnit(code);
+}
+
+/* ---------- search ---------- */
+const searchInput = $('#search'), searchList = $('#searchList');
+let searchItems = [], searchActive = -1;
+
+function hideSearch() { searchList.classList.add('hidden'); searchItems = []; searchActive = -1; }
+
+function updateSearch() {
+  const raw = searchInput.value.trim();
+  const q = raw.toLowerCase();
+  if (!q) { hideSearch(); return; }
+  const units = unitsOf(state.version);
+  const scored = [];
+  units.forEach(function (un) {
+    const nm = un.name.toLowerCase(), cd = un.code.toLowerCase();
+    let s = -1;
+    if (cd === q) s = 0;
+    else if (nm === q) s = 1;
+    else if (nm.indexOf(q) === 0) s = 2;
+    else if (nm.indexOf(q) !== -1) s = 3;
+    else if (cd.indexOf(q) === 0) s = 4;
+    else if (q.length >= 2 && cd.indexOf(q) !== -1) s = 5;
+    if (s >= 0) scored.push([s, un.idx, un]);
+  });
+  scored.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+  searchItems = scored.slice(0, 14).map(function (x) { return x[2]; });
+  searchActive = searchItems.length ? 0 : -1;
+  if (!searchItems.length) {
+    searchList.innerHTML = '<li class="sempty">No unit matches “' + esc(raw) + '” in ' + esc(state.version) + '</li>';
+    searchList.classList.remove('hidden');
+    return;
+  }
+  searchList.innerHTML = searchItems.map(function (un, i) {
+    return '<li role="option" data-i="' + i + '"' + (i === searchActive ? ' class="active"' : '') + '><span class="swatch" style="background:' + esc(un.color) + '"></span><span class="sn">' + esc(un.name) + '</span><span class="sc">' + esc(un.code) + ' · ' + esc(un.rank) + ' · ' + fmtMa(un.base) + ' Ma</span></li>';
+  }).join('');
+  searchList.classList.remove('hidden');
+}
+
+function pickSearch(un) {
+  hideSearch();
+  searchInput.value = un.name;
+  searchInput.blur();
+  if (state.view !== 'timeline') setView('timeline');
+  zoomToUnit(un.code);
+}
+
+/* ---------- events ---------- */
+let drag = null;
+
+svg.addEventListener('wheel', function (e) {
+  e.preventDefault();
+  const rect = svg.getBoundingClientRect();
+  const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+  hideTip();
+  if (e.ctrlKey || e.metaKey) {
+    const k = Math.max(-0.6, Math.min(0.6, dy * 0.0016));
+    zoomAtPy(e.clientY - rect.top, Math.exp(k));
+  } else {
+    panPixels(-dy, state.domain);
+  }
+}, {passive: false});
+
+svg.addEventListener('pointerdown', function (e) {
+  if (e.button !== 0) return;
+  const t = e.target;
+  const cell = t.closest ? t.closest('[data-code]') : null;
+  // a click on a box zooms to that unit; a click on its label or on a marker opens the detail sidebar
+  const part = !cell ? null : (t.closest('[data-mk]') ? 'mk' : (t.closest('.celllabel') ? 'lbl' : 'cell'));
+  drag = {y: e.clientY, domain: state.domain.slice(), moved: false, code: cell ? cell.dataset.code : null, part: part, id: e.pointerId};
+  try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+  svg.classList.add('dragging');
+  hideTip();
+});
+
+svg.addEventListener('pointermove', function (e) {
+  if (drag && drag.id === e.pointerId) {
+    const dy = e.clientY - drag.y;
+    if (!drag.moved && Math.abs(dy) > 3) drag.moved = true;
+    if (drag.moved) { panPixels(dy, drag.domain); hideTip(); }
+    return;
+  }
+  const cell = e.target.closest ? e.target.closest('[data-code]') : null;
+  if (cell) showTip(cell.dataset.code, e.clientX, e.clientY, cell.dataset.mk || null); else hideTip();
+});
+
+svg.addEventListener('pointerup', function (e) {
+  if (!drag || drag.id !== e.pointerId) return;
+  const d = drag;
+  drag = null;
+  svg.classList.remove('dragging');
+  try { svg.releasePointerCapture(e.pointerId); } catch (err) {}
+  if (!d.moved && d.code) {
+    if (d.part === 'cell') frameUnit(d.code); else selectUnit(d.code);
+  }
+});
+
+svg.addEventListener('pointercancel', function () {
+  drag = null;
+  svg.classList.remove('dragging');
+});
+
+svg.addEventListener('pointerleave', function () { if (!drag) hideTip(); });
+
+$('#detail').addEventListener('click', function (e) {
+  const t = e.target.closest('[data-act],[data-goto]');
+  if (!t) return;
+  if (t.dataset.act === 'close') { state.selected = null; renderDetail(); scheduleRender(); return; }
+  if (t.dataset.act === 'zoom') { zoomToUnit(state.selected); return; }
+  if (t.dataset.goto) zoomToUnit(t.dataset.goto);
+});
+
+/* resizable details panel: drag the handle on its left edge (double-click resets the default width) */
+(function () {
+  const stage = $('#stage'), rz = $('#detailResize');
+  let drag = null;
+  function setWidth(px) {
+    const maxW = Math.max(340, stage.clientWidth - 300);   // keep at least 300 px for the chart
+    const w = Math.round(Math.max(320, Math.min(maxW, px)));
+    stage.style.setProperty('--detail-w', w + 'px');
+  }
+  rz.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    drag = {id: e.pointerId, x: e.clientX, w: $('#detail').getBoundingClientRect().width};
+    try { rz.setPointerCapture(e.pointerId); } catch (err) {}
+    rz.classList.add('active');
+    document.body.classList.add('col-resize');
+  });
+  rz.addEventListener('pointermove', function (e) {
+    if (!drag || drag.id !== e.pointerId) return;
+    setWidth(drag.w + (drag.x - e.clientX));   // dragging left widens the panel
+  });
+  function end(e) {
+    if (!drag || drag.id !== e.pointerId) return;
+    drag = null;
+    rz.classList.remove('active');
+    document.body.classList.remove('col-resize');
+    try { rz.releasePointerCapture(e.pointerId); } catch (err) {}
+  }
+  rz.addEventListener('pointerup', end);
+  rz.addEventListener('pointercancel', end);
+  rz.addEventListener('dblclick', function () { stage.style.removeProperty('--detail-w'); });
+})();
+
+$('#presets').addEventListener('click', function (e) {
+  const b = e.target.closest('[data-preset]');
+  if (b) applyPreset(b.dataset.preset);
+});
+
+$('#scaleSel').addEventListener('click', function (e) {
+  const b = e.target.closest('[data-scale]');
+  if (!b || b.dataset.scale === state.scale) return;
+  state.scale = b.dataset.scale;
+  scheduleRender();
+  updateToolbar();
+});
+
+$('#zoomIn').addEventListener('click', function () { zoomAtPy(HEADER + plotSize().plotH / 2, 0.65); });
+$('#zoomOut').addEventListener('click', function () { zoomAtPy(HEADER + plotSize().plotH / 2, 1 / 0.65); });
+$('#zoomReset').addEventListener('click', function () { applyPreset(state.preset || 'phan'); });
+
+$('#compareBadge').addEventListener('click', function (e) {
+  if (e.target.id === 'clearCmp') { clearCompare(); updateToolbar(); scheduleRender(); }
+});
+
+$('#verSel').addEventListener('change', function (e) { setVersion(e.target.value); });
+$('#tabTimeline').addEventListener('click', function () { setView('timeline'); });
+$('#tabTable').addEventListener('click', function () { setView('table'); });
+$('#btnCompare').addEventListener('click', openCompare);
+$('#cmpClose').addEventListener('click', closeCompare);
+$('#modal').addEventListener('mousedown', function (e) { if (e.target === $('#modal')) closeCompare(); });
+$('#cmpFrom').addEventListener('change', renderCompare);
+$('#cmpTo').addEventListener('change', renderCompare);
+$('#cmpApply').addEventListener('click', function () {
+  const a = $('#cmpFrom').value, b = $('#cmpTo').value;
+  if (a === b) return;
+  if ($('#cmpHighlight').checked) markCompare(a, b); else clearCompare();
+  closeCompare();
+  if (state.view !== 'timeline') setView('timeline');
+  scheduleRender();
+  updateToolbar();
+});
+$('#cmpList').addEventListener('click', function (e) {
+  const head = e.target.closest('.cmp-unit-head');
+  if (!head) return;
+  const a = cmpPair.from, b = cmpPair.to, code = head.dataset.code;
+  markCompare(a, b);
+  closeCompare();
+  if (state.version !== b) setVersion(b);
+  if (state.view !== 'timeline') setView('timeline');
+  zoomToUnit(code);
+  updateToolbar();
+});
+
+$('#tbl thead').addEventListener('click', function (e) {
+  const th = e.target.closest('th[data-key]');
+  if (!th) return;
+  const key = th.dataset.key, t = state.table;
+  if (t.key === key) { t.dir = -t.dir; }
+  else {
+    const col = TBL_COLS.find(function (c) { return c.key === key; });
+    t.key = key;
+    t.dir = col && col.num ? -1 : 1;
+  }
+  renderTable();
+});
+$('#tbl tbody').addEventListener('click', function (e) {
+  const tr = e.target.closest('tr[data-code]');
+  if (tr) jumpToUnit(tr.dataset.code);
+});
+$('#tblFilter').addEventListener('input', function (e) { state.table.filter = e.target.value; renderTable(); });
+$('#tblRank').addEventListener('change', function (e) { state.table.rank = e.target.value; renderTable(); });
+$('#tblExport').addEventListener('click', exportCSV);
+
+searchInput.addEventListener('input', updateSearch);
+searchInput.addEventListener('focus', function () { if (searchInput.value.trim()) updateSearch(); });
+searchInput.addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (!searchItems.length) return;
+    e.preventDefault();
+    if (e.key === 'ArrowDown') searchActive = (searchActive + 1) % searchItems.length;
+    else searchActive = (searchActive - 1 + searchItems.length) % searchItems.length;
+    $$('li[data-i]', searchList).forEach(function (li, i) { li.classList.toggle('active', i === searchActive); });
+    const act = searchList.querySelector('li.active');
+    if (act && act.scrollIntoView) act.scrollIntoView({block: 'nearest'});
+  } else if (e.key === 'Enter') {
+    if (searchItems.length) { e.preventDefault(); pickSearch(searchItems[Math.max(0, searchActive)]); }
+  } else if (e.key === 'Escape') {
+    hideSearch();
+    searchInput.blur();
+  }
+});
+searchList.addEventListener('mousedown', function (e) {
+  const li = e.target.closest('li[data-i]');
+  if (!li) return;
+  e.preventDefault();
+  pickSearch(searchItems[Number(li.dataset.i)]);
+});
+searchInput.addEventListener('blur', function () { setTimeout(hideSearch, 120); });
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    if (!$('#modal').classList.contains('hidden')) { closeCompare(); return; }
+    if (!searchList.classList.contains('hidden')) { hideSearch(); return; }
+  }
+});
+
+window.addEventListener('resize', function () { if (state.view === 'timeline') scheduleRender(); });
+if (typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(function () { if (state.view === 'timeline') scheduleRender(); }).observe(chartWrap);
+}
+
+/* debug / automation hook */
+window.__ics = {
+  DATA: DATA, GSSP: GSSP, state: state, render: render, renderDetail: renderDetail, renderTable: renderTable, updateToolbar: updateToolbar,
+  setView: setView, setVersion: setVersion, zoomToUnit: zoomToUnit, applyPreset: applyPreset, selectUnit: selectUnit,
+  zoomAtPy: zoomAtPy, panPixels: panPixels, plotSize: plotSize,
+  markCompare: markCompare, clearCompare: clearCompare, openCompare: openCompare, closeCompare: closeCompare,
+  renderCompare: renderCompare
+};
+
+/* ---------- init ---------- */
+(function init() {
+  DATA.units[DATA.default_version].forEach(function (u, i) { u.idx = i; });
+  DATA.versions.forEach(function (v) { DATA.units[v].forEach(function (u, i) { u.idx = i; }); });
+
+  const verSel = $('#verSel');
+  DATA.versions.slice().reverse().forEach(function (v) {
+    verSel.add(new Option(v === DATA.default_version ? v + ' (current)' : v, v));
+  });
+  verSel.value = state.version;
+
+  [$('#cmpFrom'), $('#cmpTo')].forEach(function (sel) {
+    DATA.versions.forEach(function (v) { sel.add(new Option(v, v)); });
+  });
+  $('#cmpFrom').value = cmpPair.from;
+  $('#cmpTo').value = cmpPair.to;
+
+  $('#presets').innerHTML = PRESETS.map(function (p) {
+    return '<button type="button" class="seg" data-preset="' + p.id + '">' + p.label + '</button>';
+  }).join('');
+
+  const rs = $('#tblRank');
+  RANKS.forEach(function (r) { rs.add(new Option(r, r)); });
+
+  if ($('#footGssp')) {
+    $('#footGssp').innerHTML = 'GSSP/GSSA records, defining references and age-derivation notes: ICS GSSP database (<a href="' + esc(GSSP.source) + '" target="_blank" rel="noopener">stratigraphy.org/gssps</a>), local snapshot fetched ' + esc(GSSP.fetched) + '; records are mapped to chart boundary units by name/code (2026-06 units) and the database itself is not versioned.';
+  }
+
+  const d = presetDomain('phan');
+  state.domain = clampDomain(d[0], d[1]);
+  state.preset = 'phan';
+
+  render();
+  updateToolbar();
+})();
+
+})();
+</script>
+</body>
+</html>

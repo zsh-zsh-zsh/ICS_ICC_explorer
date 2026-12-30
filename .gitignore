@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+# Raw chart.ttl snapshots contain non-English labels; keep local copies out of git
+data/raw/ics-chart-ttl/*.ttl
+# Raw GSSP HTML pages embed third-party map API tokens; fetch locally instead of committing
+data/raw/ics-gssp-db/*.html
+data/raw/ics-gssp-db/pages/

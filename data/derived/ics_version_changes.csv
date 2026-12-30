@@ -1,0 +1,543 @@
+from_version,to_version,code,unit_name,field,old_value,new_value,delta
+2023-09,2024-12,C,Carboniferous,base_ma,358.9,358.86,-0.04
+2023-09,2024-12,C,Carboniferous,base_err,0.4,0.19,-0.21
+2023-09,2024-12,C1,Mississippian,base_ma,358.9,358.86,-0.04
+2023-09,2024-12,C1,Mississippian,base_err,0.4,0.19,-0.21
+2023-09,2024-12,C1,Mississippian,top_ma,323.2,323.4,0.2
+2023-09,2024-12,C1c1,Early Mississippian,base_ma,358.9,358.86,-0.04
+2023-09,2024-12,C1c1,Early Mississippian,base_err,0.4,0.19,-0.21
+2023-09,2024-12,C1c2,Middle Mississippian,top_ma,330.9,330.3,-0.6
+2023-09,2024-12,C1c2,Middle Mississippian,top_err,0.2,0.4,0.2
+2023-09,2024-12,C1c3,Late Mississippian,base_ma,330.9,330.3,-0.6
+2023-09,2024-12,C1c3,Late Mississippian,base_err,0.2,0.4,0.2
+2023-09,2024-12,C1c3,Late Mississippian,top_ma,323.2,323.4,0.2
+2023-09,2024-12,C2,Pennsylvanian,base_ma,323.2,323.4,0.2
+2023-09,2024-12,C2c4,Early Pennsylvanian,base_ma,323.2,323.4,0.2
+2023-09,2024-12,D,Devonian,base_ma,419.2,419.62,0.42
+2023-09,2024-12,D,Devonian,base_err,3.2,1.36,-1.84
+2023-09,2024-12,D,Devonian,top_ma,358.9,358.86,-0.04
+2023-09,2024-12,D,Devonian,top_err,0.4,0.19,-0.21
+2023-09,2024-12,D1,Early Devonian,base_ma,419.2,419.62,0.42
+2023-09,2024-12,D1,Early Devonian,base_err,3.2,1.36,-1.84
+2023-09,2024-12,D1,Early Devonian,top_ma,393.3,393.47,0.17
+2023-09,2024-12,D1,Early Devonian,top_err,1.2,0.99,-0.21
+2023-09,2024-12,D2,Middle Devonian,base_ma,393.3,393.47,0.17
+2023-09,2024-12,D2,Middle Devonian,base_err,1.2,0.99,-0.21
+2023-09,2024-12,D2,Middle Devonian,top_ma,382.7,382.31,-0.39
+2023-09,2024-12,D2,Middle Devonian,top_err,1.6,1.36,-0.24
+2023-09,2024-12,D3,Late Devonian,base_ma,382.7,382.31,-0.39
+2023-09,2024-12,D3,Late Devonian,base_err,1.6,1.36,-0.24
+2023-09,2024-12,D3,Late Devonian,top_ma,358.9,358.86,-0.04
+2023-09,2024-12,D3,Late Devonian,top_err,0.4,0.19,-0.21
+2023-09,2024-12,E,Paleogene,top_ma,23.03,23.04,0.01
+2023-09,2024-12,E3,Oligocene,top_ma,23.03,23.04,0.01
+2023-09,2024-12,Ep,Cambrian,base_err,0.2,0.6,0.4
+2023-09,2024-12,Ep,Cambrian,top_ma,485.4,486.85,1.45
+2023-09,2024-12,Ep,Cambrian,top_err,1.9,1.5,-0.4
+2023-09,2024-12,Ep1,Terreneuvian,base_err,0.2,0.6,0.4
+2023-09,2024-12,Ep2,Series 2,top_ma,509,506.5,-2.5
+2023-09,2024-12,Ep2,Series 2,name,Cambrian Series 2,Series 2,
+2023-09,2024-12,Ep3,Miaolingian,base_ma,509,506.5,-2.5
+2023-09,2024-12,Ep4,Furongian,top_ma,485.4,486.85,1.45
+2023-09,2024-12,Ep4,Furongian,top_err,1.9,1.5,-0.4
+2023-09,2024-12,J,Jurassic,top_ma,145,143.1,-1.9
+2023-09,2024-12,J3,Late Jurassic,top_ma,145,143.1,-1.9
+2023-09,2024-12,K,Cretaceous,base_ma,145,143.1,-1.9
+2023-09,2024-12,K1,Early Cretaceous,base_ma,145,143.1,-1.9
+2023-09,2024-12,N,Neogene,base_ma,23.03,23.04,0.01
+2023-09,2024-12,N1,Miocene,base_ma,23.03,23.04,0.01
+2023-09,2024-12,NP,Neoproterozoic,top_err,0.2,0.6,0.4
+2023-09,2024-12,NP3,Ediacaran,top_err,0.2,0.6,0.4
+2023-09,2024-12,O,Ordovician,base_ma,485.4,486.85,1.45
+2023-09,2024-12,O,Ordovician,base_err,1.9,1.5,-0.4
+2023-09,2024-12,O,Ordovician,top_ma,443.8,443.1,-0.7
+2023-09,2024-12,O,Ordovician,top_err,1.5,1,-0.5
+2023-09,2024-12,O1,Early Ordovician,base_ma,485.4,486.85,1.45
+2023-09,2024-12,O1,Early Ordovician,base_err,1.9,1.5,-0.4
+2023-09,2024-12,O1,Early Ordovician,top_ma,470,471.3,1.3
+2023-09,2024-12,O2,Middle Ordovician,base_ma,470,471.3,1.3
+2023-09,2024-12,O2,Middle Ordovician,top_ma,458.4,458.2,-0.2
+2023-09,2024-12,O2,Middle Ordovician,top_err,0.9,0.7,-0.2
+2023-09,2024-12,O3,Late Ordovician,base_ma,458.4,458.2,-0.2
+2023-09,2024-12,O3,Late Ordovician,base_err,0.9,0.7,-0.2
+2023-09,2024-12,O3,Late Ordovician,top_ma,443.8,443.1,-0.7
+2023-09,2024-12,O3,Late Ordovician,top_err,1.5,1,-0.5
+2023-09,2024-12,P1,Cisuralian,top_ma,273.01,274.4,1.39
+2023-09,2024-12,P1,Cisuralian,top_err,0.14,0.4,0.26
+2023-09,2024-12,P2,Guadalupian,base_ma,273.01,274.4,1.39
+2023-09,2024-12,P2,Guadalupian,base_err,0.14,0.4,0.26
+2023-09,2024-12,PE,Precambrian,top_err,0.2,0.6,0.4
+2023-09,2024-12,PH,Phanerozoic,base_err,0.2,0.6,0.4
+2023-09,2024-12,PR,Proterozoic,top_err,0.2,0.6,0.4
+2023-09,2024-12,PZ,Paleozoic,base_ma,251.902,538.8,286.898
+2023-09,2024-12,PZ,Paleozoic,base_err,0.024,0.6,0.576
+2023-09,2024-12,PZ,Paleozoic,top_ma,538.8,251.902,-286.898
+2023-09,2024-12,PZ,Paleozoic,top_err,0.2,0.024,-0.176
+2023-09,2024-12,S,Silurian,base_ma,443.8,443.1,-0.7
+2023-09,2024-12,S,Silurian,base_err,1.5,1,-0.5
+2023-09,2024-12,S,Silurian,top_ma,419.2,419.62,0.42
+2023-09,2024-12,S,Silurian,top_err,3.2,1.36,-1.84
+2023-09,2024-12,S1,Llandovery,base_ma,443.8,443.1,-0.7
+2023-09,2024-12,S1,Llandovery,base_err,1.5,1,-0.5
+2023-09,2024-12,S1,Llandovery,top_ma,433.4,432.9,-0.5
+2023-09,2024-12,S1,Llandovery,top_err,0.8,1.2,0.4
+2023-09,2024-12,S2,Wenlock,base_ma,433.4,432.9,-0.5
+2023-09,2024-12,S2,Wenlock,base_err,0.8,1.2,0.4
+2023-09,2024-12,S2,Wenlock,top_ma,427.4,426.7,-0.7
+2023-09,2024-12,S2,Wenlock,top_err,0.5,1.5,1
+2023-09,2024-12,S3,Ludlow,base_ma,427.4,426.7,-0.7
+2023-09,2024-12,S3,Ludlow,base_err,0.5,1.5,1
+2023-09,2024-12,S3,Ludlow,top_ma,419.2,419.62,0.42
+2023-09,2024-12,S3,Ludlow,top_err,3.2,1.36,-1.84
+2023-09,2024-12,S4,Pridoli,base_ma,423,422.7,-0.3
+2023-09,2024-12,S4,Pridoli,base_err,2.3,1.6,-0.7
+2023-09,2024-12,S4,Pridoli,top_ma,419.2,419.62,0.42
+2023-09,2024-12,S4,Pridoli,top_err,3.2,1.36,-1.84
+2023-09,2024-12,T1,Early Triassic,top_ma,247.2,246.7,-0.5
+2023-09,2024-12,T2,Middle Triassic,base_ma,247.2,246.7,-0.5
+2023-09,2024-12,b1,Berriasian,base_ma,145,143.1,-1.9
+2023-09,2024-12,b1,Berriasian,top_ma,139.8,137.05,-2.75
+2023-09,2024-12,b2,Valanginian,base_ma,132.6,137.05,4.45
+2023-09,2024-12,b2,Valanginian,top_ma,139.8,132.6,-7.2
+2023-09,2024-12,b5,Aptian,top_ma,113,113.2,0.2
+2023-09,2024-12,b6,Albian,base_ma,113,113.2,0.2
+2023-09,2024-12,c1,Tournaisian,base_ma,358.9,358.86,-0.04
+2023-09,2024-12,c1,Tournaisian,base_err,0.4,0.19,-0.21
+2023-09,2024-12,c2,Visean,top_ma,330.9,330.3,-0.6
+2023-09,2024-12,c2,Visean,top_err,0.2,0.4,0.2
+2023-09,2024-12,c3,Serpukhovian,base_ma,330.9,330.3,-0.6
+2023-09,2024-12,c3,Serpukhovian,base_err,0.2,0.4,0.2
+2023-09,2024-12,c3,Serpukhovian,top_ma,323.2,323.4,0.2
+2023-09,2024-12,c4,Bashkirian,base_ma,323.2,323.4,0.2
+2023-09,2024-12,d1,Lochkovian,base_ma,419.2,419.62,0.42
+2023-09,2024-12,d1,Lochkovian,base_err,3.2,1.36,-1.84
+2023-09,2024-12,d1,Lochkovian,top_ma,410.8,413.02,2.22
+2023-09,2024-12,d1,Lochkovian,top_err,2.8,1.91,-0.89
+2023-09,2024-12,d2,Pragian,base_ma,410.8,413.02,2.22
+2023-09,2024-12,d2,Pragian,base_err,2.8,1.91,-0.89
+2023-09,2024-12,d2,Pragian,top_ma,407.6,410.62,3.02
+2023-09,2024-12,d2,Pragian,top_err,2.6,1.95,-0.65
+2023-09,2024-12,d3,Emsian,base_ma,407.6,410.62,3.02
+2023-09,2024-12,d3,Emsian,base_err,2.6,1.95,-0.65
+2023-09,2024-12,d3,Emsian,top_ma,393.3,393.47,0.17
+2023-09,2024-12,d3,Emsian,top_err,1.2,0.99,-0.21
+2023-09,2024-12,d4,Eifelian,base_ma,393.3,393.47,0.17
+2023-09,2024-12,d4,Eifelian,base_err,1.2,0.99,-0.21
+2023-09,2024-12,d4,Eifelian,top_ma,387.7,387.95,0.25
+2023-09,2024-12,d4,Eifelian,top_err,0.8,1.04,0.24
+2023-09,2024-12,d5,Givetian,base_ma,387.7,387.95,0.25
+2023-09,2024-12,d5,Givetian,base_err,0.8,1.04,0.24
+2023-09,2024-12,d5,Givetian,top_ma,382.7,382.31,-0.39
+2023-09,2024-12,d5,Givetian,top_err,1.6,1.36,-0.24
+2023-09,2024-12,d6,Frasnian,base_ma,382.7,382.31,-0.39
+2023-09,2024-12,d6,Frasnian,base_err,1.6,1.36,-0.24
+2023-09,2024-12,d6,Frasnian,top_ma,372.2,372.15,-0.05
+2023-09,2024-12,d6,Frasnian,top_err,1.6,0.46,-1.14
+2023-09,2024-12,d7,Famennian,base_ma,372.2,372.15,-0.05
+2023-09,2024-12,d7,Famennian,base_err,1.6,0.46,-1.14
+2023-09,2024-12,d7,Famennian,top_ma,358.9,358.86,-0.04
+2023-09,2024-12,d7,Famennian,top_err,0.4,0.19,-0.21
+2023-09,2024-12,e1,Danian,top_ma,61.6,61.66,0.06
+2023-09,2024-12,e2,Selandian,base_ma,61.6,61.66,0.06
+2023-09,2024-12,e2,Selandian,top_ma,59.2,59.24,0.04
+2023-09,2024-12,e3,Thanetian,base_ma,59.2,59.24,0.04
+2023-09,2024-12,e4,Ypresian,top_ma,47.8,48.07,0.27
+2023-09,2024-12,e5,Lutetian,base_ma,47.8,48.07,0.27
+2023-09,2024-12,e5,Lutetian,top_ma,41.2,41.03,-0.17
+2023-09,2024-12,e6,Bartonian,base_ma,41.2,41.03,-0.17
+2023-09,2024-12,e8,Rupelian,top_ma,27.82,27.3,-0.52
+2023-09,2024-12,e9,Chattian,base_ma,27.82,27.3,-0.52
+2023-09,2024-12,e9,Chattian,top_ma,23.03,23.04,0.01
+2023-09,2024-12,ep1,Fortunian,base_err,0.2,0.6,0.4
+2023-09,2024-12,ep10,Stage 10,base_ma,489.5,491,1.5
+2023-09,2024-12,ep10,Stage 10,top_ma,485.4,486.85,1.45
+2023-09,2024-12,ep10,Stage 10,top_err,1.9,1.5,-0.4
+2023-09,2024-12,ep10,Stage 10,name,Cambrian-Stage 10,Stage 10,
+2023-09,2024-12,ep2,Stage 3,top_ma,514,514.5,0.5
+2023-09,2024-12,ep2,Stage 3,name,Cambrian-Stage 3,Stage 3,
+2023-09,2024-12,ep3,Stage 2,base_ma,521,529,8
+2023-09,2024-12,ep3,Stage 2,top_ma,509,521,12
+2023-09,2024-12,ep3,Stage 2,name,Cambrian-Stage 2,Stage 2,
+2023-09,2024-12,ep4,Stage 4,base_ma,514,514.5,0.5
+2023-09,2024-12,ep4,Stage 4,top_ma,509,506.5,-2.5
+2023-09,2024-12,ep4,Stage 4,name,Cambrian-Stage 4,Stage 4,
+2023-09,2024-12,ep5,Wuliuan,base_ma,509,506.5,-2.5
+2023-09,2024-12,ep8,Paibian,top_ma,494,494.2,0.2
+2023-09,2024-12,ep9,Jiangshanian,base_ma,494,494.2,0.2
+2023-09,2024-12,ep9,Jiangshanian,top_ma,489.5,491,1.5
+2023-09,2024-12,j7,Tithonian,top_ma,145,143.1,-1.9
+2023-09,2024-12,k3,Coniacian,top_ma,86.3,85.7,-0.6
+2023-09,2024-12,k3,Coniacian,top_err,0.5,0.2,-0.3
+2023-09,2024-12,k4,Santonian,base_ma,86.3,85.7,-0.6
+2023-09,2024-12,k4,Santonian,base_err,0.5,0.2,-0.3
+2023-09,2024-12,k5,Campanian,top_ma,72.1,72.2,0.1
+2023-09,2024-12,k6,Maastrichtian,base_ma,72.1,72.2,0.1
+2023-09,2024-12,n1,Aquitanian,top_ma,20.44,20.45,0.01
+2023-09,2024-12,n2,Burdigalian,base_ma,20.44,20.45,0.01
+2023-09,2024-12,o1,Tremadocian,base_ma,485.4,486.85,1.45
+2023-09,2024-12,o1,Tremadocian,base_err,1.9,1.5,-0.4
+2023-09,2024-12,o1,Tremadocian,top_ma,477.7,477.1,-0.6
+2023-09,2024-12,o1,Tremadocian,top_err,1.4,1.2,-0.2
+2023-09,2024-12,o2,Floian,base_ma,477.7,477.1,-0.6
+2023-09,2024-12,o2,Floian,base_err,1.4,1.2,-0.2
+2023-09,2024-12,o2,Floian,top_ma,470,471.3,1.3
+2023-09,2024-12,o3,Dapingian,base_ma,470,471.3,1.3
+2023-09,2024-12,o3,Dapingian,top_ma,467.3,469.4,2.1
+2023-09,2024-12,o3,Dapingian,top_err,1.1,0.9,-0.2
+2023-09,2024-12,o4,Darriwilian,base_ma,467.3,469.4,2.1
+2023-09,2024-12,o4,Darriwilian,base_err,1.1,0.9,-0.2
+2023-09,2024-12,o4,Darriwilian,top_ma,458.4,458.2,-0.2
+2023-09,2024-12,o4,Darriwilian,top_err,0.9,0.7,-0.2
+2023-09,2024-12,o5,Sandbian,base_ma,458.4,458.2,-0.2
+2023-09,2024-12,o5,Sandbian,base_err,0.9,0.7,-0.2
+2023-09,2024-12,o5,Sandbian,top_ma,453,452.8,-0.2
+2023-09,2024-12,o6,Katian,base_ma,453,452.8,-0.2
+2023-09,2024-12,o6,Katian,top_err,1.4,0.9,-0.5
+2023-09,2024-12,o7,Hirnantian,base_err,1.4,0.9,-0.5
+2023-09,2024-12,o7,Hirnantian,top_ma,443.8,443.1,-0.7
+2023-09,2024-12,o7,Hirnantian,top_err,1.5,1,-0.5
+2023-09,2024-12,p1,Asselian,top_ma,293.51,293.52,0.01
+2023-09,2024-12,p2,Sakmarian,base_ma,293.51,293.52,0.01
+2023-09,2024-12,p3,Artinskian,top_ma,283.5,283.3,-0.2
+2023-09,2024-12,p3,Artinskian,top_err,0.6,0.4,-0.2
+2023-09,2024-12,p4,Kungurian,base_ma,283.5,283.3,-0.2
+2023-09,2024-12,p4,Kungurian,base_err,0.6,0.4,-0.2
+2023-09,2024-12,p4,Kungurian,top_ma,273.01,274.4,1.39
+2023-09,2024-12,p4,Kungurian,top_err,0.14,0.4,0.26
+2023-09,2024-12,p5,Roadian,base_ma,273.01,274.4,1.39
+2023-09,2024-12,p5,Roadian,base_err,0.14,0.4,0.26
+2023-09,2024-12,s1,Rhuddanian,base_ma,443.8,443.1,-0.7
+2023-09,2024-12,s1,Rhuddanian,base_err,1.5,1,-0.5
+2023-09,2024-12,s1,Rhuddanian,top_ma,440.8,440.5,-0.3
+2023-09,2024-12,s1,Rhuddanian,top_err,1.2,1,-0.2
+2023-09,2024-12,s2,Aeronian,base_ma,440.8,440.5,-0.3
+2023-09,2024-12,s2,Aeronian,base_err,1.2,1,-0.2
+2023-09,2024-12,s2,Aeronian,top_ma,438.5,438.6,0.1
+2023-09,2024-12,s2,Aeronian,top_err,1.1,1,-0.1
+2023-09,2024-12,s3,Telychian,base_ma,438.5,438.6,0.1
+2023-09,2024-12,s3,Telychian,base_err,1.1,1,-0.1
+2023-09,2024-12,s3,Telychian,top_ma,433.4,432.9,-0.5
+2023-09,2024-12,s3,Telychian,top_err,0.8,1.2,0.4
+2023-09,2024-12,s4,Sheinwoodian,base_ma,433.4,432.9,-0.5
+2023-09,2024-12,s4,Sheinwoodian,base_err,0.8,1.2,0.4
+2023-09,2024-12,s4,Sheinwoodian,top_ma,430.5,430.6,0.1
+2023-09,2024-12,s4,Sheinwoodian,top_err,0.7,1.3,0.6
+2023-09,2024-12,s5,Homerian,base_ma,430.5,430.6,0.1
+2023-09,2024-12,s5,Homerian,base_err,0.7,1.3,0.6
+2023-09,2024-12,s5,Homerian,top_ma,427.4,426.7,-0.7
+2023-09,2024-12,s5,Homerian,top_err,0.5,1.5,1
+2023-09,2024-12,s6,Gorstian,base_ma,427.4,426.7,-0.7
+2023-09,2024-12,s6,Gorstian,base_err,0.5,1.5,1
+2023-09,2024-12,s6,Gorstian,top_ma,425.6,425,-0.6
+2023-09,2024-12,s6,Gorstian,top_err,0.9,1.5,0.6
+2023-09,2024-12,s7,Ludfordian,base_ma,425.6,425,-0.6
+2023-09,2024-12,s7,Ludfordian,base_err,0.9,1.5,0.6
+2023-09,2024-12,s7,Ludfordian,top_ma,423,422.7,-0.3
+2023-09,2024-12,s7,Ludfordian,top_err,2.3,1.6,-0.7
+2023-09,2024-12,t1,Induan,top_ma,251.2,249.9,-1.3
+2023-09,2024-12,t2,Olenekian,base_ma,247.2,249.9,2.7
+2023-09,2024-12,t2,Olenekian,top_ma,251.2,246.7,-4.5
+2023-09,2024-12,t3,Anisian,base_ma,247.2,246.7,-0.5
+2023-09,2024-12,t3,Anisian,top_ma,242,241.464,-0.536
+2023-09,2024-12,t4,Ladinian,base_ma,242,241.464,-0.536
+2023-09,2024-12,t5,Carnian,top_ma,227,227.3,0.3
+2023-09,2024-12,t6,Norian,base_ma,227,227.3,0.3
+2023-09,2024-12,t6,Norian,top_ma,208.5,205.7,-2.8
+2023-09,2024-12,t7,Rhaetian,base_ma,208.5,205.7,-2.8
+2024-12,2026-06,C1c1,Lower Mississippian,name,Early Mississippian,Lower Mississippian,
+2024-12,2026-06,C1c3,Upper Mississippian,name,Late Mississippian,Upper Mississippian,
+2024-12,2026-06,C2c4,Lower Pennsylvanian,name,Early Pennsylvanian,Lower Pennsylvanian,
+2024-12,2026-06,C2c6c7,Upper Pennsylvanian,name,Late Pennsylvanian,Upper Pennsylvanian,
+2024-12,2026-06,D1,Lower Devonian,name,Early Devonian,Lower Devonian,
+2024-12,2026-06,D3,Upper Devonian,name,Late Devonian,Upper Devonian,
+2024-12,2026-06,J1,Lower Jurassic,name,Early Jurassic,Lower Jurassic,
+2024-12,2026-06,J3,Upper Jurassic,name,Late Jurassic,Upper Jurassic,
+2024-12,2026-06,K1,Lower Cretaceous,name,Early Cretaceous,Lower Cretaceous,
+2024-12,2026-06,K2,Upper Cretaceous,name,Late Cretaceous,Upper Cretaceous,
+2024-12,2026-06,O1,Lower Ordovician,name,Early Ordovician,Lower Ordovician,
+2024-12,2026-06,O3,Upper Ordovician,name,Late Ordovician,Upper Ordovician,
+2024-12,2026-06,P2,Guadalupian,top_ma,259.51,259.857,0.347
+2024-12,2026-06,P2,Guadalupian,top_err,0.21,0.084,-0.126
+2024-12,2026-06,P3,Lopingian,base_ma,259.51,259.857,0.347
+2024-12,2026-06,P3,Lopingian,base_err,0.21,0.084,-0.126
+2024-12,2026-06,T1,Lower Triassic,top_ma,246.7,247,0.3
+2024-12,2026-06,T1,Lower Triassic,name,Early Triassic,Lower Triassic,
+2024-12,2026-06,T2,Middle Triassic,base_ma,246.7,247,0.3
+2024-12,2026-06,T3,Upper Triassic,name,Late Triassic,Upper Triassic,
+2024-12,2026-06,p7,Capitanian,top_ma,259.51,259.857,0.347
+2024-12,2026-06,p7,Capitanian,top_err,0.21,0.084,-0.126
+2024-12,2026-06,p8,Wuchiapingian,base_ma,259.51,259.857,0.347
+2024-12,2026-06,p8,Wuchiapingian,base_err,0.21,0.084,-0.126
+2024-12,2026-06,q4,Upper Pleistocene,name,Late Pleistocene,Upper Pleistocene,
+2024-12,2026-06,t1,Induan,top_ma,249.9,250.8,0.9
+2024-12,2026-06,t2,Olenekian,base_ma,249.9,250.8,0.9
+2024-12,2026-06,t2,Olenekian,top_ma,246.7,247,0.3
+2024-12,2026-06,t3,Anisian,base_ma,246.7,247,0.3
+2023-09,2026-06,C,Carboniferous,base_ma,358.9,358.86,-0.04
+2023-09,2026-06,C,Carboniferous,base_err,0.4,0.19,-0.21
+2023-09,2026-06,C1,Mississippian,base_ma,358.9,358.86,-0.04
+2023-09,2026-06,C1,Mississippian,base_err,0.4,0.19,-0.21
+2023-09,2026-06,C1,Mississippian,top_ma,323.2,323.4,0.2
+2023-09,2026-06,C1c1,Lower Mississippian,base_ma,358.9,358.86,-0.04
+2023-09,2026-06,C1c1,Lower Mississippian,base_err,0.4,0.19,-0.21
+2023-09,2026-06,C1c1,Lower Mississippian,name,Early Mississippian,Lower Mississippian,
+2023-09,2026-06,C1c2,Middle Mississippian,top_ma,330.9,330.3,-0.6
+2023-09,2026-06,C1c2,Middle Mississippian,top_err,0.2,0.4,0.2
+2023-09,2026-06,C1c3,Upper Mississippian,base_ma,330.9,330.3,-0.6
+2023-09,2026-06,C1c3,Upper Mississippian,base_err,0.2,0.4,0.2
+2023-09,2026-06,C1c3,Upper Mississippian,top_ma,323.2,323.4,0.2
+2023-09,2026-06,C1c3,Upper Mississippian,name,Late Mississippian,Upper Mississippian,
+2023-09,2026-06,C2,Pennsylvanian,base_ma,323.2,323.4,0.2
+2023-09,2026-06,C2c4,Lower Pennsylvanian,base_ma,323.2,323.4,0.2
+2023-09,2026-06,C2c4,Lower Pennsylvanian,name,Early Pennsylvanian,Lower Pennsylvanian,
+2023-09,2026-06,C2c6c7,Upper Pennsylvanian,name,Late Pennsylvanian,Upper Pennsylvanian,
+2023-09,2026-06,D,Devonian,base_ma,419.2,419.62,0.42
+2023-09,2026-06,D,Devonian,base_err,3.2,1.36,-1.84
+2023-09,2026-06,D,Devonian,top_ma,358.9,358.86,-0.04
+2023-09,2026-06,D,Devonian,top_err,0.4,0.19,-0.21
+2023-09,2026-06,D1,Lower Devonian,base_ma,419.2,419.62,0.42
+2023-09,2026-06,D1,Lower Devonian,base_err,3.2,1.36,-1.84
+2023-09,2026-06,D1,Lower Devonian,top_ma,393.3,393.47,0.17
+2023-09,2026-06,D1,Lower Devonian,top_err,1.2,0.99,-0.21
+2023-09,2026-06,D1,Lower Devonian,name,Early Devonian,Lower Devonian,
+2023-09,2026-06,D2,Middle Devonian,base_ma,393.3,393.47,0.17
+2023-09,2026-06,D2,Middle Devonian,base_err,1.2,0.99,-0.21
+2023-09,2026-06,D2,Middle Devonian,top_ma,382.7,382.31,-0.39
+2023-09,2026-06,D2,Middle Devonian,top_err,1.6,1.36,-0.24
+2023-09,2026-06,D3,Upper Devonian,base_ma,382.7,382.31,-0.39
+2023-09,2026-06,D3,Upper Devonian,base_err,1.6,1.36,-0.24
+2023-09,2026-06,D3,Upper Devonian,top_ma,358.9,358.86,-0.04
+2023-09,2026-06,D3,Upper Devonian,top_err,0.4,0.19,-0.21
+2023-09,2026-06,D3,Upper Devonian,name,Late Devonian,Upper Devonian,
+2023-09,2026-06,E,Paleogene,top_ma,23.03,23.04,0.01
+2023-09,2026-06,E3,Oligocene,top_ma,23.03,23.04,0.01
+2023-09,2026-06,Ep,Cambrian,base_err,0.2,0.6,0.4
+2023-09,2026-06,Ep,Cambrian,top_ma,485.4,486.85,1.45
+2023-09,2026-06,Ep,Cambrian,top_err,1.9,1.5,-0.4
+2023-09,2026-06,Ep1,Terreneuvian,base_err,0.2,0.6,0.4
+2023-09,2026-06,Ep2,Series 2,top_ma,509,506.5,-2.5
+2023-09,2026-06,Ep2,Series 2,name,Cambrian Series 2,Series 2,
+2023-09,2026-06,Ep3,Miaolingian,base_ma,509,506.5,-2.5
+2023-09,2026-06,Ep4,Furongian,top_ma,485.4,486.85,1.45
+2023-09,2026-06,Ep4,Furongian,top_err,1.9,1.5,-0.4
+2023-09,2026-06,J,Jurassic,top_ma,145,143.1,-1.9
+2023-09,2026-06,J1,Lower Jurassic,name,Early Jurassic,Lower Jurassic,
+2023-09,2026-06,J3,Upper Jurassic,top_ma,145,143.1,-1.9
+2023-09,2026-06,J3,Upper Jurassic,name,Late Jurassic,Upper Jurassic,
+2023-09,2026-06,K,Cretaceous,base_ma,145,143.1,-1.9
+2023-09,2026-06,K1,Lower Cretaceous,base_ma,145,143.1,-1.9
+2023-09,2026-06,K1,Lower Cretaceous,name,Early Cretaceous,Lower Cretaceous,
+2023-09,2026-06,K2,Upper Cretaceous,name,Late Cretaceous,Upper Cretaceous,
+2023-09,2026-06,N,Neogene,base_ma,23.03,23.04,0.01
+2023-09,2026-06,N1,Miocene,base_ma,23.03,23.04,0.01
+2023-09,2026-06,NP,Neoproterozoic,top_err,0.2,0.6,0.4
+2023-09,2026-06,NP3,Ediacaran,top_err,0.2,0.6,0.4
+2023-09,2026-06,O,Ordovician,base_ma,485.4,486.85,1.45
+2023-09,2026-06,O,Ordovician,base_err,1.9,1.5,-0.4
+2023-09,2026-06,O,Ordovician,top_ma,443.8,443.1,-0.7
+2023-09,2026-06,O,Ordovician,top_err,1.5,1,-0.5
+2023-09,2026-06,O1,Lower Ordovician,base_ma,485.4,486.85,1.45
+2023-09,2026-06,O1,Lower Ordovician,base_err,1.9,1.5,-0.4
+2023-09,2026-06,O1,Lower Ordovician,top_ma,470,471.3,1.3
+2023-09,2026-06,O1,Lower Ordovician,name,Early Ordovician,Lower Ordovician,
+2023-09,2026-06,O2,Middle Ordovician,base_ma,470,471.3,1.3
+2023-09,2026-06,O2,Middle Ordovician,top_ma,458.4,458.2,-0.2
+2023-09,2026-06,O2,Middle Ordovician,top_err,0.9,0.7,-0.2
+2023-09,2026-06,O3,Upper Ordovician,base_ma,458.4,458.2,-0.2
+2023-09,2026-06,O3,Upper Ordovician,base_err,0.9,0.7,-0.2
+2023-09,2026-06,O3,Upper Ordovician,top_ma,443.8,443.1,-0.7
+2023-09,2026-06,O3,Upper Ordovician,top_err,1.5,1,-0.5
+2023-09,2026-06,O3,Upper Ordovician,name,Late Ordovician,Upper Ordovician,
+2023-09,2026-06,P1,Cisuralian,top_ma,273.01,274.4,1.39
+2023-09,2026-06,P1,Cisuralian,top_err,0.14,0.4,0.26
+2023-09,2026-06,P2,Guadalupian,base_ma,273.01,274.4,1.39
+2023-09,2026-06,P2,Guadalupian,base_err,0.14,0.4,0.26
+2023-09,2026-06,P2,Guadalupian,top_ma,259.51,259.857,0.347
+2023-09,2026-06,P2,Guadalupian,top_err,0.21,0.084,-0.126
+2023-09,2026-06,P3,Lopingian,base_ma,259.51,259.857,0.347
+2023-09,2026-06,P3,Lopingian,base_err,0.21,0.084,-0.126
+2023-09,2026-06,PE,Precambrian,top_err,0.2,0.6,0.4
+2023-09,2026-06,PH,Phanerozoic,base_err,0.2,0.6,0.4
+2023-09,2026-06,PR,Proterozoic,top_err,0.2,0.6,0.4
+2023-09,2026-06,PZ,Paleozoic,base_ma,251.902,538.8,286.898
+2023-09,2026-06,PZ,Paleozoic,base_err,0.024,0.6,0.576
+2023-09,2026-06,PZ,Paleozoic,top_ma,538.8,251.902,-286.898
+2023-09,2026-06,PZ,Paleozoic,top_err,0.2,0.024,-0.176
+2023-09,2026-06,S,Silurian,base_ma,443.8,443.1,-0.7
+2023-09,2026-06,S,Silurian,base_err,1.5,1,-0.5
+2023-09,2026-06,S,Silurian,top_ma,419.2,419.62,0.42
+2023-09,2026-06,S,Silurian,top_err,3.2,1.36,-1.84
+2023-09,2026-06,S1,Llandovery,base_ma,443.8,443.1,-0.7
+2023-09,2026-06,S1,Llandovery,base_err,1.5,1,-0.5
+2023-09,2026-06,S1,Llandovery,top_ma,433.4,432.9,-0.5
+2023-09,2026-06,S1,Llandovery,top_err,0.8,1.2,0.4
+2023-09,2026-06,S2,Wenlock,base_ma,433.4,432.9,-0.5
+2023-09,2026-06,S2,Wenlock,base_err,0.8,1.2,0.4
+2023-09,2026-06,S2,Wenlock,top_ma,427.4,426.7,-0.7
+2023-09,2026-06,S2,Wenlock,top_err,0.5,1.5,1
+2023-09,2026-06,S3,Ludlow,base_ma,427.4,426.7,-0.7
+2023-09,2026-06,S3,Ludlow,base_err,0.5,1.5,1
+2023-09,2026-06,S3,Ludlow,top_ma,419.2,419.62,0.42
+2023-09,2026-06,S3,Ludlow,top_err,3.2,1.36,-1.84
+2023-09,2026-06,S4,Pridoli,base_ma,423,422.7,-0.3
+2023-09,2026-06,S4,Pridoli,base_err,2.3,1.6,-0.7
+2023-09,2026-06,S4,Pridoli,top_ma,419.2,419.62,0.42
+2023-09,2026-06,S4,Pridoli,top_err,3.2,1.36,-1.84
+2023-09,2026-06,T1,Lower Triassic,top_ma,247.2,247,-0.2
+2023-09,2026-06,T1,Lower Triassic,name,Early Triassic,Lower Triassic,
+2023-09,2026-06,T2,Middle Triassic,base_ma,247.2,247,-0.2
+2023-09,2026-06,T3,Upper Triassic,name,Late Triassic,Upper Triassic,
+2023-09,2026-06,b1,Berriasian,base_ma,145,143.1,-1.9
+2023-09,2026-06,b1,Berriasian,top_ma,139.8,137.05,-2.75
+2023-09,2026-06,b2,Valanginian,base_ma,132.6,137.05,4.45
+2023-09,2026-06,b2,Valanginian,top_ma,139.8,132.6,-7.2
+2023-09,2026-06,b5,Aptian,top_ma,113,113.2,0.2
+2023-09,2026-06,b6,Albian,base_ma,113,113.2,0.2
+2023-09,2026-06,c1,Tournaisian,base_ma,358.9,358.86,-0.04
+2023-09,2026-06,c1,Tournaisian,base_err,0.4,0.19,-0.21
+2023-09,2026-06,c2,Visean,top_ma,330.9,330.3,-0.6
+2023-09,2026-06,c2,Visean,top_err,0.2,0.4,0.2
+2023-09,2026-06,c3,Serpukhovian,base_ma,330.9,330.3,-0.6
+2023-09,2026-06,c3,Serpukhovian,base_err,0.2,0.4,0.2
+2023-09,2026-06,c3,Serpukhovian,top_ma,323.2,323.4,0.2
+2023-09,2026-06,c4,Bashkirian,base_ma,323.2,323.4,0.2
+2023-09,2026-06,d1,Lochkovian,base_ma,419.2,419.62,0.42
+2023-09,2026-06,d1,Lochkovian,base_err,3.2,1.36,-1.84
+2023-09,2026-06,d1,Lochkovian,top_ma,410.8,413.02,2.22
+2023-09,2026-06,d1,Lochkovian,top_err,2.8,1.91,-0.89
+2023-09,2026-06,d2,Pragian,base_ma,410.8,413.02,2.22
+2023-09,2026-06,d2,Pragian,base_err,2.8,1.91,-0.89
+2023-09,2026-06,d2,Pragian,top_ma,407.6,410.62,3.02
+2023-09,2026-06,d2,Pragian,top_err,2.6,1.95,-0.65
+2023-09,2026-06,d3,Emsian,base_ma,407.6,410.62,3.02
+2023-09,2026-06,d3,Emsian,base_err,2.6,1.95,-0.65
+2023-09,2026-06,d3,Emsian,top_ma,393.3,393.47,0.17
+2023-09,2026-06,d3,Emsian,top_err,1.2,0.99,-0.21
+2023-09,2026-06,d4,Eifelian,base_ma,393.3,393.47,0.17
+2023-09,2026-06,d4,Eifelian,base_err,1.2,0.99,-0.21
+2023-09,2026-06,d4,Eifelian,top_ma,387.7,387.95,0.25
+2023-09,2026-06,d4,Eifelian,top_err,0.8,1.04,0.24
+2023-09,2026-06,d5,Givetian,base_ma,387.7,387.95,0.25
+2023-09,2026-06,d5,Givetian,base_err,0.8,1.04,0.24
+2023-09,2026-06,d5,Givetian,top_ma,382.7,382.31,-0.39
+2023-09,2026-06,d5,Givetian,top_err,1.6,1.36,-0.24
+2023-09,2026-06,d6,Frasnian,base_ma,382.7,382.31,-0.39
+2023-09,2026-06,d6,Frasnian,base_err,1.6,1.36,-0.24
+2023-09,2026-06,d6,Frasnian,top_ma,372.2,372.15,-0.05
+2023-09,2026-06,d6,Frasnian,top_err,1.6,0.46,-1.14
+2023-09,2026-06,d7,Famennian,base_ma,372.2,372.15,-0.05
+2023-09,2026-06,d7,Famennian,base_err,1.6,0.46,-1.14
+2023-09,2026-06,d7,Famennian,top_ma,358.9,358.86,-0.04
+2023-09,2026-06,d7,Famennian,top_err,0.4,0.19,-0.21
+2023-09,2026-06,e1,Danian,top_ma,61.6,61.66,0.06
+2023-09,2026-06,e2,Selandian,base_ma,61.6,61.66,0.06
+2023-09,2026-06,e2,Selandian,top_ma,59.2,59.24,0.04
+2023-09,2026-06,e3,Thanetian,base_ma,59.2,59.24,0.04
+2023-09,2026-06,e4,Ypresian,top_ma,47.8,48.07,0.27
+2023-09,2026-06,e5,Lutetian,base_ma,47.8,48.07,0.27
+2023-09,2026-06,e5,Lutetian,top_ma,41.2,41.03,-0.17
+2023-09,2026-06,e6,Bartonian,base_ma,41.2,41.03,-0.17
+2023-09,2026-06,e8,Rupelian,top_ma,27.82,27.3,-0.52
+2023-09,2026-06,e9,Chattian,base_ma,27.82,27.3,-0.52
+2023-09,2026-06,e9,Chattian,top_ma,23.03,23.04,0.01
+2023-09,2026-06,ep1,Fortunian,base_err,0.2,0.6,0.4
+2023-09,2026-06,ep10,Stage 10,base_ma,489.5,491,1.5
+2023-09,2026-06,ep10,Stage 10,top_ma,485.4,486.85,1.45
+2023-09,2026-06,ep10,Stage 10,top_err,1.9,1.5,-0.4
+2023-09,2026-06,ep10,Stage 10,name,Cambrian-Stage 10,Stage 10,
+2023-09,2026-06,ep2,Stage 3,top_ma,514,514.5,0.5
+2023-09,2026-06,ep2,Stage 3,name,Cambrian-Stage 3,Stage 3,
+2023-09,2026-06,ep3,Stage 2,base_ma,521,529,8
+2023-09,2026-06,ep3,Stage 2,top_ma,509,521,12
+2023-09,2026-06,ep3,Stage 2,name,Cambrian-Stage 2,Stage 2,
+2023-09,2026-06,ep4,Stage 4,base_ma,514,514.5,0.5
+2023-09,2026-06,ep4,Stage 4,top_ma,509,506.5,-2.5
+2023-09,2026-06,ep4,Stage 4,name,Cambrian-Stage 4,Stage 4,
+2023-09,2026-06,ep5,Wuliuan,base_ma,509,506.5,-2.5
+2023-09,2026-06,ep8,Paibian,top_ma,494,494.2,0.2
+2023-09,2026-06,ep9,Jiangshanian,base_ma,494,494.2,0.2
+2023-09,2026-06,ep9,Jiangshanian,top_ma,489.5,491,1.5
+2023-09,2026-06,j7,Tithonian,top_ma,145,143.1,-1.9
+2023-09,2026-06,k3,Coniacian,top_ma,86.3,85.7,-0.6
+2023-09,2026-06,k3,Coniacian,top_err,0.5,0.2,-0.3
+2023-09,2026-06,k4,Santonian,base_ma,86.3,85.7,-0.6
+2023-09,2026-06,k4,Santonian,base_err,0.5,0.2,-0.3
+2023-09,2026-06,k5,Campanian,top_ma,72.1,72.2,0.1
+2023-09,2026-06,k6,Maastrichtian,base_ma,72.1,72.2,0.1
+2023-09,2026-06,n1,Aquitanian,top_ma,20.44,20.45,0.01
+2023-09,2026-06,n2,Burdigalian,base_ma,20.44,20.45,0.01
+2023-09,2026-06,o1,Tremadocian,base_ma,485.4,486.85,1.45
+2023-09,2026-06,o1,Tremadocian,base_err,1.9,1.5,-0.4
+2023-09,2026-06,o1,Tremadocian,top_ma,477.7,477.1,-0.6
+2023-09,2026-06,o1,Tremadocian,top_err,1.4,1.2,-0.2
+2023-09,2026-06,o2,Floian,base_ma,477.7,477.1,-0.6
+2023-09,2026-06,o2,Floian,base_err,1.4,1.2,-0.2
+2023-09,2026-06,o2,Floian,top_ma,470,471.3,1.3
+2023-09,2026-06,o3,Dapingian,base_ma,470,471.3,1.3
+2023-09,2026-06,o3,Dapingian,top_ma,467.3,469.4,2.1
+2023-09,2026-06,o3,Dapingian,top_err,1.1,0.9,-0.2
+2023-09,2026-06,o4,Darriwilian,base_ma,467.3,469.4,2.1
+2023-09,2026-06,o4,Darriwilian,base_err,1.1,0.9,-0.2
+2023-09,2026-06,o4,Darriwilian,top_ma,458.4,458.2,-0.2
+2023-09,2026-06,o4,Darriwilian,top_err,0.9,0.7,-0.2
+2023-09,2026-06,o5,Sandbian,base_ma,458.4,458.2,-0.2
+2023-09,2026-06,o5,Sandbian,base_err,0.9,0.7,-0.2
+2023-09,2026-06,o5,Sandbian,top_ma,453,452.8,-0.2
+2023-09,2026-06,o6,Katian,base_ma,453,452.8,-0.2
+2023-09,2026-06,o6,Katian,top_err,1.4,0.9,-0.5
+2023-09,2026-06,o7,Hirnantian,base_err,1.4,0.9,-0.5
+2023-09,2026-06,o7,Hirnantian,top_ma,443.8,443.1,-0.7
+2023-09,2026-06,o7,Hirnantian,top_err,1.5,1,-0.5
+2023-09,2026-06,p1,Asselian,top_ma,293.51,293.52,0.01
+2023-09,2026-06,p2,Sakmarian,base_ma,293.51,293.52,0.01
+2023-09,2026-06,p3,Artinskian,top_ma,283.5,283.3,-0.2
+2023-09,2026-06,p3,Artinskian,top_err,0.6,0.4,-0.2
+2023-09,2026-06,p4,Kungurian,base_ma,283.5,283.3,-0.2
+2023-09,2026-06,p4,Kungurian,base_err,0.6,0.4,-0.2
+2023-09,2026-06,p4,Kungurian,top_ma,273.01,274.4,1.39
+2023-09,2026-06,p4,Kungurian,top_err,0.14,0.4,0.26
+2023-09,2026-06,p5,Roadian,base_ma,273.01,274.4,1.39
+2023-09,2026-06,p5,Roadian,base_err,0.14,0.4,0.26
+2023-09,2026-06,p7,Capitanian,top_ma,259.51,259.857,0.347
+2023-09,2026-06,p7,Capitanian,top_err,0.21,0.084,-0.126
+2023-09,2026-06,p8,Wuchiapingian,base_ma,259.51,259.857,0.347
+2023-09,2026-06,p8,Wuchiapingian,base_err,0.21,0.084,-0.126
+2023-09,2026-06,q4,Upper Pleistocene,name,Late Pleistocene,Upper Pleistocene,
+2023-09,2026-06,s1,Rhuddanian,base_ma,443.8,443.1,-0.7
+2023-09,2026-06,s1,Rhuddanian,base_err,1.5,1,-0.5
+2023-09,2026-06,s1,Rhuddanian,top_ma,440.8,440.5,-0.3
+2023-09,2026-06,s1,Rhuddanian,top_err,1.2,1,-0.2
+2023-09,2026-06,s2,Aeronian,base_ma,440.8,440.5,-0.3
+2023-09,2026-06,s2,Aeronian,base_err,1.2,1,-0.2
+2023-09,2026-06,s2,Aeronian,top_ma,438.5,438.6,0.1
+2023-09,2026-06,s2,Aeronian,top_err,1.1,1,-0.1
+2023-09,2026-06,s3,Telychian,base_ma,438.5,438.6,0.1
+2023-09,2026-06,s3,Telychian,base_err,1.1,1,-0.1
+2023-09,2026-06,s3,Telychian,top_ma,433.4,432.9,-0.5
+2023-09,2026-06,s3,Telychian,top_err,0.8,1.2,0.4
+2023-09,2026-06,s4,Sheinwoodian,base_ma,433.4,432.9,-0.5
+2023-09,2026-06,s4,Sheinwoodian,base_err,0.8,1.2,0.4
+2023-09,2026-06,s4,Sheinwoodian,top_ma,430.5,430.6,0.1
+2023-09,2026-06,s4,Sheinwoodian,top_err,0.7,1.3,0.6
+2023-09,2026-06,s5,Homerian,base_ma,430.5,430.6,0.1
+2023-09,2026-06,s5,Homerian,base_err,0.7,1.3,0.6
+2023-09,2026-06,s5,Homerian,top_ma,427.4,426.7,-0.7
+2023-09,2026-06,s5,Homerian,top_err,0.5,1.5,1
+2023-09,2026-06,s6,Gorstian,base_ma,427.4,426.7,-0.7
+2023-09,2026-06,s6,Gorstian,base_err,0.5,1.5,1
+2023-09,2026-06,s6,Gorstian,top_ma,425.6,425,-0.6
+2023-09,2026-06,s6,Gorstian,top_err,0.9,1.5,0.6
+2023-09,2026-06,s7,Ludfordian,base_ma,425.6,425,-0.6
+2023-09,2026-06,s7,Ludfordian,base_err,0.9,1.5,0.6
+2023-09,2026-06,s7,Ludfordian,top_ma,423,422.7,-0.3
+2023-09,2026-06,s7,Ludfordian,top_err,2.3,1.6,-0.7
+2023-09,2026-06,t1,Induan,top_ma,251.2,250.8,-0.4
+2023-09,2026-06,t2,Olenekian,base_ma,247.2,250.8,3.6
+2023-09,2026-06,t2,Olenekian,top_ma,251.2,247,-4.2
+2023-09,2026-06,t3,Anisian,base_ma,247.2,247,-0.2
+2023-09,2026-06,t3,Anisian,top_ma,242,241.464,-0.536
+2023-09,2026-06,t4,Ladinian,base_ma,242,241.464,-0.536
+2023-09,2026-06,t5,Carnian,top_ma,227,227.3,0.3
+2023-09,2026-06,t6,Norian,base_ma,227,227.3,0.3
+2023-09,2026-06,t6,Norian,top_ma,208.5,205.7,-2.8
+2023-09,2026-06,t7,Rhaetian,base_ma,208.5,205.7,-2.8

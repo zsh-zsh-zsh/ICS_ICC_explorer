@@ -1,0 +1,179 @@
+code,rank,name,name_source,parent_code,children_codes,base_ma,base_err,base_uncertain,top_ma,top_err,top_uncertain,duration_ma,boundary_swapped,color,gssp,gssa,order,change_note,definition
+PE,Super-Eon,Precambrian,prefLabel@en,,AR;HA;PR,4567,,FALSE,538.8,0.2,FALSE,4028.2,FALSE,#F74370,NA,NA,178,,A time period from 4567 to 538.8 million years ago
+HA,Eon,Hadean,prefLabel@en,PE,,4567,,FALSE,4031,3,FALSE,536,FALSE,#AE027E,NA,NA,177,,A time period from 4567 to 4031 million years ago
+AR,Eon,Archean,prefLabel@en,PE,EA;MA;NA;PA,4031,3,FALSE,2500,,FALSE,1531,FALSE,#F0047F,NA,NA,175,,A time period from 4031 to 2500 million years ago
+EA,Era,Eoarchean,prefLabel@en,AR,,4031,3,FALSE,3600,,FALSE,431,FALSE,#DA037F,NA,NA,176,,A time period from 4031 to 3600 million years ago
+PA,Era,Paleoarchean,prefLabel@en,AR,,3600,,FALSE,3200,,FALSE,400,FALSE,#F4449F,NA,NA,174,,A time period from 3600 to 3200 million years ago
+MA,Era,Mesoarchean,prefLabel@en,AR,,3200,,FALSE,2800,,FALSE,400,FALSE,#F768A9,NA,NA,173,,A time period from 3200 to 2800 million years ago
+NA,Era,Neoarchean,prefLabel@en,AR,,2800,,FALSE,2500,,FALSE,300,FALSE,#F99BC1,NA,NA,172,,A time period from 2800 to 2500 million years ago
+PR,Eon,Proterozoic,prefLabel@en,PE,MP;NP;PP,2500,,FALSE,538.8,0.2,FALSE,1961.2,FALSE,#F73563,NA,NA,170,,A time period from 2500 to 538.8 million years ago
+PP,Era,Paleoproterozoic,prefLabel@en,PR,PP3;PP2;PP1;PP4,2500,,FALSE,1600,,FALSE,900,FALSE,#F74370,NA,NA,169,,A time period from 2500 to 1600 million years ago
+PP1,Period,Siderian,prefLabel@en,PP,,2500,,FALSE,2300,,FALSE,200,FALSE,#F74F7C,NA,NA,171,,A time period from 2500 to 2300 million years ago
+PP2,Period,Rhyacian,prefLabel@en,PP,,2300,,FALSE,2050,,FALSE,250,FALSE,#F75B89,NA,NA,168,,A time period from 2300 to 2050 million years ago
+PP3,Period,Orosirian,prefLabel@en,PP,,2050,,FALSE,1800,,FALSE,250,FALSE,#F76898,NA,NA,167,,A time period from 2050 to 1800 million years ago
+PP4,Period,Statherian,prefLabel@en,PP,,1800,,FALSE,1600,,FALSE,200,FALSE,#F875A7,NA,NA,166,,A time period from 1800 to 1600 million years ago
+MP,Era,Mesoproterozoic,prefLabel@en,PR,MP1;MP2;MP3,1600,,FALSE,1000,,FALSE,600,FALSE,#FDB462,NA,NA,165,,A time period from 1600 to 1000 million years ago
+MP1,Period,Calymmian,prefLabel@en,MP,,1600,,FALSE,1400,,FALSE,200,FALSE,#FDC07A,NA,NA,164,,A time period from 1600 to 1400 million years ago
+MP2,Period,Ectasian,prefLabel@en,MP,,1400,,FALSE,1200,,FALSE,200,FALSE,#FDCC8A,NA,NA,163,,A time period from 1400 to 1200 million years ago
+MP3,Period,Stenian,prefLabel@en,MP,,1200,,FALSE,1000,,FALSE,200,FALSE,#FED99A,NA,NA,162,,A time period from 1200 to 1000 million years ago
+NP,Era,Neoproterozoic,prefLabel@en,PR,NP2;NP3;NP1,1000,,FALSE,538.8,0.2,FALSE,461.2,FALSE,#FEB342,NA,NA,160,,A time period from 1000 to 538.8 million years ago
+NP1,Period,Tonian,prefLabel@en,NP,,1000,,FALSE,720,,TRUE,280,FALSE,#FEBF4E,NA,NA,161,,A time period from 1000 to 720 million years ago
+NP2,Period,Cryogenian,prefLabel@en,NP,,720,,TRUE,635,,TRUE,85,FALSE,#FECC5C,NA,NA,159,,A time period from 720 to 635 million years ago
+NP3,Period,Ediacaran,prefLabel@en,NP,,635,,TRUE,538.8,0.2,FALSE,96.2,FALSE,#FED96A,NA,NA,158,,A time period from 635 to 538.8 million years ago
+PH,Eon,Phanerozoic,prefLabel@en,,CZ;MZ;PZ,538.8,0.2,FALSE,0,,FALSE,538.8,FALSE,#9AD9DD,NA,NA,156,,A time period from 538.8 million years ago to the present
+Ep,Period,Cambrian,prefLabel@en,PZ,Ep2;Ep4;Ep3;Ep1,538.8,0.2,FALSE,485.4,1.9,FALSE,53.4,FALSE,#7FA056,NA,NA,154,,A time period from 538.8 to 485.4 million years ago
+Ep1,Epoch,Terreneuvian,prefLabel@en,Ep,ep3;ep1,538.8,0.2,FALSE,521,,TRUE,17.8,FALSE,#8CB06C,NA,NA,157,,A time period from 538.8 to 521 million years ago
+ep1,Age,Fortunian,prefLabel@en,Ep1,,538.8,0.2,FALSE,529,,TRUE,9.8,FALSE,#99B575,NA,NA,155,,A time period from 538.8 to 529 million years ago
+ep3,Age,Cambrian-Stage 2,prefLabel@en,Ep1,,521,,TRUE,509,,TRUE,12,FALSE,#A6BA80,NA,NA,152,,A time period from 521 to 509 million years ago
+Ep2,Epoch,Cambrian Series 2,prefLabel@en,Ep,ep2;ep4,521,,TRUE,509,,TRUE,12,FALSE,#99C078,NA,NA,151,,A time period from 521 to 509 million years ago
+ep2,Age,Cambrian-Stage 3,prefLabel@en,Ep2,,521,,TRUE,514,,TRUE,7,FALSE,#A6C583,NA,NA,153,,A time period from 521 to 514 million years ago
+ep4,Age,Cambrian-Stage 4,prefLabel@en,Ep2,,514,,TRUE,509,,TRUE,5,FALSE,#B3CA8E,NA,NA,150,,A time period from 514 to 509 million years ago
+Ep3,Epoch,Miaolingian,prefLabel@en,Ep,ep6;ep7;ep5,509,,TRUE,497,,TRUE,12,FALSE,#A6CF86,NA,NA,148,,A time period from 509 to 497 million years ago
+ep5,Age,Wuliuan,prefLabel@en,Ep3,,509,,TRUE,504.5,,TRUE,4.5,FALSE,#B3D492,NA,NA,149,,A time period from 509 to 504.5 million years ago
+ep6,Age,Drumian,prefLabel@en,Ep3,,504.5,,TRUE,500.5,,TRUE,4,FALSE,#BFD99D,NA,NA,147,,A time period from 504.5 to 500.5 million years ago
+ep7,Age,Guzhangian,prefLabel@en,Ep3,,500.5,,TRUE,497,,TRUE,3.5,FALSE,#CCDFAA,NA,NA,146,,A time period from 500.5 to 497 million years ago
+Ep4,Epoch,Furongian,prefLabel@en,Ep,ep10;ep9;ep8,497,,TRUE,485.4,1.9,FALSE,11.6,FALSE,#B3E095,NA,NA,144,,A time period from 497 to 485.4 million years ago
+ep8,Age,Paibian,prefLabel@en,Ep4,,497,,TRUE,494,,TRUE,3,FALSE,#CCEBAE,NA,NA,145,,A time period from 497 to 494 million years ago
+ep9,Age,Jiangshanian,prefLabel@en,Ep4,,494,,TRUE,489.5,,TRUE,4.5,FALSE,#D9F0BB,NA,NA,143,,A time period from 494 to 489.5 million years ago
+ep10,Age,Cambrian-Stage 10,prefLabel@en,Ep4,,489.5,,TRUE,485.4,1.9,FALSE,4.1,FALSE,#E6F5C9,NA,NA,142,,A time period from 489.5 to 485.4 million years ago
+O,Period,Ordovician,prefLabel@en,PZ,O1;O2;O3,485.4,1.9,FALSE,443.8,1.5,FALSE,41.6,FALSE,#009270,NA,NA,140,,A time period from 485.4 to 443.8 million years ago
+O1,Epoch,Early Ordovician,prefLabel@en,O,o2;o1,485.4,1.9,FALSE,470,1.4,FALSE,15.4,FALSE,#1A9D6F,NA,NA,139,,A time period from 485.4 to 470.0 million years ago
+o1,Age,Tremadocian,prefLabel@en,O1,,485.4,1.9,FALSE,477.7,1.4,FALSE,7.7,FALSE,#33A97E,NA,NA,141,,A time period from 485.4 to 477.7 million years ago
+o2,Age,Floian,prefLabel@en,O1,,477.7,1.4,FALSE,470,1.4,FALSE,7.7,FALSE,#41B087,NA,NA,138,,A time period from 477.7 to 470.0 million years ago
+O2,Epoch,Middle Ordovician,prefLabel@en,O,o3;o4,470,1.4,FALSE,458.4,0.9,FALSE,11.6,FALSE,#4DB47E,NA,NA,137,,A time period from 470.0 to 458.4 million years ago
+o3,Age,Dapingian,prefLabel@en,O2,,470,1.4,FALSE,467.3,1.1,FALSE,2.7,FALSE,#66C092,NA,NA,136,,A time period from 470.0 to 467.3 million years ago
+o4,Age,Darriwilian,prefLabel@en,O2,,467.3,1.1,FALSE,458.4,0.9,FALSE,8.9,FALSE,#74C69C,NA,NA,135,,A time period from 467.3 to 458.4 million years ago
+O3,Epoch,Late Ordovician,prefLabel@en,O,o7;o6;o5,458.4,0.9,FALSE,443.8,1.5,FALSE,14.6,FALSE,#7FCA93,NA,NA,134,,A time period from 458.4 to 443.8 million years ago
+o5,Age,Sandbian,prefLabel@en,O3,,458.4,0.9,FALSE,453,0.7,FALSE,5.4,FALSE,#8CD094,NA,NA,133,,A time period from 458.4 to 453.0 million years ago
+o6,Age,Katian,prefLabel@en,O3,,453,0.7,FALSE,445.2,1.4,FALSE,7.8,FALSE,#99D69F,NA,NA,132,,A time period from 453.0 to 445.2 million years ago
+o7,Age,Hirnantian,prefLabel@en,O3,,445.2,1.4,FALSE,443.8,1.5,FALSE,1.4,FALSE,#A6DBAB,NA,NA,131,,A time period from 445.2 to 443.8 million years ago
+S,Period,Silurian,prefLabel@en,PZ,S1;S3;S4;S2,443.8,1.5,FALSE,419.2,3.2,FALSE,24.6,FALSE,#B3E1B6,NA,NA,130,,A time period from 443.8 to 419.2 million years ago
+S1,Epoch,Llandovery,prefLabel@en,S,s2;s1;s3,443.8,1.5,FALSE,433.4,0.8,FALSE,10.4,FALSE,#99D7B3,NA,NA,128,,A time period from 443.8 to 433.4 million years ago
+s1,Age,Rhuddanian,prefLabel@en,S1,,443.8,1.5,FALSE,440.8,1.2,FALSE,3,FALSE,#A6DCB5,NA,NA,129,,A time period from 443.8 to 440.8 million years ago
+s2,Age,Aeronian,prefLabel@en,S1,,440.8,1.2,FALSE,438.5,1.1,FALSE,2.3,FALSE,#B3E1C2,NA,NA,127,,A time period from 440.8 to 438.5 million years ago
+s3,Age,Telychian,prefLabel@en,S1,,438.5,1.1,FALSE,433.4,0.8,FALSE,5.1,FALSE,#BFE6CF,NA,NA,126,,A time period from 438.5 to 433.4 million years ago
+S2,Epoch,Wenlock,prefLabel@en,S,s5;s4,433.4,0.8,FALSE,427.4,0.5,FALSE,6,FALSE,#B3E1C2,NA,NA,125,,A time period from 433.4 to 427.4 million years ago
+s4,Age,Sheinwoodian,prefLabel@en,S2,,433.4,0.8,FALSE,430.5,0.7,FALSE,2.9,FALSE,#BFE6C3,NA,NA,124,,A time period from 433.4 to 430.5 million years ago
+s5,Age,Homerian,prefLabel@en,S2,,430.5,0.7,FALSE,427.4,0.5,FALSE,3.1,FALSE,#CCEBD1,NA,NA,123,,A time period from 430.5 to 427.4 million years ago
+S3,Epoch,Ludlow,prefLabel@en,S,s6;s7,427.4,0.5,FALSE,419.2,3.2,FALSE,8.2,FALSE,#BFE6CF,NA,NA,122,,A time period from 427.4 to 419.2 million years ago
+s6,Age,Gorstian,prefLabel@en,S3,,427.4,0.5,FALSE,425.6,0.9,FALSE,1.8,FALSE,#CCECDD,NA,NA,121,,A time period from 427.4 to 425.6 million years ago
+s7,Age,Ludfordian,prefLabel@en,S3,,425.6,0.9,FALSE,423,2.3,FALSE,2.6,FALSE,#D9F0DF,NA,NA,120,,A time period from 425.6 to 423.0 million years ago
+S4,Age,Pridoli,prefLabel@en,S,,423,2.3,FALSE,419.2,3.2,FALSE,3.8,FALSE,#E6F5E1,NA,NA,119,,A time period from 423.0 to 419.2 million years ago
+D,Period,Devonian,prefLabel@en,PZ,D1;D2;D3,419.2,3.2,FALSE,358.9,0.4,FALSE,60.3,FALSE,#CB8C37,NA,NA,116,,A time period from 419.2 to 358.9 million years ago
+D1,Epoch,Early Devonian,prefLabel@en,D,d3;d1;d2,419.2,3.2,FALSE,393.3,1.2,FALSE,25.9,FALSE,#E5AC4D,NA,NA,118,,A time period from 419.2 to 393.3 million years ago
+d1,Age,Lochkovian,prefLabel@en,D1,,419.2,3.2,FALSE,410.8,2.8,FALSE,8.4,FALSE,#E5B75A,NA,NA,117,,A time period from 419.2 to 410.8 million years ago
+d2,Age,Pragian,prefLabel@en,D1,,410.8,2.8,FALSE,407.6,2.6,FALSE,3.2,FALSE,#E5C468,NA,NA,115,,A time period from 410.8 to 407.6 million years ago
+d3,Age,Emsian,prefLabel@en,D1,,407.6,2.6,FALSE,393.3,1.2,FALSE,14.3,FALSE,#E5D075,NA,NA,114,,A time period from 407.6 to 393.3 million years ago
+D2,Epoch,Middle Devonian,prefLabel@en,D,d4;d5,393.3,1.2,FALSE,382.7,1.6,FALSE,10.6,FALSE,#F1C868,NA,NA,113,,A time period from 393.3 to 382.7 million years ago
+d4,Age,Eifelian,prefLabel@en,D2,,393.3,1.2,FALSE,387.7,0.8,FALSE,5.6,FALSE,#F1D576,NA,NA,112,,A time period from 393.3 to 387.7 million years ago
+d5,Age,Givetian,prefLabel@en,D2,,387.7,0.8,FALSE,382.7,1.6,FALSE,5,FALSE,#F1E185,NA,NA,111,,A time period from 387.7 to 382.7 million years ago
+D3,Epoch,Late Devonian,prefLabel@en,D,d7;d6,382.7,1.6,FALSE,358.9,0.4,FALSE,23.8,FALSE,#F1E19D,NA,NA,110,,A time period from 382.7 to 358.9 million years ago
+d6,Age,Frasnian,prefLabel@en,D3,,382.7,1.6,FALSE,372.2,1.6,FALSE,10.5,FALSE,#F2EDAD,NA,NA,109,,A time period from 382.7 to 372.2 million years ago
+d7,Age,Famennian,prefLabel@en,D3,,372.2,1.6,FALSE,358.9,0.4,FALSE,13.3,FALSE,#F2EDB3,NA,NA,108,,A time period from 372.2 to 358.9 million years ago
+C,Period,Carboniferous,prefLabel@en,PZ,C1;C2,358.9,0.4,FALSE,298.9,0.15,FALSE,60,FALSE,#67A599,NA,NA,104,,A time period from 358.9 to 298.9 million years ago
+C1,Sub-Period,Mississippian,prefLabel@en,C,C1c1;C1c2;C1c3,358.9,0.4,FALSE,323.2,0.4,FALSE,35.7,FALSE,#678F66,NA,NA,106,,A time period from 358.9 to 323.2 million years ago
+c1,Age,Tournaisian,prefLabel@en,C1c1,,358.9,0.4,FALSE,346.7,0.4,FALSE,12.2,FALSE,#8CB06C,NA,NA,107,,A time period from 358.9 to 346.7 million years ago
+C1c1,Epoch,Early Mississippian,prefLabel@en,C1,c1,358.9,0.4,FALSE,346.7,0.4,FALSE,12.2,FALSE,#80AB6C,NA,NA,105,,A time period from 358.9 to 346.7 million years ago
+c2,Age,Visean,prefLabel@en,C1c2,,346.7,0.4,FALSE,330.9,0.2,FALSE,15.8,FALSE,#A6B96C,NA,NA,103,,A time period from 346.7 to 330.9 million years ago
+C1c2,Epoch,Middle Mississippian,prefLabel@en,C1,c2,346.7,0.4,FALSE,330.9,0.2,FALSE,15.8,FALSE,#99B46C,NA,NA,102,,A time period from 346.7 to 330.9 million years ago
+c3,Age,Serpukhovian,prefLabel@en,C1c3,,330.9,0.2,FALSE,323.2,0.4,FALSE,7.7,FALSE,#BFC26B,NA,NA,100,,A time period from 330.9 to 323.2 million years ago
+C1c3,Epoch,Late Mississippian,prefLabel@en,C1,c3,330.9,0.2,FALSE,323.2,0.4,FALSE,7.7,FALSE,#B3BE6C,NA,NA,101,,A time period from 330.9 to 323.2 million years ago
+C2,Sub-Period,Pennsylvanian,prefLabel@en,C,C2c4;C2c5;C2c6c7,323.2,0.4,FALSE,298.9,0.15,FALSE,24.3,FALSE,#7EBCC6,NA,NA,99,,A time period from 323.2 to 298.9 million years ago
+c4,Age,Bashkirian,prefLabel@en,C2c4,,323.2,0.4,FALSE,315.2,0.2,FALSE,8,FALSE,#99C2B5,NA,NA,97,,A time period from 323.2 to 315.2 million years ago
+C2c4,Epoch,Early Pennsylvanian,prefLabel@en,C2,c4,323.2,0.4,FALSE,315.2,0.2,FALSE,8,FALSE,#8CBEB4,NA,NA,98,,A time period from 323.2 to 315.2 million years ago
+c5,Age,Moscovian,prefLabel@en,C2c5,,315.2,0.2,FALSE,307,0.1,FALSE,8.2,FALSE,#B3CBB9,NA,NA,96,,A time period from 315.2 to 307.0 million years ago
+C2c5,Epoch,Middle Pennsylvanian,prefLabel@en,C2,c5,315.2,0.2,FALSE,307,0.1,FALSE,8.2,FALSE,#A6C7B7,NA,NA,95,,A time period from 315.2 to 307.0 million years ago
+C2c6c7,Epoch,Late Pennsylvanian,prefLabel@en,C2,c7;c6,307,0.1,FALSE,298.9,0.15,FALSE,8.1,FALSE,#BFD0BA,NA,NA,94,,A time period from 307.0 to 298.9 million years ago
+c6,Age,Kasimovian,prefLabel@en,C2c6c7,,307,0.1,FALSE,303.7,0.1,FALSE,3.3,FALSE,#BFD0C5,NA,NA,93,,A time period from 307.0 to 303.7 million years ago
+c7,Age,Gzhelian,prefLabel@en,C2c6c7,,303.7,0.1,FALSE,298.9,0.15,FALSE,4.8,FALSE,#CCD4C7,NA,NA,92,,A time period from 303.7 to 298.9 million years ago
+P,Period,Permian,prefLabel@en,PZ,P1;P2;P3,298.9,0.15,FALSE,251.902,0.024,FALSE,46.998,FALSE,#F04028,NA,NA,91,,A time period from 298.9 to 251.902 million years ago
+P1,Epoch,Cisuralian,prefLabel@en,P,p3;p1;p4;p2,298.9,0.15,FALSE,273.01,0.14,FALSE,25.89,FALSE,#EF5845,NA,NA,90,,A time period from 298.9 to 273.01 million years ago
+p1,Age,Asselian,prefLabel@en,P1,,298.9,0.15,FALSE,293.51,0.17,FALSE,5.39,FALSE,#E36350,NA,NA,89,,A time period from 298.9 to 293.51 million years ago
+p2,Age,Sakmarian,prefLabel@en,P1,,293.51,0.17,FALSE,290.1,0.26,FALSE,3.41,FALSE,#E36F5C,NA,NA,88,,A time period from 293.51 to 290.1 million years ago
+p3,Age,Artinskian,prefLabel@en,P1,,290.1,0.26,FALSE,283.5,0.6,FALSE,6.6,FALSE,#E37B68,NA,NA,87,,A time period from 290.1 to 283.5 million years ago
+p4,Age,Kungurian,prefLabel@en,P1,,283.5,0.6,FALSE,273.01,0.14,FALSE,10.49,FALSE,#E38776,NA,NA,86,,A time period from 283.5 to 273.01 million years ago
+P2,Epoch,Guadalupian,prefLabel@en,P,p7;p5;p6,273.01,0.14,FALSE,259.51,0.21,FALSE,13.5,FALSE,#FB745C,NA,NA,84,,A time period from 273.01 to 259.51 million years ago
+p5,Age,Roadian,prefLabel@en,P2,,273.01,0.14,FALSE,266.9,0.4,FALSE,6.11,FALSE,#FB8069,NA,NA,85,,A time period from 273.01 to 266.9 million years ago
+p6,Age,Wordian,prefLabel@en,P2,,266.9,0.4,FALSE,264.28,0.16,FALSE,2.62,FALSE,#FB8D76,NA,NA,83,,A time period from 266.9 to 264.28 million years ago
+p7,Age,Capitanian,prefLabel@en,P2,,264.28,0.16,FALSE,259.51,0.21,FALSE,4.77,FALSE,#FB9A85,NA,NA,82,,A time period from 264.28 to 259.51 million years ago
+P3,Epoch,Lopingian,prefLabel@en,P,p9;p8,259.51,0.21,FALSE,251.902,0.024,FALSE,7.608,FALSE,#FBA794,NA,NA,80,,A time period from 259.51 to 251.902 million years ago
+p8,Age,Wuchiapingian,prefLabel@en,P3,,259.51,0.21,FALSE,254.14,0.07,FALSE,5.37,FALSE,#FCB4A2,NA,NA,81,,A time period from 259.51 to 254.14 million years ago
+p9,Age,Changhsingian,prefLabel@en,P3,,254.14,0.07,FALSE,251.902,0.024,FALSE,2.238,FALSE,#FCC0B2,NA,NA,79,,A time period from 254.14 to 251.902 million years ago
+MZ,Era,Mesozoic,prefLabel@en,PH,K;J;T,251.902,0.024,FALSE,66,,FALSE,185.902,FALSE,#67C5CA,NA,NA,76,,A time period from 251.902 to 66.0 million years ago
+T,Period,Triassic,prefLabel@en,MZ,T1;T2;T3,251.902,0.024,FALSE,201.4,0.2,FALSE,50.502,FALSE,#812B92,NA,NA,78,,A time period from 251.902 to 201.4 million years ago
+T1,Epoch,Early Triassic,prefLabel@en,T,t1;t2,251.902,0.024,FALSE,247.2,,FALSE,4.702,FALSE,#983999,NA,NA,75,,A time period from 251.902 to 247.2 million years ago
+t1,Age,Induan,prefLabel@en,T1,,251.902,0.024,FALSE,251.2,,FALSE,0.702,FALSE,#A4469F,NA,NA,74,,A time period from 251.902 to 251.2 million years ago
+PZ,Era,Paleozoic,prefLabel@en,PH,Ep;C;D;O;P;S,251.902,0.024,FALSE,538.8,0.2,FALSE,286.898,TRUE,#99C08D,NA,NA,77,,A time period from 251.902 to 538.8 million years ago
+T2,Epoch,Middle Triassic,prefLabel@en,T,t3;t4,247.2,,FALSE,237,,TRUE,10.2,FALSE,#B168B1,NA,NA,72,,A time period from 247.2 to 237 million years ago
+t3,Age,Anisian,prefLabel@en,T2,,247.2,,FALSE,242,,TRUE,5.2,FALSE,#BC75B7,NA,NA,71,,A time period from 247.2 to 242 million years ago
+t2,Age,Olenekian,prefLabel@en,T1,,247.2,,FALSE,251.2,,FALSE,4,TRUE,#B051A5,NA,NA,73,,A time period from 247.2 to 251.2 million years ago
+t4,Age,Ladinian,prefLabel@en,T2,,242,,TRUE,237,,TRUE,5,FALSE,#C983BF,NA,NA,70,,A time period from 242 to 237 million years ago
+T3,Epoch,Late Triassic,prefLabel@en,T,t5;t6;t7,237,,TRUE,201.4,0.2,FALSE,35.6,FALSE,#BD8CC3,NA,NA,69,,A time period from 237 to 201.4 million years ago
+t5,Age,Carnian,prefLabel@en,T3,,237,,TRUE,227,,TRUE,10,FALSE,#C99BCB,NA,NA,68,,A time period from 237 to 227 million years ago
+t6,Age,Norian,prefLabel@en,T3,,227,,TRUE,208.5,,TRUE,18.5,FALSE,#D6AAD3,NA,NA,67,,A time period from 227 to 208.5 million years ago
+t7,Age,Rhaetian,prefLabel@en,T3,,208.5,,TRUE,201.4,0.2,FALSE,7.1,FALSE,#E3B9DB,NA,NA,66,,A time period from 208.5 to 201.4 million years ago
+J,Period,Jurassic,prefLabel@en,MZ,J1;J2;J3,201.4,0.2,FALSE,145,,TRUE,56.4,FALSE,#34B2C9,NA,NA,64,,A time period from 201.4 to 145.0 million years ago
+J1,Epoch,Early Jurassic,prefLabel@en,J,I1;I3;I2;I4,201.4,0.2,FALSE,174.7,0.8,FALSE,26.7,FALSE,#42AED0,NA,NA,65,,A time period from 201.4 to 174.7 million years ago
+I1,Age,Hettangian,prefLabel@en,J1,,201.4,0.2,FALSE,199.5,0.3,FALSE,1.9,FALSE,#4EB3D3,NA,NA,63,,A time period from 201.4 to 199.5 million years ago
+I2,Age,Sinemurian,prefLabel@en,J1,,199.5,0.3,FALSE,192.9,0.3,FALSE,6.6,FALSE,#67BCD8,NA,NA,62,,A time period from 199.5 to 192.9 million years ago
+I3,Age,Pliensbachian,prefLabel@en,J1,,192.9,0.3,FALSE,184.2,0.3,FALSE,8.7,FALSE,#80C5DD,NA,NA,61,,A time period from 192.9 to 184.2 million years ago
+I4,Age,Toarcian,prefLabel@en,J1,,184.2,0.3,FALSE,174.7,0.8,FALSE,9.5,FALSE,#99CEE3,NA,NA,60,,A time period from 184.2 to 174.7 million years ago
+J2,Epoch,Middle Jurassic,prefLabel@en,J,j1;j2;j3;j4,174.7,0.8,FALSE,161.5,1,FALSE,13.2,FALSE,#80CFD8,NA,NA,59,,A time period from 174.7 to 161.5 million years ago
+j1,Age,Aalenian,prefLabel@en,J2,,174.7,0.8,FALSE,170.9,0.8,FALSE,3.8,FALSE,#9AD9DD,NA,NA,58,,A time period from 174.7 to 170.9 million years ago
+j2,Age,Bajocian,prefLabel@en,J2,,170.9,0.8,FALSE,168.2,1.2,FALSE,2.7,FALSE,#A6DDE0,NA,NA,57,,A time period from 170.9 to 168.2 million years ago
+j3,Age,Bathonian,prefLabel@en,J2,,168.2,1.2,FALSE,165.3,1.1,FALSE,2.9,FALSE,#B3E2E3,NA,NA,56,,A time period from 168.2 to 165.3 million years ago
+j4,Age,Callovian,prefLabel@en,J2,,165.3,1.1,FALSE,161.5,1,FALSE,3.8,FALSE,#BFE7E5,NA,NA,55,,A time period from 165.3 to 161.5 million years ago
+J3,Epoch,Late Jurassic,prefLabel@en,J,j6;j5;j7,161.5,1,FALSE,145,,TRUE,16.5,FALSE,#B3E3EE,NA,NA,54,,A time period from 161.5 to 145 million years ago
+j5,Age,Oxfordian,prefLabel@en,J3,,161.5,1,FALSE,154.8,0.8,FALSE,6.7,FALSE,#BFE7F1,NA,NA,53,,A time period from 161.5 to 154.8 million years ago
+j6,Age,Kimmeridgian,prefLabel@en,J3,,154.8,0.8,FALSE,149.2,0.7,FALSE,5.6,FALSE,#CCECF4,NA,NA,52,,A time period from 154.8 to 149.2 million years ago
+j7,Age,Tithonian,prefLabel@en,J3,,149.2,0.7,FALSE,145,,TRUE,4.2,FALSE,#D9F1F7,NA,NA,51,,A time period from 149.2 to 145 million years ago
+K,Period,Cretaceous,prefLabel@en,MZ,K1;K2,145,,TRUE,66,,FALSE,79,FALSE,#7FC64E,NA,NA,49,,A time period from 145.0 to 66.0 million years ago
+K1,Epoch,Early Cretaceous,prefLabel@en,K,b6;b5;b4;b1;b3;b2,145,,TRUE,100.5,,FALSE,44.5,FALSE,#8CCD57,NA,NA,50,,A time period from 145.0 to 100.5 million years ago
+b1,Age,Berriasian,prefLabel@en,K1,,145,,TRUE,139.8,,TRUE,5.2,FALSE,#8CCD60,NA,NA,48,,A time period from 145.0 to 139.8 million years ago
+b3,Age,Hauterivian,prefLabel@en,K1,,132.6,,TRUE,125.77,,FALSE,6.83,FALSE,#A6D975,NA,NA,46,,A time period from 132.6 to 125.77 million years ago
+b2,Age,Valanginian,prefLabel@en,K1,,132.6,,TRUE,139.8,,TRUE,7.2,TRUE,#99D36A,NA,NA,47,,A time period from 132.6 to 139.8 million years ago
+b4,Age,Barremian,prefLabel@en,K1,,125.77,,FALSE,121.4,,TRUE,4.37,FALSE,#B3DF7F,NA,NA,45,,A time period from 125.77 to 121.4 million years ago
+b5,Age,Aptian,prefLabel@en,K1,,121.4,,TRUE,113,,TRUE,8.4,FALSE,#BFE48A,NA,NA,44,,A time period from 121.4 to 113.0 million years ago
+b6,Age,Albian,prefLabel@en,K1,,113,,TRUE,100.5,,FALSE,12.5,FALSE,#CCEA97,NA,NA,43,,A time period from 113.0 to 100.5 million years ago
+K2,Epoch,Late Cretaceous,prefLabel@en,K,k5;k1;k3;k6;k4;k2,100.5,,FALSE,66,,FALSE,34.5,FALSE,#A6D84A,NA,NA,42,,A time period from 100.5 to 66.0 million years ago
+k1,Age,Cenomanian,prefLabel@en,K2,,100.5,,FALSE,93.9,,FALSE,6.6,FALSE,#B3DE53,NA,NA,41,,A time period from 100.5 to 93.9 million years ago
+k2,Age,Turonian,prefLabel@en,K2,,93.9,,FALSE,89.8,0.3,FALSE,4.1,FALSE,#BFE35D,NA,NA,40,,A time period from 93.9 to 89.8 million years ago
+k3,Age,Coniacian,prefLabel@en,K2,,89.8,0.3,FALSE,86.3,0.5,FALSE,3.5,FALSE,#CCE968,NA,NA,39,,A time period from 89.8 to 86.3 million years ago
+k4,Age,Santonian,prefLabel@en,K2,,86.3,0.5,FALSE,83.6,0.2,FALSE,2.7,FALSE,#D9EF74,NA,NA,38,,A time period from 86.3 to 83.6 million years ago
+k5,Age,Campanian,prefLabel@en,K2,,83.6,0.2,FALSE,72.1,0.2,FALSE,11.5,FALSE,#E6F47F,NA,NA,37,,A time period from 83.6 to 72.1 million years ago
+k6,Age,Maastrichtian,prefLabel@en,K2,,72.1,0.2,FALSE,66,,FALSE,6.1,FALSE,#F2FA8C,NA,NA,36,,A time period from 72.1 to 66.0 million years ago
+CZ,Era,Cenozoic,prefLabel@en,PH,N;E;Q,66,,FALSE,0,,FALSE,66,FALSE,#F2F91D,NA,NA,32,,A time period from 66.0 million years ago to the present
+E,Period,Paleogene,prefLabel@en,CZ,E2;E3;E1,66,,FALSE,23.03,,FALSE,42.97,FALSE,#FD9A52,NA,NA,35,,A time period from 66.0 to 23.03 million years ago
+E1,Epoch,Paleocene,prefLabel@en,E,e1;e2;e3,66,,FALSE,56,,FALSE,10,FALSE,#FDA75F,NA,NA,34,,A time period from 66.0 to 56.0 million years ago
+e1,Age,Danian,prefLabel@en,E1,,66,,FALSE,61.6,,FALSE,4.4,FALSE,#FDB462,NA,NA,33,,A time period from 66.0 to 61.6 million years ago
+e2,Age,Selandian,prefLabel@en,E1,,61.6,,FALSE,59.2,,FALSE,2.4,FALSE,#FEBF65,NA,NA,31,,A time period from 61.6 to 59.2 million years ago
+e3,Age,Thanetian,prefLabel@en,E1,,59.2,,FALSE,56,,FALSE,3.2,FALSE,#FDBF6F,NA,NA,30,,A time period from 59.2 to 56.0 million years ago
+E2,Epoch,Eocene,prefLabel@en,E,e6;e5;e7;e4,56,,FALSE,33.9,,FALSE,22.1,FALSE,#FDB46C,NA,NA,28,,A time period from 56.0 to 33.9 million years ago
+e4,Age,Ypresian,prefLabel@en,E2,,56,,FALSE,47.8,,FALSE,8.2,FALSE,#FCA773,NA,NA,29,,A time period from 56.0 to 47.8 million years ago
+e5,Age,Lutetian,prefLabel@en,E2,,47.8,,FALSE,41.2,,FALSE,6.6,FALSE,#FDB482,NA,NA,27,,A time period from 47.8 to 41.2 million years ago
+e6,Age,Bartonian,prefLabel@en,E2,,41.2,,FALSE,37.71,,FALSE,3.49,FALSE,#FDC091,NA,NA,26,,A time period from 41.2 to 37.71 million years ago
+e7,Age,Priabonian,prefLabel@en,E2,,37.71,,FALSE,33.9,,FALSE,3.81,FALSE,#FDCDA1,NA,NA,25,,A time period from 37.71 to 33.9 million years ago
+E3,Epoch,Oligocene,prefLabel@en,E,e9;e8,33.9,,FALSE,23.03,,FALSE,10.87,FALSE,#FEC07A,NA,NA,23,,A time period from 33.9 to 23.03 million years ago
+e8,Age,Rupelian,prefLabel@en,E3,,33.9,,FALSE,27.82,,FALSE,6.08,FALSE,#FED99A,NA,NA,24,,A time period from 33.9 to 27.82 million years ago
+e9,Age,Chattian,prefLabel@en,E3,,27.82,,FALSE,23.03,,FALSE,4.79,FALSE,#FEE6AA,NA,NA,22,,A time period from 27.82 to 23.03 million years ago
+N,Period,Neogene,prefLabel@en,CZ,N1;N2,23.03,,FALSE,2.58,,FALSE,20.45,FALSE,#FFE619,NA,NA,21,,A time period from 23.03 to 2.58 million years ago
+N1,Epoch,Miocene,prefLabel@en,N,n1;n2;n3;n6;n4;n5,23.03,,FALSE,5.333,,FALSE,17.697,FALSE,#FFFF00,NA,NA,20,,A time period from 23.03 to 5.333 million years ago
+n1,Age,Aquitanian,prefLabel@en,N1,,23.03,,FALSE,20.44,,FALSE,2.59,FALSE,#FFFF33,NA,NA,19,,A time period from 23.03 to 20.44 million years ago
+n2,Age,Burdigalian,prefLabel@en,N1,,20.44,,FALSE,15.98,,FALSE,4.46,FALSE,#FFFF41,NA,NA,18,,A time period from 20.44 to 15.98 million years ago
+n3,Age,Langhian,prefLabel@en,N1,,15.98,,FALSE,13.82,,FALSE,2.16,FALSE,#FFFF4D,NA,NA,17,,A time period from 15.98 to 13.82 million years ago
+n4,Age,Serravallian,prefLabel@en,N1,,13.82,,FALSE,11.63,,FALSE,2.19,FALSE,#FFFF59,NA,NA,16,,A time period from 13.82 to 11.63 million years ago
+n5,Age,Tortonian,prefLabel@en,N1,,11.63,,FALSE,7.246,,FALSE,4.384,FALSE,#FFFF66,NA,NA,15,,A time period from 11.63 to 7.246 million years ago
+n6,Age,Messinian,prefLabel@en,N1,,7.246,,FALSE,5.333,,FALSE,1.913,FALSE,#FFFF73,NA,NA,14,,A time period from 7.246 to 5.333 million years ago
+N2,Epoch,Pliocene,prefLabel@en,N,n8;n7,5.333,,FALSE,2.58,,FALSE,2.753,FALSE,#FFFF99,NA,NA,12,,A time period from 5.333 to 2.58 million years ago
+n7,Age,Zanclean,prefLabel@en,N2,,5.333,,FALSE,3.6,,FALSE,1.733,FALSE,#FFFFB3,NA,NA,13,,A time period from 5.333 to 3.6 million years ago
+n8,Age,Piacenzian,prefLabel@en,N2,,3.6,,FALSE,2.58,,FALSE,1.02,FALSE,#FFFFBF,NA,NA,11,,A time period from 3.60 to 2.58 million years ago
+Q,Period,Quaternary,prefLabel@en,CZ,Q2;Q1,2.58,,FALSE,0,,FALSE,2.58,FALSE,#F9F97F,NA,NA,10,,A time period from 2.58 million years ago to the present
+Q1,Epoch,Pleistocene,prefLabel@en,Q,q2;q3;q1;q4,2.58,,FALSE,0.0117,,FALSE,2.5683,FALSE,#FFEFAF,NA,NA,9,,A time period from 2.58 to 0.0117 million years ago
+q1,Age,Gelasian,prefLabel@en,Q1,,2.58,,FALSE,1.8,,FALSE,0.78,FALSE,#FFEDB3,NA,NA,8,,A time period from 2.58 to 1.8 million years ago
+q2,Age,Calabrian,prefLabel@en,Q1,,1.8,,FALSE,0.774,,FALSE,1.026,FALSE,#FFF2BA,NA,NA,7,,A time period from 1.8 to 0.774 million years ago
+q3,Age,Chibanian,prefLabel@en,Q1,,0.774,,FALSE,0.129,,FALSE,0.645,FALSE,#FFF2C7,NA,NA,6,,A time period from 0.774 to 0.129 million years ago
+q4,Age,Late Pleistocene,prefLabel@en,Q1,,0.129,,FALSE,0.0117,,FALSE,0.1173,FALSE,#FFF2D3,NA,NA,5,,A time period from 0.129 to 0.0117 million years ago
+Q2,Epoch,Holocene,prefLabel@en,Q,q5;q7;q6,0.0117,,FALSE,0,,FALSE,0.0117,FALSE,#FEEBD2,NA,NA,4,,A time period from 0.0117 million years ago to the present
+q5,Age,Greenlandian,prefLabel@en,Q2,,0.0117,,FALSE,0.0082,,FALSE,0.0035,FALSE,#FEECDB,NA,NA,3,,A time period from 0.0117 to 0.0082 million years ago
+q6,Age,Northgrippian,prefLabel@en,Q2,,0.0082,,FALSE,0.0042,,FALSE,0.004,FALSE,#FDECE4,NA,NA,2,,A time period from 0.0082 to 0.0042 million years ago
+q7,Age,Meghalayan,prefLabel@en,Q2,,0.0042,,FALSE,0,,FALSE,0.0042,FALSE,#FDEDEC,NA,NA,1,,A time period from 0.0042 million years ago to the present
