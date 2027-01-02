@@ -188,6 +188,77 @@ body.col-resize,body.col-resize *{cursor:col-resize!important;user-select:none!i
 .gnote{font-size:11.5px;color:#6f829b;margin:4px 0}
 .gnone{font-size:12px;color:var(--muted);line-height:1.5}
 
+.mk.mk-dim{opacity:.16}
+.gpage{font:inherit;cursor:pointer}
+.gflag.ratif{color:#a9d6ff;border-color:#2f557d;background:#13253d}
+.mtag{padding:2px 8px;border-radius:999px;background:#18273e;border:1px solid #2f4e77;color:#a9c8ee;font:inherit;font-size:11.5px;cursor:pointer}
+.mtag:hover{border-color:var(--accent);color:#fff}
+.mtag.active{background:#1d4e8f;border-color:#4da3ff;color:#fff}
+.gsec{margin-top:7px;border:1px solid var(--line2);border-radius:8px;background:#0e1624;padding:7px 10px}
+.gsec > .gsec-t{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px;font-weight:600}
+details.gsec{padding:0}
+details.gsec summary{cursor:pointer;list-style:none;padding:7px 10px;font-size:11.5px;font-weight:600;color:#c2d0e2;user-select:none}
+details.gsec summary::-webkit-details-marker{display:none}
+details.gsec summary::before{content:'▸ ';color:var(--muted)}
+details.gsec[open] summary::before{content:'▾ '}
+details.gsec summary:hover{color:#fff}
+details.gsec summary .cnt{font-weight:400;color:var(--muted);margin-left:6px}
+details.gsec .gsec-body{padding:0 10px 8px}
+.gsec-body{font-size:12.5px;line-height:1.52;color:#cdd9e8;overflow-wrap:anywhere}
+.gsec-body p{margin:0 0 6px}
+.gsec-body p:last-child{margin-bottom:0}
+.gsec-body ul,.gsec-body ol{margin:3px 0 6px 18px;padding:0}
+.gsec-body li{margin:2px 0}
+.gsec-body a{color:#7fb6f0}
+.gsec-body table{border-collapse:collapse;width:100%;margin:6px 0;font-size:11.5px}
+.gsec-body td{border:1px solid var(--line);padding:3px 6px;vertical-align:top}
+.gsec-body strong{color:#e7eef8}
+.gsec-body blockquote{margin:4px 0;padding-left:8px;border-left:2px solid var(--line)}
+.plinks{display:flex;flex-wrap:wrap;gap:6px}
+.log-item{padding:5px 0;border-top:1px dashed var(--line2);font-size:12px;line-height:1.45}
+.log-item:first-child{border-top:none}
+.log-rel{display:inline-block;font-family:var(--mono);font-size:10.5px;background:#1d3350;color:#a9c8ee;padding:1px 6px;border-radius:5px;margin-right:5px}
+.log-sec{font-size:11px;color:var(--muted)}
+.cmp-log{margin-bottom:10px}
+.cmp-log-body{padding:4px 12px 8px;max-height:300px;overflow:auto}
+
+/* ---------- online map view ---------- */
+#viewMap{overflow:hidden}
+#mapBar{display:flex;align-items:center;gap:10px 14px;padding:8px 18px;border-bottom:1px solid var(--line2);background:#0e1624;flex-wrap:wrap;flex:none}
+#mapCount{font-size:12px;color:var(--muted)}
+#mapStatus{margin:8px 18px 0}
+#mapWrap{flex:1;display:flex;min-height:0;position:relative}
+#map{flex:1;min-width:0;min-height:0;background:#0d1523}
+#mapSide{width:310px;flex:none;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+.map-side-head{padding:8px 10px;border-bottom:1px solid var(--line2)}
+#mapFilter{width:100%}
+#mapList{flex:1;overflow-y:auto;padding:4px 6px;min-height:60px}
+.mapitem{display:flex;align-items:center;gap:7px;width:100%;text-align:left;background:none;border:none;color:var(--text);font:inherit;font-size:12px;padding:5px 6px;border-radius:6px;cursor:pointer}
+.mapitem:hover{background:#1c3050}
+.mapitem .mnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mapitem .mage{color:var(--muted);font-family:var(--mono);font-size:11px;white-space:nowrap}
+.map-side-foot{padding:7px 10px;border-top:1px solid var(--line2);font-size:11.5px;color:var(--muted);line-height:1.45}
+.map-side-foot details{margin-top:3px}
+.map-side-foot summary{cursor:pointer;color:#a9c8ee}
+.gnail-icon{background:transparent!important;border:0!important}
+.gnail-icon .gnail{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55));transition:transform .12s ease;transform-origin:50% 95%}
+.gnail-icon:hover .gnail,.gnail-icon.gnail-sel .gnail{transform:scale(1.22)}
+.gnail-icon.gnail-sel .gnail{filter:drop-shadow(0 0 5px rgba(255,209,102,.85)) drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.gnail-mini{display:inline-block;width:12px;height:16px;vertical-align:-4px;flex:none}
+.map-pop b{font-size:13px}
+.map-pop .mpm{color:var(--muted);font-size:11.5px;margin:3px 0 6px}
+.map-pop .btn{padding:3px 9px;font-size:12px;margin-right:5px}
+#map .leaflet-popup-content-wrapper,#map .leaflet-popup-tip{background:#162234!important;color:#e7eef8!important;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+#map .leaflet-popup-content{margin:10px 12px;font-family:var(--sans);font-size:12.5px;line-height:1.45;color:#e7eef8}
+#map .leaflet-popup-content .mpm{color:#a9b8cc}
+#map .leaflet-popup-content a.refchip{color:#c9d6e6;background:#13233b;border:1px solid #2f4e77;text-decoration:none}
+#map .leaflet-popup-content a.refchip:hover{border-color:#4da3ff;color:#fff}
+#map .leaflet-container a.leaflet-popup-close-button{color:#93a6bd}
+#map .leaflet-bar a{background:#162234;color:#e7eef8;border-color:#26354c}
+#map .leaflet-bar a:hover{background:#1d2d44;color:#fff}
+.leaflet-control-attribution{background:rgba(17,26,41,.86)!important;color:#93a6bd!important;font-size:10px!important}
+.leaflet-control-attribution a{color:#7fb6f0!important}
+
 /* ---------- table view ---------- */
 #tblbar{display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--line2);flex-wrap:wrap;flex:none}
 #tblFilter{width:270px}
@@ -250,6 +321,11 @@ td.note,th.note{max-width:300px;overflow:hidden;text-overflow:ellipsis}
   #detail{width:auto;max-width:none;border-left:none;border-top:1px solid var(--line);max-height:none;overflow:visible}
   #detailResize{display:none}
   .brand h1{white-space:normal}
+  #viewMap{height:auto}
+  #mapWrap{flex-direction:column}
+  #map{height:60vh;min-height:320px;flex:none}
+  #mapSide{width:auto;border-left:none;border-top:1px solid var(--line)}
+  #mapList{max-height:280px}
 }
 </style>
 </head>
@@ -271,8 +347,11 @@ td.note,th.note{max-width:300px;overflow:hidden;text-overflow:ellipsis}
     <nav class="tabs" aria-label="Views">
       <button id="tabTimeline" class="tab active" type="button">Timeline</button>
       <button id="tabTable" class="tab" type="button">Data table</button>
+      <button id="tabMap" class="tab" type="button">Map</button>
     </nav>
+    <button id="btnLog" class="btn" type="button" title="Browse the official ICS ChangeLog (2012–2026)">ChangeLog</button>
     <button id="btnCompare" class="btn accent" type="button">Compare versions</button>
+    <button id="btnCopyLink" class="btn" type="button" title="Copy a URL that restores the current view">Copy link</button>
   </div>
 </header>
 
@@ -288,8 +367,16 @@ td.note,th.note{max-width:300px;overflow:hidden;text-overflow:ellipsis}
       <button class="seg" id="zoomIn" type="button" title="Zoom in">+</button>
       <button class="seg" id="zoomReset" type="button" title="Back to the selected range preset">Reset view</button>
     </div>
+    <label class="ctl" title="Highlight timeline markers by primary/secondary marker keyword (approximate)">Markers
+      <select id="markerFilter" aria-label="Filter timeline markers by marker type"><option value="">All marker types</option></select>
+    </label>
     <div id="rangeReadout" aria-live="off"></div>
     <div class="spacer"></div>
+    <div id="markerBadge" class="badge hidden"></div>
+    <div class="group" role="group" aria-label="Export current timeline view">
+      <button class="seg" id="btnExportSvg" type="button" title="Download the current timeline view as SVG">Export SVG</button>
+      <button class="seg" id="btnExportPng" type="button" title="Download the current timeline view as a 2x PNG">Export PNG</button>
+    </div>
     <div id="compareBadge" class="badge hidden"></div>
   </div>
   <div id="stage">
@@ -319,6 +406,39 @@ td.note,th.note{max-width:300px;overflow:hidden;text-overflow:ellipsis}
   </div>
 </main>
 
+<main id="viewMap" class="view hidden">
+  <div id="mapBar">
+    <div class="group" id="mapBaseSel" role="group" aria-label="Basemap">
+      <button class="seg active" data-base="dark" type="button" title="Esri World Dark Gray Canvas basemap">Dark</button>
+      <button class="seg" data-base="osm" type="button" title="OpenStreetMap standard tiles">OpenStreetMap</button>
+      <button class="seg" data-base="street" type="button" title="Esri World Street Map basemap">Street</button>
+      <button class="seg" data-base="sat" type="button" title="Esri World Imagery satellite basemap">Satellite</button>
+    </div>
+    <label class="ctl">Type
+      <select id="mapKindSel" aria-label="Filter map records by GSSP or GSSA">
+        <option value="">GSSP + GSSA</option>
+        <option value="gssp">GSSP</option>
+        <option value="gssa">GSSA</option>
+      </select>
+    </label>
+    <label class="ctl" title="Include proposed GSSP locations (Anisian, Olenekian) on the map">
+      <input type="checkbox" id="mapPropChk"> Include proposed
+    </label>
+    <span id="mapCount"></span>
+    <div class="spacer"></div>
+    <div class="group"><button class="seg" id="mapReset" type="button">Fit all points</button></div>
+  </div>
+  <div id="mapStatus" class="callout hidden"></div>
+  <div id="mapWrap">
+    <div id="map" aria-label="Interactive world map of GSSP and GSSA locations"></div>
+    <aside id="mapSide" aria-label="GSSP and GSSA locations list">
+      <div class="map-side-head"><input id="mapFilter" type="search" placeholder="Filter locations by name, country…" autocomplete="off" spellcheck="false" aria-label="Filter locations"></div>
+      <div id="mapList"></div>
+      <div class="map-side-foot" id="mapSideFoot"></div>
+    </aside>
+  </div>
+</main>
+
 <div id="modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cmpTitle">
   <div class="modal">
     <div class="modal-head">
@@ -337,9 +457,28 @@ td.note,th.note{max-width:300px;overflow:hidden;text-overflow:ellipsis}
   </div>
 </div>
 
+<div id="logModal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="logTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="logTitle">Official ICS ChangeLog (2012–2026)</h2>
+      <button id="logClose" class="iconbtn" type="button" aria-label="Close ChangeLog browser" title="Close">✕</button>
+    </div>
+    <div class="cmp-controls">
+      <label class="ctl">Release <select id="logRel" aria-label="Filter ChangeLog by release"></select></label>
+      <label class="ctl">Section <select id="logSec" aria-label="Filter ChangeLog by section"></select></label>
+      <input id="logQ" type="search" placeholder="Search ChangeLog text…" aria-label="Search ChangeLog text">
+      <span id="logCount" class="muted"></span>
+    </div>
+    <div id="logList" class="cmp-list"></div>
+    <div class="cmp-controls" style="border-top:1px solid var(--line2);padding-top:8px;margin-top:6px">
+      <span class="muted" style="font-size:11.5px">Source: <a id="logSrcLink" href="https://stratigraphy.org/chart/" target="_blank" rel="noopener">official ChangeLog text file</a> (<span id="logMeta">ChangeLog2012-2026.txt</span>) · keyword matching to units is approximate; search by unit name to narrow results.</span>
+    </div>
+  </div>
+</div>
+
 <footer id="foot">
   Data: <b>International Chronostratigraphic Chart</b>, International Commission on Stratigraphy (<a href="https://stratigraphy.org/chart/" target="_blank" rel="noopener">stratigraphy.org/chart</a>) · licence CC BY 4.0 © ICS · Cite: Cohen, K.M., Finney, S.C., Gibbard, P.L. &amp; Fan, J.-X. (2013; updated) The ICS International Chronostratigraphic Chart. <i>Episodes</i> 36: 199-204.
-  Snapshots shown: 2023-09 · 2024-12 · 2026-06 from the local archive (data/raw/ics-chart-ttl, fetched 2026-12-30); built 2026-12-30 from data/analysis/ics_units_*.csv and data/derived/ics_version_changes.csv.
+  Snapshots shown: 2023-09 · 2024-12 · 2026-06 from the local archive; official ChangeLog text and subcommission links from stratigraphy.org. Timeline &amp; table work offline; the Map view loads Leaflet (CDN) and online basemap tiles and needs internet.
   <span id="footGssp"></span>
   <br>Interactive explorer and local data archive by <a href="https://zsh-zsh-zsh.github.io/" target="_blank" rel="noopener"><b>Shuhan Zhang</b></a> (Nanjing University) · Code repository: <a href="https://github.com/zsh-zsh-zsh/ICS_ICC_explorer" target="_blank" rel="noopener">github.com/zsh-zsh-zsh/ICS_ICC_explorer</a>.
 </footer>
@@ -407,6 +546,17 @@ const TBL_COLS = [
   {key: 'color', label: 'Color'}, {key: 'note', label: 'Change note', cls: 'note'}
 ];
 const GSSP = DATA.gssp || {source: '', fetched: '', def: {}, top: {}, markers: [], rec: {}};
+const LOG = DATA.log || {file: 'ChangeLog', url: '#', fetched: '', sha256: '', releases: [], entries: [], byUnit: {}, ratif: {}};
+const PERIOD_LINKS = DATA.periodLinks || {};
+const TAG_COUNTS = {};
+(function () {
+  (GSSP.markers || []).forEach(function (m) {
+    const r = GSSP.rec[m.code];
+    if (!r || !r.mTags) return;
+    r.mTags.forEach(function (t) { TAG_COUNTS[t] = (TAG_COUNTS[t] || 0) + 1; });
+  });
+})();
+const ALL_TAGS = Object.keys(TAG_COUNTS).sort();
 
 /* ---------- helpers ---------- */
 function esc(s) {
@@ -463,6 +613,8 @@ const state = {
   scale: 'linear',
   preset: 'phan',
   selected: null,
+  markerFilter: '',
+  map: {lat: 15, lon: 20, zoom: 2, base: 'dark', kind: '', showProposed: false},
   changed: new Set(),
   compare: null,
   table: {filter: '', rank: '', key: 'idx', dir: 1}
@@ -626,6 +778,7 @@ function fitLabel(un, ln, availW, availH) {
 /* ---------- render timeline ---------- */
 let rafPending = false;
 function scheduleRender() {
+  scheduleSyncHash();
   if (rafPending) return;
   rafPending = true;
   requestAnimationFrame(function () { rafPending = false; render(); });
@@ -736,7 +889,8 @@ function render() {
       } else {
         shape = '<polygon class="mkshape gssa" points="' + rd(mcx) + ',' + rd(y - 5.6) + ' ' + rd(mcx + 5.6) + ',' + rd(y) + ' ' + rd(mcx) + ',' + rd(y + 5.6) + ' ' + rd(mcx - 5.6) + ',' + rd(y) + '"></polygon>';
       }
-      mks.push('<g class="mk' + (m.code === state.selected ? ' sel' : '') + '" data-code="' + esc(m.code) + '" data-mk="' + m.kind + '"><rect class="mk-hit" pointer-events="all" x="' + rd(mcx - 15) + '" y="' + rd(y - 9) + '" width="30" height="18"></rect>' + shape + '</g>');
+      const dim = matchesMarkerFilter(m.code) ? '' : ' mk-dim';
+      mks.push('<g class="mk' + (m.code === state.selected ? ' sel' : '') + dim + '" data-code="' + esc(m.code) + '" data-mk="' + m.kind + '"><rect class="mk-hit" pointer-events="all" x="' + rd(mcx - 15) + '" y="' + rd(y - 9) + '" width="30" height="18"></rect>' + shape + '</g>');
     });
   }
   out.push('<g clip-path="url(#mkClip)">' + mks.join('') + '</g>');
@@ -755,6 +909,16 @@ function updateReadout() {
 function updateToolbar() {
   $$('#presets [data-preset]').forEach(function (b) { b.classList.toggle('active', b.dataset.preset === state.preset); });
   $$('#scaleSel [data-scale]').forEach(function (b) { b.classList.toggle('active', b.dataset.scale === state.scale); });
+  if ($('#markerFilter').value !== state.markerFilter) $('#markerFilter').value = state.markerFilter;
+  const mb = $('#markerBadge');
+  if (state.markerFilter) {
+    const nMatch = (GSSP.markers || []).filter(function (m) { return matchesMarkerFilter(m.code); }).length;
+    mb.classList.remove('hidden');
+    mb.innerHTML = 'Markers: <b>' + esc(state.markerFilter) + '</b> (' + nMatch + ' matching) <button type="button" id="clearMarkerFilter" title="Clear marker type filter">✕ clear</button>';
+  } else {
+    mb.classList.add('hidden');
+    mb.innerHTML = '';
+  }
   const badge = $('#compareBadge');
   if (state.compare) {
     badge.classList.remove('hidden');
@@ -770,6 +934,7 @@ function selectUnit(code) {
   state.selected = code;
   renderDetail();
   scheduleRender();
+  scheduleSyncHash();
 }
 
 function frameUnit(code) {
@@ -842,6 +1007,29 @@ function mkGlyph(kind) {
   return '<span class="glyph ' + kind + '" title="' + (kind === 'gssp' ? 'Ratified GSSP' : 'Ratified GSSA') + '">' + (kind === 'gssp' ? '▲' : '◆') + '</span>';
 }
 
+/* helpers to render sanitized rich HTML blocks fetched from GSSP pages */
+function gsecOpen(title, innerHtml) {
+  if (!innerHtml) return '';
+  return '<div class="gsec"><div class="gsec-t">' + esc(title) + '</div><div class="gsec-body">' + innerHtml + '</div></div>';
+}
+function gsecFold(title, innerHtml, open, note) {
+  if (!innerHtml) return '';
+  return '<details class="gsec"' + (open ? ' open' : '') + '><summary>' + esc(title) + (note ? '<span class="cnt">' + esc(note) + '</span>' : '') + '</summary><div class="gsec-body">' + innerHtml + '</div></details>';
+}
+function sabsBlockHtml(bc) {
+  const sb = GSSP.sabs && GSSP.sabs[bc];
+  if (!sb) return '';
+  let h = '<div class="gsec-body">';
+  h += '<p><strong>' + esc(sb.name) + '</strong> · ' + esc(sb.status) + ' · ' + esc(sb.ageText) + '</p>';
+  if (sb.loc) h += '<p><span class="gk">Location</span> ' + esc(sb.loc) + '</p>';
+  if (sb.events) h += '<p><span class="gk">Correlation</span> ' + esc(sb.events) + '</p>';
+  if (sb.refs && sb.refs.length) {
+    h += '<p><span class="gk">Reference</span> ' + sb.refs.map(function (x) { return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + ' ↗</a>'; }).join('; ') + '</p>';
+  } else if (sb.refText) h += '<p><span class="gk">Reference</span> ' + esc(sb.refText) + '</p>';
+  h += '</div>';
+  return '<div class="gsec"><div class="gsec-t">Secondary reference section (SABS)</div>' + h + '</div>';
+}
+
 /* one boundary (base of boundary unit bc): GSSP/GSSA record, defining reference, age derivation, page references */
 function boundaryBlockHtml(bc) {
   const by = byCodeOf(state.version), bu = by[bc];
@@ -855,7 +1043,11 @@ function boundaryBlockHtml(bc) {
     const kindTxt = r.sec === 'GSSP' ? 'GSSP' : 'GSSA';
     const mark = r.sclass !== 'proposed' ? mkGlyph(r.sec === 'GSSP' ? 'gssp' : 'gssa') + ' ' : '';
     s += '<div class="grow">' + mark + '<span class="gflag ' + cls + '">' + kindTxt + ' · ' + esc(r.status) + '</span>';
+    const ratif = LOG.ratif && LOG.ratif[bc];
+    if (ratif) s += '<span class="gflag ratif" title="Ratification date reported in the official ChangeLog (GSSPs added)">Ratified ' + esc(ratif) + '</span>';
     if (r.page) s += '<a class="gpage" href="' + esc(r.page) + '" target="_blank" rel="noopener" title="' + esc(r.title || ('GSSP page: ' + r.name)) + '">GSSP page ↗</a>';
+    if (r.pdf) s += '<a class="gpage" href="' + esc(r.pdf) + '" target="_blank" rel="noopener" title="Official PDF of the GSSP definition paper hosted by ICS">Definition paper PDF ↗</a>';
+    if (r.lon != null && r.lat != null) s += '<button type="button" class="gpage" data-mapopen="' + esc(bc) + '" title="Open this boundary location on the online map">View on map ↗</button>';
     s += '</div>';
     if (r.sclass === 'proposed' && (r.sec === 'GSSP' ? fl.gssp === 'TRUE' : fl.gssa === 'TRUE')) {
       s += '<div class="gnote">Note: the chart flags a ratified ' + kindTxt + ' at this boundary, while the GSSP database still lists this record as “' + esc(r.status) + '”.</div>';
@@ -864,19 +1056,40 @@ function boundaryBlockHtml(bc) {
     if (r.loc) rows.push(['Location', esc(r.loc)]);
     if (r.coords) rows.push(['Coordinates (lon, lat)', '<span class="mono">' + esc(r.coords) + '</span>']);
     if (r.level) rows.push(['Boundary level', esc(r.level)]);
-    if (r.events) rows.push(['Correlation events', esc(r.events)]);
+    if (r.events && !r.pageEventsHtml) rows.push(['Correlation events', esc(r.events)]);
     if (rows.length) s += '<dl class="gfields">' + rows.map(function (kv) { return '<div><dt>' + kv[0] + '</dt><dd>' + kv[1] + '</dd></div>'; }).join('') + '</dl>';
+    if (r.coordNote) s += '<div class="gnote">' + esc(r.coordNote) + '</div>';
+    if (r.locNote) s += '<div class="gnote">' + esc(r.locNote) + '</div>';
+    if (r.mTags && r.mTags.length) {
+      s += '<div class="gline"><span class="gk">Marker types</span><span class="grefchips">' + r.mTags.map(function (t) {
+        const act = state.markerFilter === t ? ' active' : '';
+        return '<button type="button" class="mtag' + act + '" data-mtag="' + esc(t) + '" title="Filter timeline markers by marker type (keyword-based, approximate)">' + esc(t) + '</button>';
+      }).join('') + '</span></div>';
+    }
+    if (r.defHtml) s += gsecFold('Definition (GSSP page)', r.defHtml, true);
+    if (r.primHtml) s += gsecOpen('Primary markers', r.primHtml);
+    if (r.secHtml) s += gsecFold('Secondary markers', r.secHtml, false, r.secHtml.indexOf('Paleomagnetics') !== -1 ? 'includes palaeomagnetics' : '');
+    if (r.locHtml) s += gsecFold('Full location & stratigraphy', r.locHtml, false);
+    if (r.pageEventsHtml) s += gsecFold('Correlation events (GSSP page)', r.pageEventsHtml, false);
+    if (r.otherLocHtml) s += gsecFold('Other locations around the world', r.otherLocHtml, false);
+    if (r.sedHtml) s += gsecFold('Sedimentology', r.sedHtml, false);
+    if (r.auxHtml) s += gsecFold('Auxiliary sections', r.auxHtml, false);
+    if (r.commentsHtml) s += gsecFold('Additional comments', r.commentsHtml, false);
+    if (r.geochronHtml) s += gsecFold('Geochronology', r.geochronHtml, false);
+    s += sabsBlockHtml(bc);
     if (r.refs && r.refs.length) {
-      s += '<div class="gline"><span class="gk">Defining reference</span><span class="grefchips">' + r.refs.map(function (x) {
+      s += '<div class="gline" style="margin-top:8px"><span class="gk">Defining reference</span><span class="grefchips">' + r.refs.map(function (x) {
         return '<a class="refchip" href="' + esc(x[1]) + '" target="_blank" rel="noopener" title="' + esc(x[1]) + '">' + esc(x[0]) + ' ↗</a>';
       }).join('') + '</span></div>';
     } else if (r.refText) {
       s += '<div class="gline"><span class="gk">Reference in database</span>' + esc(r.refText) + '</div>';
     }
-    if (r.ageNote) {
+    if (r.ageNoteHtml) {
+      s += gsecOpen('Age derivation', r.ageNoteHtml);
+    } else if (r.ageNote) {
       s += '<div class="gline"><span class="gk">Age derivation</span><div class="gage">' + esc(r.ageNote) + '</div></div>';
     } else if (r.page) {
-      s += '<div class="gline"><span class="gk">Age derivation</span><span class="muted">The GSSP page has no “Notes on Derivation of Age”.</span></div>';
+      s += '<div class="gnote">The GSSP page has no “Notes on Derivation of Age”.</div>';
     }
     if (!r.page) s += '<div class="gnote">No dedicated page for this record on stratigraphy.org/gssps' + (r.sec === 'GSSA' ? ' (GSSA records are listed without a stage page).' : '.') + '</div>';
     if (r.pageRefs && r.pageRefs.length) {
@@ -891,6 +1104,26 @@ function boundaryBlockHtml(bc) {
   } else {
     s += '<div class="gnone">No GSSP / GSSA record for this boundary in the GSSP database snapshot (' + esc(GSSP.fetched) + ').</div>';
   }
+  s += '</div>';
+  return s;
+}
+
+function periodLinksHtml(un) {
+  const pl = PERIOD_LINKS[un.code];
+  if (!pl) return '';
+  const seen = {};
+  const links = [];
+  function addLink(label, url) {
+    if (!url || seen[url]) return;
+    seen[url] = true;
+    links.push('<a class="refchip" href="' + esc(url) + '" target="_blank" rel="noopener" title="' + esc(url) + '">' + esc(label) + ' ↗</a>');
+  }
+  addLink(pl.subLabel, pl.subUrl);
+  addLink('ICS subcommissions page section', pl.subPage);
+  (pl.corr || []).forEach(function (pair) { addLink(pair[0], pair[1]); });
+  let s = '<div class="sec"><h3>Subcommission &amp; regional correlations</h3><div class="plinks">' + links.join('') + '</div>';
+  if (pl.precryo) s += '<div class="gnote">The Precryogenian subcommission has no separate homepage; its link goes to its section on the ICS subcommissions page.</div>';
+  else if (!pl.hasSpecificCorr) s += '<div class="gnote">The ICS correlation tables portal currently hosts regional comparison tables for Quaternary, Ordovician and Permian; other periods are covered via their subcommission pages above.</div>';
   s += '</div>';
   return s;
 }
@@ -944,12 +1177,16 @@ function renderDetail() {
     s += '</div>';
   }
 
+  s += periodLinksHtml(un);
+
   if (un.note) s += '<div class="callout"><b>Change note</b> · ' + esc(un.note) + '</div>';
   if (un.swapped) s += '<div class="callout warn"><b>Boundary values reversed in this snapshot.</b> hasBeginning = ' + fmtMa(un.base) + ' Ma, hasEnd = ' + fmtMa(un.top) + ' Ma. The timeline draws the corrected span ' + fmtMa(Math.min(un.base, un.top)) + '–' + fmtMa(Math.max(un.base, un.top)) + ' Ma.</div>';
   s += '<div class="sec"><h3>Version history</h3>' + versionHistory(un.code) + '</div>';
+  s += unitChangeLogHtml(un);
   if (un.def) s += '<div class="sec"><h3>Definition</h3><p class="def">' + esc(un.def) + '</p></div>';
   s += '<div class="d-actions"><button type="button" class="btn accent" data-act="zoom">Zoom to unit</button></div>';
   det.innerHTML = s;
+  scheduleSyncHash();
 }
 
 /* ---------- tooltip ---------- */
@@ -1011,16 +1248,23 @@ function setVersion(v) {
   $('#verSel').value = v;
   renderDetail();
   updateToolbar();
+  scheduleSyncHash();
   if (state.view === 'table') renderTable(); else scheduleRender();
 }
 
 function setView(v) {
+  if (['timeline', 'table', 'map'].indexOf(v) === -1) v = 'timeline';
   state.view = v;
   $('#viewTimeline').classList.toggle('hidden', v !== 'timeline');
   $('#viewTable').classList.toggle('hidden', v !== 'table');
+  $('#viewMap').classList.toggle('hidden', v !== 'map');
   $('#tabTimeline').classList.toggle('active', v === 'timeline');
   $('#tabTable').classList.toggle('active', v === 'table');
-  if (v === 'table') renderTable(); else scheduleRender();
+  $('#tabMap').classList.toggle('active', v === 'map');
+  if (v === 'table') renderTable();
+  else if (v === 'map') openMapView();
+  else scheduleRender();
+  scheduleSyncHash();
 }
 
 /* ---------- compare ---------- */
@@ -1040,10 +1284,30 @@ function openCompare() {
 }
 function closeCompare() { $('#modal').classList.add('hidden'); }
 
+function compareChangeLogHtml(a, b) {
+  const relA = a.replace('-', '/'), relB = b.replace('-', '/');
+  const rels = LOG.releases || [];
+  const ia = rels.indexOf(relA), ib = rels.indexOf(relB);
+  if (ia === -1 || ib === -1 || ia >= ib) {
+    return '<details class="grefs cmp-log"><summary>Official ChangeLog entries (' + esc(relA) + ' → ' + esc(relB) + ')</summary><div class="cmp-log-body"><div class="hnone">No release range found in ChangeLog releases list.</div></div></details>';
+  }
+  const ents = (LOG.entries || []).filter(function (e) {
+    const ir = rels.indexOf(e[0]);
+    return ir > ia && ir <= ib;
+  });
+  const byRel = {};
+  ents.forEach(function (e) { (byRel[e[0]] = byRel[e[0]] || []).push(e); });
+  const body = ents.length ? rels.slice(ia + 1, ib + 1).filter(function (r) { return byRel[r]; }).map(function (r) {
+    return '<div class="bsub">' + esc(r) + ' (' + byRel[r].length + ')</div>' + byRel[r].map(function (e) { return logEntryHtml(e, false); }).join('');
+  }).join('') : '<div class="hnone">No ChangeLog entries in this release range.</div>';
+  return '<details class="grefs cmp-log"><summary>Official ChangeLog entries · releases after ' + esc(relA) + ' up to ' + esc(relB) + ' (' + ents.length + ')</summary><div class="cmp-log-body">' + body + '</div></details>';
+}
+
 function renderCompare() {
   const a = $('#cmpFrom').value, b = $('#cmpTo').value;
   cmpPair = {from: a, to: b};
   const sum = $('#cmpSummary'), list = $('#cmpList');
+  const logHtml = compareChangeLogHtml(a, b);
   if (a === b) {
     sum.innerHTML = '<span class="sumchip">Pick two different versions to see what changed.</span>';
     list.innerHTML = '';
@@ -1052,7 +1316,7 @@ function renderCompare() {
   const rows = pairChanges[a + '|' + b] || [];
   if (!rows.length) {
     sum.innerHTML = '<span class="sumchip">No differences between ' + esc(a) + ' and ' + esc(b) + '.</span>';
-    list.innerHTML = '';
+    list.innerHTML = logHtml;
     return;
   }
   const cat = {}, codes = [];
@@ -1073,7 +1337,7 @@ function renderCompare() {
   });
   const order = unitsOf(b).map(function (u) { return u.code; }).concat(unitsOf(a).map(function (u) { return u.code; }));
   const orderedCodes = Array.from(groups.keys()).sort(function (x, y) { return order.indexOf(x) - order.indexOf(y); });
-  list.innerHTML = orderedCodes.map(function (code) {
+  const unitCardsHtml = orderedCodes.map(function (code) {
     const rs = groups.get(code);
     const ub = by[code], ua = byA[code];
     const nm = (ub || ua).name, col = (ub || ua).color;
@@ -1090,6 +1354,7 @@ function renderCompare() {
     }).join('');
     return '<div class="cmp-unit"><button type="button" class="cmp-unit-head" data-code="' + esc(code) + '"><span class="swatch" style="background:' + esc(col) + '"></span><span class="nm">' + esc(nm) + '</span><span class="cd">' + esc(code) + '</span><span class="cnt">' + rs.length + ' change' + (rs.length > 1 ? 's' : '') + '</span><span class="go">Show on chart →</span></button><div class="cmp-rows">' + rowsHtml + '</div></div>';
   }).join('');
+  list.innerHTML = logHtml + unitCardsHtml;
 }
 
 /* ---------- table ---------- */
@@ -1307,9 +1572,16 @@ svg.addEventListener('pointercancel', function () {
 svg.addEventListener('pointerleave', function () { if (!drag) hideTip(); });
 
 $('#detail').addEventListener('click', function (e) {
-  const t = e.target.closest('[data-act],[data-goto]');
+  const t = e.target.closest('[data-act],[data-goto],[data-mapopen],[data-mtag]');
   if (!t) return;
-  if (t.dataset.act === 'close') { state.selected = null; renderDetail(); scheduleRender(); return; }
+  if (t.dataset.mapopen) { openOnMap(t.dataset.mapopen); return; }
+  if (t.dataset.mtag) { setMarkerFilter(state.markerFilter === t.dataset.mtag ? '' : t.dataset.mtag); return; }
+  if (t.dataset.act === 'openlog') {
+    const un = byCodeOf(state.version)[state.selected];
+    openLogModal(un ? un.name : '', '', '');
+    return;
+  }
+  if (t.dataset.act === 'close') { state.selected = null; renderDetail(); scheduleRender(); scheduleSyncHash(); return; }
   if (t.dataset.act === 'zoom') { zoomToUnit(state.selected); return; }
   if (t.dataset.goto) zoomToUnit(t.dataset.goto);
 });
@@ -1367,10 +1639,57 @@ $('#zoomReset').addEventListener('click', function () { applyPreset(state.preset
 $('#compareBadge').addEventListener('click', function (e) {
   if (e.target.id === 'clearCmp') { clearCompare(); updateToolbar(); scheduleRender(); }
 });
+$('#markerBadge').addEventListener('click', function (e) {
+  if (e.target.id === 'clearMarkerFilter') setMarkerFilter('');
+});
+$('#markerFilter').addEventListener('change', function (e) { setMarkerFilter(e.target.value); });
 
 $('#verSel').addEventListener('change', function (e) { setVersion(e.target.value); });
 $('#tabTimeline').addEventListener('click', function () { setView('timeline'); });
 $('#tabTable').addEventListener('click', function () { setView('table'); });
+$('#tabMap').addEventListener('click', function () { setView('map'); });
+$('#btnLog').addEventListener('click', function () { openLogModal('', '', ''); });
+$('#btnCopyLink').addEventListener('click', copyLink);
+$('#btnExportSvg').addEventListener('click', function () {
+  try { exportSVG(); } catch (e) { window.alert('SVG export failed: ' + (e && e.message ? e.message : e)); }
+});
+$('#btnExportPng').addEventListener('click', function () {
+  exportPNG().catch(function (e) { window.alert('PNG export failed: ' + (e && e.message ? e.message : e)); });
+});
+
+$('#mapBaseSel').addEventListener('click', function (e) {
+  const b = e.target.closest('[data-base]');
+  if (b) setMapBase(b.dataset.base);
+});
+$('#mapKindSel').addEventListener('change', function (e) { state.map.kind = e.target.value; refreshMapLayers(); });
+$('#mapPropChk').addEventListener('change', function (e) { state.map.showProposed = e.target.checked; refreshMapLayers(); syncHash(); });
+$('#mapFilter').addEventListener('input', function () { refreshMapLayers(); });
+$('#mapReset').addEventListener('click', function () {
+  if (!mapState.map || !mapState.markersLayer) return;
+  const pts = mapState.markersLayer.getLayers().map(function (mk) { return mk.getLatLng(); });
+  if (pts.length) mapState.map.fitBounds(L.latLngBounds(pts), {padding: [24, 24]});
+});
+$('#mapList').addEventListener('click', function (e) {
+  const b = e.target.closest('[data-focusmap]');
+  if (!b || !mapState.map) return;
+  const mk = mapState.markersByCode[b.dataset.focusmap];
+  if (!mk) return;
+  mapState.map.flyTo(mk.getLatLng(), Math.max(mapState.map.getZoom(), 6));
+  setTimeout(function () { mk.openPopup(); }, 350);
+});
+$('#mapStatus').addEventListener('click', function (e) {
+  if (e.target && e.target.id === 'mapRetryBtn') mapRetry();
+});
+document.addEventListener('click', function (e) {
+  const t = e.target.closest ? e.target.closest('[data-mapjump]') : null;
+  if (t) mapJumpToUnit(t.dataset.mapjump);
+});
+
+$('#logClose').addEventListener('click', closeLogModal);
+$('#logModal').addEventListener('mousedown', function (e) { if (e.target === $('#logModal')) closeLogModal(); });
+$('#logRel').addEventListener('change', renderLogList);
+$('#logSec').addEventListener('change', renderLogList);
+$('#logQ').addEventListener('input', renderLogList);
 $('#btnCompare').addEventListener('click', openCompare);
 $('#cmpClose').addEventListener('click', closeCompare);
 $('#modal').addEventListener('mousedown', function (e) { if (e.target === $('#modal')) closeCompare(); });
@@ -1445,23 +1764,562 @@ searchInput.addEventListener('blur', function () { setTimeout(hideSearch, 120); 
 
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') {
+    if (!$('#logModal').classList.contains('hidden')) { closeLogModal(); return; }
     if (!$('#modal').classList.contains('hidden')) { closeCompare(); return; }
     if (!searchList.classList.contains('hidden')) { hideSearch(); return; }
   }
 });
 
-window.addEventListener('resize', function () { if (state.view === 'timeline') scheduleRender(); });
+window.addEventListener('hashchange', function () {
+  if (location.hash !== lastHash) applyHash();
+});
+
+window.addEventListener('resize', function () {
+  if (state.view === 'timeline') scheduleRender();
+  if (state.view === 'map' && mapState.map) mapState.map.invalidateSize();
+});
 if (typeof ResizeObserver !== 'undefined') {
   new ResizeObserver(function () { if (state.view === 'timeline') scheduleRender(); }).observe(chartWrap);
 }
 
+/* ---------- marker type filter ---------- */
+function matchesMarkerFilter(code) {
+  if (!state.markerFilter) return true;
+  const r = GSSP.rec && GSSP.rec[code];
+  return !!(r && r.mTags && r.mTags.indexOf(state.markerFilter) !== -1);
+}
+function setMarkerFilter(tag) {
+  state.markerFilter = tag && ALL_TAGS.indexOf(tag) !== -1 ? tag : '';
+  $('#markerFilter').value = state.markerFilter;
+  scheduleRender();
+  updateToolbar();
+  if (state.selected) renderDetail();
+  scheduleSyncHash();
+}
+
+/* ---------- official ChangeLog UI ---------- */
+function logEntryHtml(e, showSec) {
+  return '<div class="log-item"><span class="log-rel">' + esc(e[0] || 'general') + '</span>' +
+    (showSec !== false && e[1] ? '<span class="log-sec">' + esc(e[1]) + '</span>' : '') +
+    '<div>' + esc(e[2]) + '</div></div>';
+}
+function unitChangeLogHtml(un) {
+  const idxs = (LOG.byUnit && LOG.byUnit[un.code]) || [];
+  let h = '<div class="sec"><h3>Official ChangeLog mentions (' + idxs.length + ')</h3>';
+  h += '<div class="d-src">Keyword mentions of this unit’s name in ' + esc(LOG.file || 'ChangeLog2012-2026.txt') + ' (may include cross-references from other units’ entries). ';
+  h += '<button type="button" class="crumb" data-act="openlog">Open full ChangeLog browser</button></div>';
+  if (idxs.length) {
+    const first = idxs.slice(0, 5).map(function (i) { return logEntryHtml(LOG.entries[i], true); }).join('');
+    h += '<div style="margin-top:6px">' + first + '</div>';
+    if (idxs.length > 5) {
+      const rest = idxs.slice(5).map(function (i) { return logEntryHtml(LOG.entries[i], true); }).join('');
+      h += '<details class="grefs"><summary>Show remaining ' + (idxs.length - 5) + ' entries</summary>' + rest + '</details>';
+    }
+  }
+  h += '</div>';
+  return h;
+}
+function openLogModal(query, rel, sec) {
+  renderLogControls(rel || '', sec || '');
+  $('#logQ').value = query || '';
+  renderLogList();
+  $('#logModal').classList.remove('hidden');
+  $('#logClose').focus();
+}
+function closeLogModal() { $('#logModal').classList.add('hidden'); }
+function renderLogControls(rel, sec) {
+  const rSel = $('#logRel'), sSel = $('#logSec');
+  if (!rSel.options.length) {
+    rSel.innerHTML = '<option value="">All releases</option><option value="__none__">Unversioned / general</option>' +
+      (LOG.releases || []).slice().reverse().map(function (r) { return '<option value="' + esc(r) + '">' + esc(r) + '</option>'; }).join('');
+    const secs = [];
+    (LOG.entries || []).forEach(function (e) { if (e[1] && secs.indexOf(e[1]) === -1) secs.push(e[1]); });
+    secs.sort();
+    sSel.innerHTML = '<option value="">All sections</option>' + secs.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('');
+    $('#logSrcLink').href = LOG.url || 'https://stratigraphy.org/chart/';
+    $('#logMeta').textContent = (LOG.file || 'ChangeLog') + (LOG.fetched ? ', snapshot fetched ' + LOG.fetched : '');
+  }
+  rSel.value = rel; sSel.value = sec;
+}
+function renderLogList() {
+  const rel = $('#logRel').value, sec = $('#logSec').value, q = $('#logQ').value.trim().toLowerCase();
+  const out = [];
+  (LOG.entries || []).forEach(function (e) {
+    if (rel === '__none__' && e[0] !== '') return;
+    if (rel && rel !== '__none__' && e[0] !== rel) return;
+    if (sec && e[1] !== sec) return;
+    if (q && e[2].toLowerCase().indexOf(q) === -1 && e[1].toLowerCase().indexOf(q) === -1) return;
+    out.push(e);
+  });
+  $('#logCount').textContent = out.length + ' of ' + (LOG.entries || []).length + ' entries';
+  $('#logList').innerHTML = out.length ? out.map(function (e) { return logEntryHtml(e, true); }).join('') : '<p class="muted">No ChangeLog entries match this filter.</p>';
+}
+
+/* ---------- online interactive map (Leaflet + online tiles) ---------- */
+const LEAFLET_JS = [
+  'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',
+  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
+];
+const LEAFLET_CSS = [
+  'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css',
+  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'
+];
+const ESRI_ATTR = 'Tiles &copy; Esri';
+const TILE_PROVIDERS = {
+  dark: {layers: [
+      {url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', maxZoom: 16},
+      {url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', maxZoom: 16}
+    ],
+    attribution: ESRI_ATTR + ' — Sources: Esri, HERE, Garmin, FAO, NOAA, USGS, &copy; OpenStreetMap contributors, and the GIS User Community'},
+  osm: {layers: [{url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', maxZoom: 19}], maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'},
+  street: {layers: [{url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', maxZoom: 19}],
+    attribution: ESRI_ATTR + ' — Sources: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri Thailand, TomTom, and the GIS User Community'},
+  sat: {layers: [{url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', maxZoom: 19}],
+    attribution: ESRI_ATTR + ' — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community'}
+};
+const mapState = {
+  started: false, failed: false, map: null, tileLayer: null, tileLayers: [], markersLayer: null,
+  markersByCode: {}, mappable: [], nonMappable: [], tileOk: 0, tileErr: 0
+};
+
+function showMapStatus(msg) {
+  const el = $('#mapStatus');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+function hideMapStatus() { $('#mapStatus').classList.add('hidden'); }
+
+function loadCssWithFallback(urls) {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet'; link.href = urls[0];
+  link.onerror = function () {
+    const l2 = document.createElement('link');
+    l2.rel = 'stylesheet'; l2.href = urls[1];
+    document.head.appendChild(l2);
+  };
+  document.head.appendChild(link);
+}
+function loadScriptWithFallback(urls, timeoutMs, cb) {
+  let done = false, timer = null;
+  function finish(ok) { if (done) return; done = true; clearTimeout(timer); cb(ok); }
+  function attempt(i) {
+    const s = document.createElement('script');
+    s.src = urls[i]; s.async = true;
+    timer = setTimeout(function () { s.remove(); if (i + 1 < urls.length) attempt(i + 1); else finish(false); }, timeoutMs);
+    s.onload = function () { finish(!!window.L); };
+    s.onerror = function () { clearTimeout(timer); s.remove(); if (i + 1 < urls.length) attempt(i + 1); else finish(false); };
+    document.head.appendChild(s);
+  }
+  attempt(0);
+}
+
+function loadLeaflet(cb) {
+  if (window.L) { cb(true); return; }
+  loadCssWithFallback(LEAFLET_CSS);
+  showMapStatus('Loading online map library (Leaflet 1.9.4 from CDN)…');
+  loadScriptWithFallback(LEAFLET_JS, 25000, function (ok) {
+    if (ok && window.L) { hideMapStatus(); cb(true); }
+    else {
+      mapState.failed = true;
+      showMapStatus('Online map library could not be loaded. The Map view requires internet access to cdn.jsdelivr.net or unpkg.com. The timeline and data table still work offline; coordinates and record links remain available in the side list below.');
+      cb(false);
+    }
+  });
+}
+
+function mapPopupHtml(bc, r) {
+  const kind = r.sec === 'GSSP' ? 'GSSP' : 'GSSA';
+  let h = '<div class="map-pop"><b>' + esc(r.name) + '</b> <span class="muted">' + kind + '</span>' +
+    '<div class="mpm">' + esc(r.status) + ' · ' + esc(r.ageText || '') + '</div>' +
+    '<div class="mpm">lat ' + r.lat.toFixed(4) + '°, lon ' + r.lon.toFixed(4) + '°</div>' +
+    '<div style="margin:6px 0"><button type="button" class="btn accent" data-mapjump="' + esc(bc) + '">Show on timeline</button>' +
+    (r.page ? '<a class="refchip" href="' + esc(r.page) + '" target="_blank" rel="noopener">GSSP page ↗</a>' : '') + '</div></div>';
+  return h;
+}
+
+function nailSvg(isGssp, proposed) {
+  const gid = isGssp ? 'gng-gold' : 'gng-cyan';
+  const stops = isGssp
+    ? '<stop offset="0" stop-color="#fff2ad"/><stop offset="0.42" stop-color="#f6c63b"/><stop offset="0.78" stop-color="#c88c12"/><stop offset="1" stop-color="#8f5c07"/>'
+    : '<stop offset="0" stop-color="#dcf7ff"/><stop offset="0.42" stop-color="#79d4ea"/><stop offset="0.78" stop-color="#3596b8"/><stop offset="1" stop-color="#1d6580"/>';
+  const stroke = isGssp ? '#3f2904' : '#0c3544';
+  const halo = proposed ? '<circle cx="15" cy="20" r="13.2" fill="rgba(13,21,32,0.12)" stroke="' + (isGssp ? '#ffd166' : '#6fd3e8') + '" stroke-width="1.7" stroke-dasharray="3.2 2.4"/>' : '';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 42" aria-hidden="true">' +
+    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="0">' + stops + '</linearGradient></defs>' +
+    halo +
+    '<g fill="url(#' + gid + ')" stroke="' + stroke + '" stroke-width="1.05" stroke-linejoin="round">' +
+    '<path d="M11.1 8.6 L18.9 8.6 L17.6 31.5 L15 40 L12.4 31.5 Z"/>' +
+    '<path d="M4.2 4.8 C4.2 1.7 25.8 1.7 25.8 4.8 L25.8 7.6 C25.8 9.9 4.2 9.9 4.2 7.6 Z"/>' +
+    '</g>' +
+    '<ellipse cx="15" cy="4.8" rx="10.6" ry="2.6" fill="' + (isGssp ? '#ffe98c' : '#bfeefa') + '" fill-opacity="0.55"/>' +
+    '<path d="M13.1 10.2 L13.5 29.5" stroke="#fffbe0" stroke-width="1.25" stroke-linecap="round" stroke-opacity="' + (isGssp ? '0.85' : '0.65') + '" fill="none"/>' +
+    '</svg>';
+}
+
+function nailIcon(r) {
+  return L.divIcon({
+    className: 'gnail-icon',
+    html: '<div class="gnail">' + nailSvg(r.sec === 'GSSP', r.sclass === 'proposed') + '</div>',
+    iconSize: [30, 42],
+    iconAnchor: [15, 40],
+    popupAnchor: [0, -44]
+  });
+}
+
+function initMap() {
+  if (mapState.map) return;
+  const map = L.map('map', {worldCopyJump: true, zoomControl: true}).setView([state.map.lat, state.map.lon], state.map.zoom);
+  mapState.map = map;
+  mapState.markersLayer = L.featureGroup().addTo(map);
+  mapState.mappable = []; mapState.nonMappable = []; mapState.markersByCode = {};
+  Object.keys(GSSP.rec || {}).forEach(function (bc) {
+    const r = GSSP.rec[bc];
+    if (r.lon != null && r.lat != null && isFinite(r.lon) && isFinite(r.lat)) mapState.mappable.push([bc, r]);
+    else mapState.nonMappable.push([bc, r]);
+  });
+  mapState.mappable.sort(function (a, b) { return (a[1].base != null ? a[1].base : 0) - (b[1].base != null ? b[1].base : 0); });
+  mapState.mappable.forEach(function (pair) {
+    const bc = pair[0], r = pair[1];
+    const mk = L.marker([r.lat, r.lon], {icon: nailIcon(r), riseOnHover: true, title: r.name});
+    mk.bindPopup(mapPopupHtml(bc, r), {maxWidth: 300});
+    mk.on('popupopen', function () {
+      const el = mk.getElement();
+      if (el) el.classList.add('gnail-sel');
+    });
+    mk.on('popupclose', function () {
+      const el = mk.getElement();
+      if (el) el.classList.remove('gnail-sel');
+    });
+    mapState.markersByCode[bc] = mk;
+  });
+  map.on('moveend', function () {
+    const c = map.getCenter();
+    state.map.lat = c.lat; state.map.lon = c.lng; state.map.zoom = map.getZoom();
+    state.mapMoved = true;
+    scheduleSyncHash();
+  });
+  setMapBase(state.map.base || 'dark');
+  refreshMapLayers();
+}
+
+function setMapBase(base) {
+  if (!TILE_PROVIDERS[base]) base = 'dark';
+  state.map.base = base;
+  $$('#mapBaseSel [data-base]').forEach(function (b) { b.classList.toggle('active', b.dataset.base === base); });
+  if (!mapState.map) return;
+  (mapState.tileLayers || []).forEach(function (tl) { mapState.map.removeLayer(tl); });
+  mapState.tileLayers = [];
+  mapState.tileLayer = null;
+  const tp = TILE_PROVIDERS[base];
+  mapState.tileOk = 0; mapState.tileErr = 0;
+  tp.layers.forEach(function (spec, i) {
+    const tl = L.tileLayer(spec.url, {maxZoom: spec.maxZoom || 19, subdomains: spec.subdomains || 'abc', attribution: tp.attribution});
+    tl.on('tileload', function () {
+      mapState.tileOk++;
+      if (mapState.tileOk >= 4 || (i === 0 && mapState.tileOk >= 2)) hideMapStatus();
+    });
+    tl.on('tileerror', function () {
+      mapState.tileErr++;
+      if (mapState.tileOk === 0 && mapState.tileErr >= 4 && !mapState.failed) {
+        showMapStatus('Basemap tiles are not loading yet — check internet access to the tile provider, or switch to another basemap above (Esri Dark / Street / Satellite use separate endpoints from OpenStreetMap). Points and the side list remain usable.');
+      }
+    });
+    tl.addTo(mapState.map);
+    mapState.tileLayers.push(tl);
+  });
+  mapState.tileLayer = mapState.tileLayers[0];
+  // keep point markers above all basemap/label tiles
+  if (mapState.markersLayer) mapState.markersLayer.bringToFront();
+}
+
+function mapMatches(r) {
+  if (!state.map.showProposed && r.sclass === 'proposed') return false;
+  if (state.map.kind) {
+    const k = r.sec === 'GSSP' ? 'gssp' : 'gssa';
+    if (k !== state.map.kind) return false;
+  }
+  const q = ($('#mapFilter').value || '').trim().toLowerCase();
+  if (q && (r.name + ' ' + (r.loc || '') + ' ' + (r.status || '')).toLowerCase().indexOf(q) === -1) return false;
+  return true;
+}
+
+function refreshMapLayers() {
+  $('#mapPropChk').checked = !!state.map.showProposed;
+  const shown = mapState.mappable.filter(function (pair) { return mapMatches(pair[1]); });
+  const propHidden = mapState.mappable.filter(function (pair) { return pair[1].sclass === 'proposed'; }).length;
+  if (mapState.markersLayer) {
+    mapState.markersLayer.clearLayers();
+    shown.forEach(function (pair) { mapState.markersLayer.addLayer(mapState.markersByCode[pair[0]]); });
+  }
+  $('#mapCount').textContent = shown.length + ' points shown' +
+    (!state.map.showProposed && propHidden ? ' · ' + propHidden + ' proposed hidden' : '') +
+    ' · ' + mapState.mappable.length + ' of ' + (mapState.mappable.length + mapState.nonMappable.length) + ' records have coordinates';
+  $('#mapList').innerHTML = shown.map(function (pair) {
+    const bc = pair[0], r = pair[1];
+    const glyph = '<span class="gnail-mini">' + nailSvg(r.sec === 'GSSP', r.sclass === 'proposed') + '</span>';
+    return '<div style="display:flex;align-items:center;gap:4px"><button type="button" class="mapitem" style="flex:1;min-width:0;padding:5px 6px" data-focusmap="' + esc(bc) + '" title="' + esc(r.status) + ' · focus on map">' +
+      glyph + '<span class="mnm">' + esc(r.name) + '</span><span class="mage">' + esc(r.ageText || '') + '</span></button>' +
+      '<button type="button" class="iconbtn" data-mapjump="' + esc(bc) + '" title="Show on timeline" aria-label="Show ' + esc(r.name) + ' on timeline">→</button></div>';
+  }).join('') || '<p class="muted" style="padding:6px">No locations match this filter.</p>';
+  const nm = mapState.nonMappable;
+  const propLegend = state.map.showProposed ? 'dashed ring = proposed' : 'dashed ring = proposed (hidden)';
+  let foot = '<div><span class="gnail-mini">' + nailSvg(true, false) + '</span> GSSP · <span class="gnail-mini">' + nailSvg(false, false) + '</span> GSSA · <span class="gnail-mini">' + nailSvg(true, true) + '</span> ' + propLegend + '</div>';
+  foot += '<div>' + nm.length + ' records have no coordinates in the index.</div><details><summary>List them</summary><ul style="margin:4px 0 0;padding-left:16px">';
+  foot += nm.map(function (pair) { return '<li><button type="button" class="crumb" data-mapjump="' + esc(pair[0]) + '">' + esc(pair[1].name) + '</button></li>'; }).join('');
+  foot += '</ul></details>';
+  $('#mapSideFoot').innerHTML = foot;
+}
+
+function mapViewNeedsInit() {
+  if (mapState.map || mapState.started) return;
+  mapState.started = true;
+  loadLeaflet(function (ok) {
+    if (!ok) {
+      showMapStatus('Online map library could not be loaded (needs cdn.jsdelivr.net or unpkg.com). Timeline and data table still work offline.');
+      const rb = document.createElement('button');
+      rb.type = 'button'; rb.id = 'mapRetryBtn'; rb.className = 'btn'; rb.style.marginLeft = '10px'; rb.textContent = 'Retry';
+      $('#mapStatus').appendChild(rb);
+      return;
+    }
+    initMap();
+    setTimeout(function () { if (mapState.map) mapState.map.invalidateSize(); }, 60);
+  });
+}
+
+function openMapView() {
+  renderMapListSafe();
+  mapViewNeedsInit();
+  if (mapState.map) setTimeout(function () { mapState.map.invalidateSize(); refreshMapLayers(); }, 30);
+}
+function renderMapListSafe() {
+  if (mapState.listBuilt) { refreshMapLayers(); return; }
+  mapState.listBuilt = true;
+  // before Leaflet loads, still populate the sidebar list from embedded data
+  const pairs = Object.keys(GSSP.rec || {}).map(function (bc) { return [bc, GSSP.rec[bc]]; });
+  mapState.mappable = pairs.filter(function (p) { return p[1].lon != null && p[1].lat != null; });
+  mapState.nonMappable = pairs.filter(function (p) { return p[1].lon == null || p[1].lat == null; });
+  mapState.mappable.sort(function (a, b) { return (a[1].base != null ? a[1].base : 0) - (b[1].base != null ? b[1].base : 0); });
+  refreshMapLayers();
+}
+
+function openOnMap(bc) {
+  const r = GSSP.rec && GSSP.rec[bc];
+  if (!r || r.lon == null || r.lat == null) return;
+  if (r.sclass === 'proposed' && !state.map.showProposed) {
+    state.map.showProposed = true;
+    refreshMapLayers();
+  }
+  setView('map');
+  const go = function () {
+    if (state.view !== 'map') return;
+    if (!mapState.map) return;
+    mapState.map.invalidateSize();
+    mapState.map.setView([r.lat, r.lon], Math.max(mapState.map.getZoom(), 5));
+    const mk = mapState.markersByCode[bc];
+    if (mk) mk.openPopup();
+  };
+  if (mapState.map) setTimeout(go, 40);
+  else if (!mapState.failed) {
+    const poll = setInterval(function () {
+      if (mapState.map) { clearInterval(poll); go(); }
+    }, 200);
+    setTimeout(function () { clearInterval(poll); }, 60000);
+  }
+}
+
+function mapJumpToUnit(bc) {
+  if (state.markerFilter && !matchesMarkerFilter(bc)) setMarkerFilter('');
+  if (state.view !== 'timeline') setView('timeline');
+  zoomToUnit(bc);
+}
+
+function mapRetry() {
+  mapState.failed = false; mapState.started = false;
+  hideMapStatus();
+  mapViewNeedsInit();
+}
+
+/* ---------- export SVG / PNG and deep links ---------- */
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+}
+
+function serializeChartSvg() {
+  const ps = plotSize();
+  const clone = svg.cloneNode(true);
+  clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  clone.setAttribute('width', String(ps.W));
+  clone.setAttribute('height', String(ps.H));
+  clone.setAttribute('viewBox', '0 0 ' + ps.W + ' ' + ps.H);
+  clone.setAttribute('font-family', FONT_FAMILY);
+  clone.removeAttribute('class');
+  const css = '.headerbg{fill:#0c1421}.lanebg{fill:#0f1828}.lanebg.alt{fill:#0d1523}.gutterbg{fill:#0a111d}.markbg{fill:#0a111d}' +
+    '.axisline{stroke:#2a3a52;stroke-width:1}.lanesep{stroke:#18253a;stroke-width:1}.gridline{stroke:rgba(255,255,255,.075);stroke-width:1}' +
+    '.tickmark{stroke:#5b7091;stroke-width:1}.ticklabel{fill:#c2d0e2;font-size:11px;font-variant-numeric:tabular-nums}' +
+    '.gutterlabel{fill:#90a3bc;font-size:11.5px;font-weight:600}.collabel{fill:#a9bbd3;font-size:11px;font-weight:600}' +
+    '.cell{stroke:rgba(6,10,18,.55);stroke-width:1}.cell.sp{stroke:rgba(6,10,18,.9);stroke-width:1}' +
+    '.cell.chg{stroke:#ffd166;stroke-width:2}.cell.sel{stroke:#ffffff;stroke-width:2.6}' +
+    '.mkshape{stroke:#0b111b;stroke-width:1;stroke-linejoin:round}.mkshape.gssp{fill:#ffd166}.mkshape.gssa{fill:#6fd3e8}.mk.mk-dim{opacity:.16}' +
+    '.mk-hit{fill:none}';
+  const styleEl = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+  styleEl.textContent = css;
+  clone.insertBefore(styleEl, clone.firstChild);
+  const str = '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
+  return {svg: str, w: ps.W, h: ps.H, filename: 'ics_timeline_' + state.version + '.svg'};
+}
+
+function exportSVG() {
+  const info = serializeChartSvg();
+  downloadBlob(new Blob([info.svg], {type: 'image/svg+xml;charset=utf-8'}), info.filename);
+  return {filename: info.filename, bytes: info.svg.length};
+}
+
+function exportPNG() {
+  const info = serializeChartSvg();
+  const filename = info.filename.replace(/\.svg$/, '.png');
+  return new Promise(function (resolve, reject) {
+    const blobUrl = URL.createObjectURL(new Blob([info.svg], {type: 'image/svg+xml;charset=utf-8'}));
+    const img = new Image();
+    img.onload = function () {
+      try {
+        const c = document.createElement('canvas');
+        c.width = info.w * 2; c.height = info.h * 2;
+        const ctx = c.getContext('2d');
+        ctx.scale(2, 2);
+        ctx.drawImage(img, 0, 0, info.w, info.h);
+        URL.revokeObjectURL(blobUrl);
+        c.toBlob(function (b) {
+          if (!b) { reject(new Error('PNG encoding failed')); return; }
+          downloadBlob(b, filename);
+          resolve({filename: filename, bytes: b.size, width: c.width, height: c.height});
+        }, 'image/png');
+      } catch (err) {
+        URL.revokeObjectURL(blobUrl);
+        reject(err);
+      }
+    };
+    img.onerror = function (e) { URL.revokeObjectURL(blobUrl); reject(e || new Error('SVG rasterisation failed')); };
+    img.src = blobUrl;
+  });
+}
+
+let lastHash = '', hashTimer = null, applyingHash = false;
+function buildHash() {
+  const p = new URLSearchParams();
+  p.set('v', state.version);
+  p.set('view', state.view);
+  if (state.selected) p.set('sel', state.selected);
+  p.set('lo', String(+state.domain[0].toPrecision(7)));
+  p.set('hi', String(+state.domain[1].toPrecision(7)));
+  if (state.scale !== 'linear') p.set('scale', state.scale);
+  if (state.preset) p.set('p', state.preset);
+  if (state.markerFilter) p.set('mf', state.markerFilter);
+  if (state.map.showProposed) p.set('mp', '1');
+  if (state.view === 'map' || state.mapMoved) {
+    p.set('mlat', String(+state.map.lat.toFixed(3)));
+    p.set('mlon', String(+state.map.lon.toFixed(3)));
+    p.set('mz', String(state.map.zoom));
+  }
+  return '#' + p.toString();
+}
+function syncHash() {
+  if (applyingHash) return;
+  const h = buildHash();
+  lastHash = h;
+  if (location.hash === h) return;
+  try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) {}
+}
+function scheduleSyncHash() {
+  if (applyingHash) return;
+  if (hashTimer) return;
+  hashTimer = setTimeout(function () { hashTimer = null; syncHash(); }, 250);
+}
+function applyHash() {
+  const raw = location.hash.replace(/^#/, '');
+  if (!raw || raw.indexOf('=') === -1) return false;
+  const p = new URLSearchParams(raw);
+  applyingHash = true;
+  try {
+    const v = p.get('v');
+    if (v && DATA.versions.indexOf(v) !== -1) state.version = v;
+    $('#verSel').value = state.version;
+    if (p.get('scale') === 'log' || p.get('scale') === 'linear') state.scale = p.get('scale');
+    const lo = parseFloat(p.get('lo')), hi = parseFloat(p.get('hi'));
+    const preset = p.get('p');
+    if (preset && ['phan', 'ceno', 'meso', 'paleo', 'full'].indexOf(preset) !== -1) {
+      const d = presetDomain(preset);
+      state.domain = clampDomain(d[0], d[1]); state.preset = preset;
+    } else if (isFinite(lo) && isFinite(hi) && hi > lo) {
+      state.domain = clampDomain(lo, hi); state.preset = null;
+    } else {
+      const d = presetDomain('phan'); state.domain = clampDomain(d[0], d[1]); state.preset = 'phan';
+    }
+    const mf = p.get('mf');
+    state.markerFilter = mf && ALL_TAGS.indexOf(mf) !== -1 ? mf : '';
+    state.map.showProposed = p.get('mp') === '1';
+    if (mapState.mappable.length) refreshMapLayers();
+    const sel = p.get('sel');
+    state.selected = sel && byCodeOf(state.version)[sel] ? sel : null;
+    const mlat = parseFloat(p.get('mlat')), mlon = parseFloat(p.get('mlon')), mz = parseFloat(p.get('mz'));
+    if (isFinite(mlat) && isFinite(mlon) && isFinite(mz)) {
+      state.map.lat = Math.max(-90, Math.min(90, mlat));
+      state.map.lon = Math.max(-180, Math.min(180, mlon));
+      state.map.zoom = Math.max(1, Math.min(18, mz));
+      state.mapMoved = true;
+      if (mapState.map) mapState.map.setView([state.map.lat, state.map.lon], state.map.zoom);
+    }
+    const view = p.get('view');
+    if (['timeline', 'table', 'map'].indexOf(view) !== -1) setView(view);
+    renderDetail();
+    updateToolbar();
+    if (state.view === 'timeline') render();
+  } finally {
+    applyingHash = false;
+  }
+  lastHash = buildHash();
+  return true;
+}
+
+function copyLink() {
+  syncHash();
+  const url = location.href;
+  const btn = $('#btnCopyLink');
+  const old = btn.textContent;
+  function feedback(txt) { btn.textContent = txt; setTimeout(function () { btn.textContent = old; }, 1600); }
+  function fallbackCopy() {
+    const ta = document.createElement('textarea');
+    ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    if (ok) feedback('Copied ✓');
+    else { window.prompt('Copy this link to restore the current view:', url); feedback('Link ready'); }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function () { feedback('Copied ✓'); }, fallbackCopy);
+  } else fallbackCopy();
+}
+
 /* debug / automation hook */
 window.__ics = {
-  DATA: DATA, GSSP: GSSP, state: state, render: render, renderDetail: renderDetail, renderTable: renderTable, updateToolbar: updateToolbar,
+  DATA: DATA, GSSP: GSSP, LOG: LOG, PERIOD_LINKS: PERIOD_LINKS, state: state, mapState: mapState,
+  render: render, renderDetail: renderDetail, renderTable: renderTable, updateToolbar: updateToolbar,
   setView: setView, setVersion: setVersion, zoomToUnit: zoomToUnit, applyPreset: applyPreset, selectUnit: selectUnit,
   zoomAtPy: zoomAtPy, panPixels: panPixels, plotSize: plotSize,
   markCompare: markCompare, clearCompare: clearCompare, openCompare: openCompare, closeCompare: closeCompare,
-  renderCompare: renderCompare
+  renderCompare: renderCompare, boundaryBlockHtml: boundaryBlockHtml, setMarkerFilter: setMarkerFilter,
+  matchesMarkerFilter: matchesMarkerFilter, openOnMap: openOnMap, setMapBase: setMapBase, refreshMapLayers: refreshMapLayers,
+  mapJumpToUnit: mapJumpToUnit, openLogModal: openLogModal, closeLogModal: closeLogModal, renderLogList: renderLogList,
+  buildHash: buildHash, syncHash: syncHash, applyHash: applyHash, exportSVG: exportSVG, exportPNG: exportPNG,
+  serializeChartSvg: serializeChartSvg
 };
 
 /* ---------- init ---------- */
@@ -1488,6 +2346,9 @@ window.__ics = {
   const rs = $('#tblRank');
   RANKS.forEach(function (r) { rs.add(new Option(r, r)); });
 
+  const mfSel = $('#markerFilter');
+  ALL_TAGS.forEach(function (t) { mfSel.add(new Option(t + ' (' + TAG_COUNTS[t] + ')', t)); });
+
   if ($('#footGssp')) {
     $('#footGssp').innerHTML = 'GSSP/GSSA records, defining references and age-derivation notes: ICS GSSP database (<a href="' + esc(GSSP.source) + '" target="_blank" rel="noopener">stratigraphy.org/gssps</a>), local snapshot fetched ' + esc(GSSP.fetched) + '; records are mapped to chart boundary units by name/code (2026-06 units) and the database itself is not versioned.';
   }
@@ -1495,9 +2356,11 @@ window.__ics = {
   const d = presetDomain('phan');
   state.domain = clampDomain(d[0], d[1]);
   state.preset = 'phan';
-
+  applyHash();
+  setView(state.view);
   render();
   updateToolbar();
+  setTimeout(syncHash, 50);
 })();
 
 })();
